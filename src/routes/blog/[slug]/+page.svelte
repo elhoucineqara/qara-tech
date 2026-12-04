@@ -88,7 +88,8 @@
             </div>
           </header>
 
-          <!-- Cover Image -->
+          <!-- Cover Image (only when the post has one) -->
+          {#if post.image}
           <div class="relative w-full h-[250px] sm:h-[450px] rounded-2xl overflow-hidden shadow-2xl mb-12 group">
             <img
               src={post.image}
@@ -97,11 +98,21 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
           </div>
+          {/if}
 
           <!-- Article Content -->
           <div class="glass-card p-6 sm:p-10 md:p-12 shadow-xl border border-white/40 dark:border-slate-800/40 mb-8">
             <div class="prose prose-slate dark:prose-invert max-w-none">
               {@html renderedHtml}
+            </div>
+          </div>
+        
+          <div class="glass-card p-6 sm:p-8 mt-8 text-center">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">{$currentLang === 'fr' ? 'Un projet similaire ?' : 'A similar project in mind?'}</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">{$currentLang === 'fr' ? 'Je réalise des applications web, plateformes e-learning, intégrations CRM et automatisations IA.' : 'I build web applications, e-learning platforms, CRM integrations and AI automations.'}</p>
+            <div class="mt-4 flex flex-wrap gap-3 justify-center">
+              <a href="/services" class="btn-secondary-light">{$currentLang === 'fr' ? 'Voir les services' : 'See services'}</a>
+              <a href="/contact" class="btn-primary-gradient shine">{$currentLang === 'fr' ? 'Demander un devis' : 'Request a quote'}</a>
             </div>
           </div>
         </article>
