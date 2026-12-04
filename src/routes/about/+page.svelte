@@ -1,28 +1,11 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { fade, fly } from 'svelte/transition';
   import { t } from '$lib/i18n/i18n';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { tilt3d, reveal } from '$lib/actions/motion';
 
-  let mounted = false;
-  let displayedText = '';
-  let isTyping = true;
-  const fullText = 'I-ETERIA';
-  let currentIndex = 0;
-
-  onMount(() => {
-    mounted = true;
-    const id = setInterval(() => {
-      if (currentIndex < fullText.length) {
-        displayedText += fullText[currentIndex];
-        currentIndex++;
-      } else {
-        clearInterval(id);
-        isTyping = false;
-      }
-    }, 100);
-  });
+  // Affiché tel quel dans le HTML rendu côté serveur (visible par Google) ;
+  // l'effet de frappe est purement CSS.
+  const company = 'I-ETERIA';
 
   $: contacts = [
     {
@@ -97,8 +80,7 @@
     <div class="grid lg:grid-cols-5 gap-12 items-center">
       <!-- Avatar -->
       <div class="lg:col-span-2 flex justify-center">
-        {#if mounted}
-          <div in:fly={{ y: 30, duration: 700 }} class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div class="fade-in-up relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
             <!-- Rotating conic gradient ring -->
             <div class="avatar-conic absolute inset-0 rounded-full"></div>
 
@@ -173,37 +155,35 @@
               <span class="font-semibold">{$t('about.page.openToWork')}</span>
             </div>
           </div>
-        {/if}
       </div>
 
       <!-- Content -->
       <div class="lg:col-span-3 text-center lg:text-left">
-        {#if mounted}
-          <div in:fly={{ y: 20, duration: 500 }} class="badge-glass mb-5">
+          <div class="badge-glass mb-5 fade-in-up" style="animation-duration: 0.5s">
             <i class="fa-solid fa-user text-purple-500"></i>
             {$t('about.page.badge')}
           </div>
 
           <h1
-            in:fly={{ y: 30, duration: 700, delay: 100 }}
-            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+            style="animation-delay: 0.1s"
+            class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
           >
             {$t('about.page.titlePart1')} <span class="text-gradient">{$t('about.page.titlePart2')}</span>
           </h1>
 
           <p
-            in:fly={{ y: 30, duration: 700, delay: 200 }}
-            class="mt-4 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
+            style="animation-delay: 0.2s"
+            class="fade-in-up mt-4 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
           >
             {$t('about.page.introPart1')}
             <span class="text-purple-600 dark:text-purple-400 font-semibold inline-flex items-center"
-              ><span class:typewriter={isTyping}>{displayedText}</span></span
+              ><span class="typewriter">{company}</span></span
             > {$t('about.page.introPart2')}
           </p>
 
           <div
-            in:fade={{ duration: 700, delay: 400 }}
-            class="mt-6 flex flex-wrap gap-2 justify-center lg:justify-start"
+            style="animation-delay: 0.4s"
+            class="fade-in-up mt-6 flex flex-wrap gap-2 justify-center lg:justify-start"
           >
             <span class="badge-glass"><i class="fa-solid fa-flag text-rose-500"></i> {$t('common.morocco')}</span>
             <span class="badge-glass"><i class="fa-solid fa-language text-blue-500"></i> {$t('about.page.languages')}</span>
@@ -211,8 +191,8 @@
           </div>
 
           <div
-            in:fade={{ duration: 700, delay: 500 }}
-            class="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start"
+            style="animation-delay: 0.5s"
+            class="fade-in-up mt-8 flex flex-wrap gap-3 justify-center lg:justify-start"
           >
             <a href="/contact" class="btn-primary-gradient shine">
               <i class="fa-solid fa-paper-plane"></i>
@@ -223,7 +203,6 @@
               {$t('common.viewProjects')}
             </a>
           </div>
-        {/if}
       </div>
     </div>
   </div>
@@ -291,13 +270,28 @@
 
 <style>
   .typewriter {
-    border-right: 2px solid #a855f7;
-    animation: blink 0.75s step-end infinite;
+    position: relative;
+    display: inline-block;
     padding-right: 2px;
+    animation: typing 0.9s steps(8) 0.5s both;
+  }
+  .typewriter::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 10%;
+    bottom: 10%;
+    border-right: 2px solid #a855f7;
+    animation: blink 0.75s step-end 0.5s 4 both;
+    opacity: 0;
+  }
+  @keyframes typing {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
   }
   @keyframes blink {
-    from, to { border-color: transparent; }
-    50% { border-color: #a855f7; }
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
   }
 
   /* Rotating conic gradient ring behind the photo */
@@ -341,6 +335,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .typewriter,
+    .typewriter::after,
     .avatar-conic,
     .rotate-cw-slow,
     .rotate-ccw-slow,

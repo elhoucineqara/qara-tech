@@ -349,7 +349,7 @@
 }
 
 /* ---- Scroll-reveal ---- */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -357,40 +357,40 @@
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
-.reveal.in-view {
+.js .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal-left {
+.js .reveal-left {
   opacity: 0;
   transform: translateX(-40px);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-left.in-view {
+.js .reveal-left.in-view {
   opacity: 1;
   transform: translateX(0);
 }
-.reveal-right {
+.js .reveal-right {
   opacity: 0;
   transform: translateX(40px);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-right.in-view {
+.js .reveal-right.in-view {
   opacity: 1;
   transform: translateX(0);
 }
-.reveal-scale {
+.js .reveal-scale {
   opacity: 0;
   transform: scale(0.92);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-scale.in-view {
+.js .reveal-scale.in-view {
   opacity: 1;
   transform: scale(1);
 }
@@ -453,6 +453,7 @@
   .animate-spin-3d,
   .animate-spin-3d-slow,
   .animate-marquee,
+  .fade-in-up,
   .bg-aurora,
   .text-gradient-animated,
   .pulse-ring::before {
