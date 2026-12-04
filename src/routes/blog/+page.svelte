@@ -43,10 +43,12 @@
 </script>
 
 <svelte:head>
-  <title>Blog — El Houcine QARA</title>
+  <title>{$currentLang === 'fr' ? 'Blog — Développement web, e-learning et IA' : 'Blog — Web development, e-learning and AI'} | El Houcine QARA</title>
   <meta
     name="description"
-    content="Articles about web development, programming and technology."
+    content={$currentLang === 'fr'
+      ? "Guides pratiques sur le développement web, les plateformes e-learning, l'IA et le travail en freelance, par El Houcine QARA."
+      : 'Practical guides on web development, e-learning platforms, AI and freelancing, by El Houcine QARA.'}
   />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
