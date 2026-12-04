@@ -456,5 +456,359 @@ Meeting frequency, tools (email, WhatsApp, video calls), response time: clear co
 
 Planning a web project? Write to me from the Contact page with a few lines about your needs, and I will reply with the questions that will help scope it.`
 		}
+	},
+	{
+		slug: 'building-call-center-platform-harx-lessons',
+		tags: ['Contact Center', 'WebRTC', 'CRM', 'Architecture'],
+		readTime: 9,
+		date: '2026-12-05T09:00:00.000Z',
+		title: {
+			fr: "Construire une plateforme de centre d'appels : ce que j'ai appris sur HARX",
+			en: 'Building a call-center platform: what I learned working on HARX'
+		},
+		excerpt: {
+			fr: "Téléphonie dans le navigateur, distribution des appels, intégration CRM, analyse par IA : retour d'expérience concret sur la construction d'une plateforme de centre de contact dans le cloud.",
+			en: 'Browser telephony, call distribution, CRM integration, AI analysis: a practical look back at building a cloud contact-center platform.'
+		},
+		content: {
+			fr: `## Le contexte
+
+Depuis février 2024, je travaille chez I-ETERIA sur **HARX**, une plateforme de centre de contact dans le cloud. Elle relie des agents, des superviseurs, un CRM et de la téléphonie dans un même outil. J'y interviens comme développeur full stack : back-end, intégrations, tableau de bord et temps réel.
+
+Dans cet article, je ne cherche pas à décrire un produit fini. Je veux partager ce que ce type de projet apprend à un développeur, parce que les mêmes questions reviennent dans tous les centres d'appels, quelle que soit la taille de l'entreprise.
+
+## Pourquoi un centre d'appels est un problème différent d'un site classique
+
+Une application de gestion classique attend une action de l'utilisateur, répond, puis se tait. Un centre d'appels fonctionne autrement : **tout se passe en continu et en parallèle**.
+
+- plusieurs dizaines d'agents travaillent en même temps ;
+- chaque appel a un état qui change sans cesse (sonnerie, en cours, en attente, terminé) ;
+- les superviseurs veulent voir cet état en direct, pas après un rafraîchissement de page ;
+- une seconde de retard ou un appel mal routé se voit tout de suite côté client.
+
+Cette contrainte de temps réel dicte la plupart des choix techniques.
+
+## La téléphonie dans le navigateur avec WebRTC
+
+L'un des gros morceaux du projet a été la gestion des appels en temps réel avec **WebRTC**. Cette technologie permet à l'agent de téléphoner directement depuis le navigateur, sans logiciel à installer ni téléphone physique.
+
+Ce que j'en retiens :
+
+- **l'audio est la partie facile à démontrer et la plus difficile à rendre fiable.** Un appel qui fonctionne sur le poste du développeur ne garantit rien sur le réseau d'un agent en télétravail ;
+- il faut penser aux cas limites dès le départ : perte de connexion, micro refusé par le navigateur, changement de casque en cours d'appel ;
+- l'interface doit toujours dire clairement à l'agent dans quel état il se trouve, sinon il ne sait plus s'il est joignable ou non.
+
+## La distribution automatique des appels (ACD)
+
+La **distribution automatique des appels** décide quel agent reçoit quel appel. En apparence, c'est une règle simple. En pratique, c'est là que la logique métier du client se concentre : compétences, langues, files d'attente, priorités, disponibilité.
+
+Ma méthode pour ce type de logique :
+
+- écrire les règles de routage de façon **lisible et testable**, séparées du code réseau ;
+- garder une trace de chaque décision de routage, pour pouvoir répondre à la question « pourquoi cet appel est-il allé à cet agent ? » ;
+- ne jamais mélanger l'état de l'agent (disponible, en pause) avec l'état de l'appel : ce sont deux machines à états distinctes.
+
+## Les notifications en temps réel avec WebSockets
+
+Pour que les agents et les superviseurs voient les changements immédiatement, j'ai mis en place un système de notifications temps réel basé sur les **WebSockets**. Le principe : au lieu que le navigateur interroge le serveur toutes les quelques secondes, le serveur pousse l'information dès qu'elle existe.
+
+Ce que cela change :
+
+- les tableaux de bord restent à jour sans recharger la page ;
+- la charge sur le serveur est plus prévisible qu'avec une interrogation permanente ;
+- en contrepartie, il faut gérer la **reconnexion** : une connexion qui tombe doit se rétablir toute seule et récupérer ce qui a été manqué.
+
+## Relier le CRM : Zoho et les API Google
+
+Un centre d'appels sans CRM oblige les agents à ressaisir les mêmes informations à chaque appel. J'ai développé des API RESTful pour l'intégration avec **Zoho CRM** et les services Google. L'objectif est simple : quand un appel arrive, l'agent voit tout de suite la fiche du client, et ce qui se passe pendant l'appel est enregistré au bon endroit.
+
+Les points d'attention sur les intégrations :
+
+- **les API externes tombent en panne et changent.** Il faut prévoir les erreurs, les délais d'attente et les reprises, plutôt que de supposer que tout répond toujours ;
+- les limites de requêtes imposées par les services tiers doivent être respectées, sinon le CRM bloque l'accès au pire moment ;
+- chaque synchronisation doit être **traçable**, pour pouvoir expliquer au client pourquoi une donnée est présente ou absente.
+
+## Ajouter de l'IA : analyse d'appels et sentiment
+
+J'ai également mis en place des analyses d'appels et une **analyse de sentiment** avec OpenAI. L'idée est d'aider les superviseurs à repérer les appels qui méritent une écoute, plutôt que d'en écouter au hasard.
+
+Ma position sur l'IA dans ce contexte est prudente :
+
+- c'est un **outil d'aide à la décision**, pas un juge. Un score de sentiment oriente l'attention du superviseur, il ne remplace pas son jugement ;
+- il faut être transparent avec le client sur ce qui est analysé et pourquoi ;
+- les données de conversation sont sensibles : on limite ce qu'on envoie, et on ne garde que ce qui est utile.
+
+## Le tableau de bord en React
+
+Les agents et les superviseurs vivent dans le tableau de bord, donc sa qualité conditionne l'adoption de tout le reste. J'ai créé l'interface d'administration responsive en **React**. Trois principes m'ont guidé :
+
+- **montrer d'abord ce qui demande une action** : appels en attente, agents indisponibles, alertes ;
+- limiter le nombre de clics pour les gestes répétitifs ;
+- rester lisible quand il y a beaucoup de données, avec des filtres et des vues synthétiques plutôt qu'un mur de chiffres.
+
+## La performance de la base de données
+
+Avec autant d'événements, la base de données devient vite le goulot d'étranglement. J'ai travaillé sur l'optimisation des requêtes pour réduire les temps de réponse. La démarche reste toujours la même : **mesurer avant de modifier**, repérer les requêtes lentes, ajouter les bons index, éviter de charger plus de données que nécessaire, puis mesurer à nouveau.
+
+## Ce que ce projet m'a appris
+
+- **Le temps réel est un état d'esprit.** Il faut concevoir pour des événements qui arrivent dans le désordre, se répètent ou se perdent.
+- **Les intégrations sont la moitié du travail.** Une plateforme est utile quand elle s'insère dans les outils déjà utilisés par le client.
+- **La clarté de l'interface compte autant que la technique.** Un agent qui ne comprend pas l'écran ne tirera aucun bénéfice d'une architecture parfaite.
+- **Mesurer plutôt que deviner**, que ce soit pour la performance ou pour la qualité des appels.
+
+## Un projet de centre d'appels ?
+
+Si vous préparez une plateforme de centre de contact, une intégration CRM ou un tableau de bord de supervision, je peux vous aider à cadrer le besoin et à le réaliser. Décrivez votre projet depuis la page Contact et vous recevrez une réponse écrite avec périmètre, délai et prix.`,
+			en: `## The context
+
+Since February 2024 I have been working at I-ETERIA on **HARX**, a cloud contact-center platform. It connects agents, supervisors, a CRM and telephony in a single tool. I work on it as a full stack developer: back end, integrations, dashboard and real-time features.
+
+This article is not a product tour. I want to share what a project like this teaches a developer, because the same questions come up in every contact center, whatever the size of the company.
+
+## Why a call center is a different problem from a regular website
+
+A typical business application waits for a user action, answers, then goes quiet. A call center works differently: **everything happens continuously and in parallel**.
+
+- dozens of agents work at the same time;
+- every call has a state that keeps changing (ringing, in progress, on hold, finished);
+- supervisors want to see that state live, not after a page refresh;
+- a one-second delay or a badly routed call is immediately visible to the customer.
+
+This real-time constraint drives most of the technical decisions.
+
+## Browser telephony with WebRTC
+
+One of the major parts of the project was handling real-time calls with **WebRTC**. This technology lets the agent make calls directly from the browser, with no software to install and no physical phone.
+
+What I took away from it:
+
+- **audio is the easiest part to demo and the hardest to make reliable.** A call that works on the developer's machine guarantees nothing on the network of an agent working from home;
+- edge cases must be planned from the start: lost connection, microphone refused by the browser, headset changed in the middle of a call;
+- the interface must always tell the agent clearly what state they are in, otherwise they no longer know whether they can receive calls.
+
+## Automatic call distribution (ACD)
+
+**Automatic call distribution** decides which agent receives which call. It looks like a simple rule. In practice it is where the client's business logic concentrates: skills, languages, queues, priorities, availability.
+
+My method for this kind of logic:
+
+- write the routing rules in a way that is **readable and testable**, separate from the network code;
+- keep a record of every routing decision, so you can answer the question "why did this call go to this agent?";
+- never mix the agent state (available, on break) with the call state: they are two separate state machines.
+
+## Real-time notifications with WebSockets
+
+So that agents and supervisors see changes immediately, I built a real-time notification system based on **WebSockets**. The principle: instead of the browser asking the server every few seconds, the server pushes the information as soon as it exists.
+
+What it changes:
+
+- dashboards stay up to date without reloading the page;
+- the server load is more predictable than with constant polling;
+- in return, you have to handle **reconnection**: a dropped connection must recover by itself and catch up on what was missed.
+
+## Connecting the CRM: Zoho and the Google APIs
+
+A call center without a CRM forces agents to re-type the same information on every call. I developed RESTful APIs for the integration with **Zoho CRM** and Google services. The goal is simple: when a call comes in, the agent immediately sees the customer record, and what happens during the call is saved in the right place.
+
+Points of attention for integrations:
+
+- **external APIs go down and change.** Plan for errors, timeouts and retries instead of assuming everything always answers;
+- rate limits imposed by third-party services must be respected, otherwise the CRM blocks access at the worst possible moment;
+- every synchronisation must be **traceable**, so you can explain to the client why a piece of data is present or missing.
+
+## Adding AI: call analysis and sentiment
+
+I also set up call analysis and **sentiment analysis** with OpenAI. The idea is to help supervisors spot the calls worth listening to, rather than listening to random ones.
+
+My position on AI in this context is cautious:
+
+- it is a **decision-support tool**, not a judge. A sentiment score directs the supervisor's attention, it does not replace their judgement;
+- you must be transparent with the client about what is analysed and why;
+- conversation data is sensitive: send as little as possible, and keep only what is useful.
+
+## The React dashboard
+
+Agents and supervisors live in the dashboard, so its quality determines whether everything else gets adopted. I built the responsive admin interface in **React**. Three principles guided me:
+
+- **show first what requires action**: waiting calls, unavailable agents, alerts;
+- limit the number of clicks for repeated tasks;
+- stay readable when there is a lot of data, with filters and summary views instead of a wall of numbers.
+
+## Database performance
+
+With so many events, the database quickly becomes the bottleneck. I worked on query optimisation to reduce response times. The approach is always the same: **measure before changing**, find the slow queries, add the right indexes, avoid loading more data than needed, then measure again.
+
+## What this project taught me
+
+- **Real time is a mindset.** You design for events that arrive out of order, repeat or get lost.
+- **Integrations are half of the work.** A platform is useful when it fits into the tools the client already uses.
+- **Interface clarity matters as much as the technology.** An agent who does not understand the screen gets no benefit from a perfect architecture.
+- **Measure instead of guessing**, whether for performance or for call quality.
+
+## A call-center project?
+
+If you are preparing a contact-center platform, a CRM integration or a supervision dashboard, I can help you scope it and build it. Describe your project from the Contact page and you will receive a written answer with scope, timeline and price.`
+		}
+	},
+	{
+		slug: 'multi-company-lms-architecture-dar-al-ilm',
+		tags: ['LMS', 'E-learning', 'Architecture', 'Laravel'],
+		readTime: 8,
+		date: '2026-12-06T09:00:00.000Z',
+		title: {
+			fr: "Architecture d'un LMS multi-entreprises : leçons du projet Dar Al-Ilm",
+			en: 'Architecture of a multi-company LMS: lessons from the Dar Al-Ilm project'
+		},
+		excerpt: {
+			fr: "Rôles par entreprise, cours vidéo, évaluations, certifications, simulations pratiques et suivi des apprenants : ce que j'ai retenu en développant un LMS multi-entreprises.",
+			en: 'Roles per company, video courses, assessments, certifications, practical simulations and learner tracking: what I learned building a multi-company LMS.'
+		},
+		content: {
+			fr: `## Le projet
+
+Entre février et octobre 2024, chez I-ETERIA, j'ai développé **Dar Al-Ilm**, un système de gestion de l'apprentissage (LMS) multi-entreprises pour HARX, destiné à des formations spécialisées, notamment la formation de traders. La plateforme est disponible en plusieurs langues et s'appuie sur **SvelteKit**, **Laravel** et **MySQL**.
+
+Un LMS multi-entreprises pose des problèmes que ne pose pas un LMS mono-organisation. Voici les principaux, et la façon dont je les aborde.
+
+## Plusieurs entreprises sur une seule plateforme
+
+Dans un LMS multi-entreprises, plusieurs organisations utilisent la même application. Chacune a ses apprenants, ses formateurs, ses cours et ses rapports. La règle d'or : **les données d'une entreprise ne doivent jamais apparaître chez une autre**.
+
+Ce que cela implique :
+
+- chaque ressource (cours, utilisateur, évaluation) est rattachée à une entreprise, et chaque requête filtre sur celle-ci ;
+- ce filtrage doit être **centralisé** dans le code, pas répété à la main dans chaque écran, sinon un oubli suffit à créer une fuite de données ;
+- les tests doivent vérifier explicitement qu'un utilisateur de l'entreprise A ne voit rien de l'entreprise B.
+
+## Le contrôle d'accès par rôle
+
+J'ai mis en place un contrôle d'accès basé sur les rôles, à la fois **par entreprise** et **par type d'utilisateur**. Concrètement, un administrateur de plateforme, un administrateur d'entreprise, un formateur et un apprenant n'ont pas les mêmes droits ni les mêmes écrans.
+
+Ma méthode :
+
+- définir les rôles et leurs permissions **par écrit avant de coder**, avec le client ;
+- vérifier les droits **côté serveur**, jamais uniquement en cachant un bouton dans l'interface ;
+- garder les permissions simples : trop de cas particuliers rendent le système impossible à expliquer et à maintenir.
+
+## Les cours : leçons vidéo, évaluations et certifications
+
+Le cœur de la plateforme est le parcours de formation : des leçons vidéo, des évaluations pour contrôler la compréhension, puis une certification à la fin du cursus.
+
+Quelques leçons :
+
+- **la vidéo coûte cher en bande passante et en stockage.** Il faut décider dès le départ où elle est hébergée et comment elle est diffusée ;
+- une évaluation doit être **claire pour l'apprenant** et **simple à corriger ou à noter automatiquement** pour le formateur ;
+- une certification n'a de valeur que si les conditions pour l'obtenir sont claires et vérifiables. Les règles (note minimale, leçons obligatoires) doivent être explicites.
+
+## Des simulations pour s'exercer
+
+Pour la formation de traders, la lecture et la vidéo ne suffisent pas : l'apprenant doit pratiquer. La plateforme inclut des **simulations de trading interactives** et des exercices pratiques.
+
+Ce que j'ai retenu de ce choix :
+
+- la pratique guidée augmente l'engagement par rapport à une suite de vidéos ;
+- les simulations doivent être clairement présentées comme un **exercice pédagogique** ;
+- il faut les relier au suivi : un exercice dont on ne conserve pas le résultat n'aide ni l'apprenant ni le formateur.
+
+## Suivre la progression et mesurer les résultats
+
+Un LMS sans suivi est une médiathèque. J'ai développé un tableau de bord de **suivi de la progression** ainsi qu'un système de **reporting** sur les performances des apprenants.
+
+Les questions auxquelles un bon suivi répond :
+
+- où en est chaque apprenant dans son parcours ?
+- quelles leçons ou évaluations posent problème à beaucoup de monde ?
+- quels apprenants risquent d'abandonner et méritent un message du formateur ?
+
+Mon conseil : **choisir peu d'indicateurs, mais les rendre fiables et lisibles.**
+
+## Une plateforme multilingue
+
+La plateforme gère plusieurs langues (i18n). Penser le multilingue **dès le début** évite beaucoup de réécriture : tous les textes passent par un système de traductions, les dates et les nombres sont formatés selon la langue, et l'interface reste souple quand un texte est plus long dans une langue que dans une autre.
+
+## Ce que ce projet m'a appris
+
+- **La séparation des données par entreprise est la première décision d'architecture**, pas un détail à régler à la fin.
+- **Les rôles et les permissions méritent un vrai temps de conception** avec le client.
+- **La pédagogie guide la technique**, et non l'inverse : un bon parcours se construit à partir de ce que l'apprenant doit savoir faire à la fin.
+- **Le suivi donne sa valeur à la plateforme**, parce qu'il transforme des contenus en résultats mesurables.
+
+## Un projet de plateforme de formation ?
+
+Si vous voulez lancer un LMS, une plateforme de cours en ligne ou un espace de formation pour votre organisation, je peux vous accompagner du cadrage à la mise en ligne. Écrivez-moi depuis la page Contact avec quelques lignes sur votre besoin et vous recevrez une réponse écrite avec périmètre, délai et prix.`,
+			en: `## The project
+
+Between February and October 2024, at I-ETERIA, I developed **Dar Al-Ilm**, a multi-company learning management system (LMS) for HARX, aimed at specialised training, including trader training. The platform is available in several languages and is built on **SvelteKit**, **Laravel** and **MySQL**.
+
+A multi-company LMS raises problems that a single-organisation LMS does not. Here are the main ones, and how I approach them.
+
+## Several companies on one platform
+
+In a multi-company LMS, several organisations use the same application. Each has its own learners, trainers, courses and reports. The golden rule: **one company's data must never appear in another's**.
+
+What this implies:
+
+- every resource (course, user, assessment) is attached to a company, and every query filters on it;
+- this filtering must be **centralised** in the code, not repeated by hand on every screen, otherwise a single oversight is enough to create a data leak;
+- tests must explicitly check that a user of company A sees nothing from company B.
+
+## Role-based access control
+
+I implemented role-based access control, both **per company** and **per user type**. In practice, a platform administrator, a company administrator, a trainer and a learner do not have the same rights or the same screens.
+
+My method:
+
+- define roles and their permissions **in writing before coding**, together with the client;
+- check rights **on the server**, never only by hiding a button in the interface;
+- keep permissions simple: too many special cases make the system impossible to explain and maintain.
+
+## Courses: video lessons, assessments and certifications
+
+The core of the platform is the learning path: video lessons, assessments to check understanding, then a certification at the end of the course.
+
+A few lessons:
+
+- **video is expensive in bandwidth and storage.** Decide from the start where it is hosted and how it is delivered;
+- an assessment must be **clear for the learner** and **simple to grade or score automatically** for the trainer;
+- a certification only has value if the conditions to earn it are clear and verifiable. The rules (minimum score, required lessons) must be explicit.
+
+## Simulations to practise
+
+For trader training, reading and video are not enough: the learner must practise. The platform includes **interactive trading simulations** and practical exercises.
+
+What I took from this choice:
+
+- guided practice increases engagement compared with a series of videos;
+- simulations must be clearly presented as a **teaching exercise**;
+- they must be connected to tracking: an exercise whose result is not kept helps neither the learner nor the trainer.
+
+## Tracking progress and measuring results
+
+An LMS without tracking is a media library. I developed a **progress tracking** dashboard and a **reporting** system on learner performance.
+
+The questions good tracking answers:
+
+- where is each learner in their path?
+- which lessons or assessments are a problem for many people?
+- which learners are at risk of dropping out and deserve a message from the trainer?
+
+My advice: **choose a few indicators, but make them reliable and readable.**
+
+## A multilingual platform
+
+The platform handles several languages (i18n). Thinking about multilingual support **from the start** avoids a lot of rewriting: all texts go through a translation system, dates and numbers are formatted according to the language, and the interface stays flexible when a text is longer in one language than another.
+
+## What this project taught me
+
+- **Separating data by company is the first architecture decision**, not a detail to settle at the end.
+- **Roles and permissions deserve real design time** with the client.
+- **Pedagogy drives the technology**, not the other way round: a good path is built from what the learner must be able to do at the end.
+- **Tracking gives the platform its value**, because it turns content into measurable results.
+
+## A training platform project?
+
+If you want to launch an LMS, an online course platform or a training space for your organisation, I can support you from scoping to launch. Write to me from the Contact page with a few lines about your needs and you will receive a written answer with scope, timeline and price.`
+		}
 	}
 ];

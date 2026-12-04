@@ -158,7 +158,7 @@
 <section class="section-alt">
   <div class="container grid md:grid-cols-3 gap-10 items-center">
     <div class="flex justify-center">
-      <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-md" />
+      <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl object-cover" />
     </div>
     <div class="md:col-span-2">
       <p class="eyebrow">{ui.aboutBadge[$currentLang]}</p>
