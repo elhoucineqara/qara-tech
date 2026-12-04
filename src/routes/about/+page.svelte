@@ -5,10 +5,6 @@
   import { about } from '$lib/content/site';
   import CtaBand from '$lib/components/CtaBand.svelte';
 
-  // Affiché tel quel dans le HTML rendu côté serveur (visible par Google) ;
-  // l'effet de frappe est purement CSS.
-  const company = 'I-ETERIA';
-
   const aboutUi = {
     bio: { en: 'Background', fr: 'Parcours' },
     exp: { en: 'Experience', fr: 'Expérience' },
@@ -19,7 +15,7 @@
   const experience = [
     {
       date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
-      title: { en: 'Web developer - I-ETERIA', fr: 'Développeur web - I-ETERIA' },
+      title: { en: 'Web developer', fr: 'Développeur web' },
       text: {
         en: 'Enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
         fr: "Plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
@@ -27,7 +23,7 @@
     },
     {
       date: { en: 'Feb - Oct 2024', fr: 'Fév. - oct. 2024' },
-      title: { en: 'Web developer intern - I-ETERIA', fr: 'Stagiaire développeur web - I-ETERIA' },
+      title: { en: 'Web developer intern', fr: 'Stagiaire développeur web' },
       text: { en: 'Laravel, Svelte, Node.js, MySQL and MongoDB.', fr: 'Laravel, Svelte, Node.js, MySQL et MongoDB.' }
     }
   ];
@@ -106,7 +102,7 @@
   <title>About - El Houcine QARA</title>
   <meta
     name="description"
-    content="Full Stack Developer based in Morocco. Passionate about building modern web platforms with Laravel, React and SvelteKit."
+    content="Web developer based in Morocco. Passionate about building modern web platforms with Laravel, React and SvelteKit."
   />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -151,10 +147,7 @@
             style="animation-delay: 0.2s"
             class="fade-in-up mt-4 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
           >
-            {$t('about.page.introPart1')}
-            <span class="text-blue-600 dark:text-blue-400 font-semibold inline-flex items-center"
-              ><span class="typewriter">{company}</span></span
-            > {$t('about.page.introPart2')}
+            {$t('about.page.introPart2')}
           </p>
 
           <div

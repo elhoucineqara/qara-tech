@@ -24,8 +24,8 @@ export const GET: RequestHandler = () => {
 
 ## About the developer
 
-- Name: El Houcine QARA, full stack developer, Bouznika, Morocco (remote work)
-- Current role: web developer at I-ETERIA since February 2024
+- Name: El Houcine QARA, web developer, Bouznika, Morocco (remote work)
+- Current role: web developer since February 2024
 - Education: professional bachelor's in computer systems engineering and web technologies (EST Sidi Bennour); specialised technician diploma, Web Full Stack (ISTA / OFPPT); Master's in Digital Transformation in progress
 - Languages: Arabic, French, English
 - Notable projects: HARX (AI contact-center platform, https://harx.ai), Dar Al-Ilm (LMS, https://learn.qaranetwork.com)

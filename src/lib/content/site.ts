@@ -380,12 +380,12 @@ export const faq: { q: L; a: L }[] = [
 export const about = {
 	title: { en: 'About the developer', fr: 'À propos du développeur' } as L,
 	intro: {
-		en: 'I am El Houcine QARA, a full stack developer based in Bouznika, Morocco. I hold a professional bachelor’s degree in computer systems engineering and web technologies (EST Sidi Bennour) and a specialised technician diploma in digital development, option Web Full Stack (ISTA / OFPPT).',
-		fr: "Je suis El Houcine QARA, développeur full stack basé à Bouznika, au Maroc. Je suis titulaire d'une licence professionnelle en ingénierie des systèmes informatiques et technologies web (EST Sidi Bennour) et d'un diplôme de technicien spécialisé en développement digital, option Web Full Stack (ISTA / OFPPT)."
+		en: 'I am El Houcine QARA, a web developer based in Bouznika, Morocco. I hold a professional bachelor’s degree in computer systems engineering and web technologies (EST Sidi Bennour) and a specialised technician diploma in digital development, option Web Full Stack (ISTA / OFPPT).',
+		fr: "Je suis El Houcine QARA, développeur web basé à Bouznika, au Maroc. Je suis titulaire d'une licence professionnelle en ingénierie des systèmes informatiques et technologies web (EST Sidi Bennour) et d'un diplôme de technicien spécialisé en développement digital, option Web Full Stack (ISTA / OFPPT)."
 	} as L,
 	current: {
-		en: 'Since February 2024 I have been a web developer at I-ETERIA, building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation.',
-		fr: "Depuis février 2024, je suis développeur web chez I-ETERIA, où je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je prépare actuellement un Master en Transformation Digitale."
+		en: 'Since February 2024 I have been working as a web developer, building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation.',
+		fr: "Depuis février 2024, je travaille comme développeur web et je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je prépare actuellement un Master en Transformation Digitale."
 	} as L,
 	languages: { en: 'Arabic · French · English', fr: 'Arabe · Français · Anglais' } as L,
 	skills: [
