@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-  <title>{fr ? 'Politique de confidentialité' : 'Privacy Policy'} — El Houcine QARA</title>
+  <title>{fr ? 'Politique de confidentialité' : 'Privacy Policy'} - El Houcine QARA</title>
   <meta
     name="description"
     content={fr

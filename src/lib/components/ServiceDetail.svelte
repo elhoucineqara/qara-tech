@@ -47,7 +47,7 @@
 </script>
 
 <SEO
-  title={fr ? `${service.title.fr} — El Houcine QARA` : `${service.title.en} — El Houcine QARA`}
+  title={fr ? `${service.title.fr} - El Houcine QARA` : `${service.title.en} - El Houcine QARA`}
   description={(fr ? service.description.fr : service.description.en).slice(0, 158)}
   keywords={service.tech.join(', ')}
   locale={fr ? 'fr_FR' : 'en_US'}

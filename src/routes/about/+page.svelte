@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reveal } from '$lib/actions/motion';
   import { t } from '$lib/i18n/i18n';
   import { currentLang } from '$lib/i18n/i18n';
   import { about } from '$lib/content/site';
@@ -17,33 +18,33 @@
   };
   const experience = [
     {
-      date: { en: 'Feb 2024 – present', fr: 'Fév. 2024 – aujourd’hui' },
-      title: { en: 'Web developer — I-ETERIA', fr: 'Développeur web — I-ETERIA' },
+      date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
+      title: { en: 'Web developer - I-ETERIA', fr: 'Développeur web - I-ETERIA' },
       text: {
         en: 'Enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
         fr: "Plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
       }
     },
     {
-      date: { en: 'Feb – Oct 2024', fr: 'Fév. – oct. 2024' },
-      title: { en: 'Web developer intern — I-ETERIA', fr: 'Stagiaire développeur web — I-ETERIA' },
+      date: { en: 'Feb - Oct 2024', fr: 'Fév. - oct. 2024' },
+      title: { en: 'Web developer intern - I-ETERIA', fr: 'Stagiaire développeur web - I-ETERIA' },
       text: { en: 'Laravel, Svelte, Node.js, MySQL and MongoDB.', fr: 'Laravel, Svelte, Node.js, MySQL et MongoDB.' }
     }
   ];
   const education = [
     {
-      date: '2025 –',
+      date: '2025 -',
       title: { en: 'Master’s degree in Digital Transformation', fr: 'Master en Transformation Digitale' },
       text: { en: 'In progress.', fr: 'En cours.' }
     },
     {
-      date: '2023 – 2024',
-      title: { en: 'Professional bachelor’s — computer systems engineering and web technologies', fr: 'Licence professionnelle — ingénierie des systèmes informatiques et technologies web' },
+      date: '2023 - 2024',
+      title: { en: 'Professional bachelor’s - computer systems engineering and web technologies', fr: 'Licence professionnelle - ingénierie des systèmes informatiques et technologies web' },
       text: { en: 'EST Sidi Bennour, Chouaib Doukkali University, El Jadida.', fr: 'EST Sidi Bennour, Université Chouaib Doukkali, El Jadida.' }
     },
     {
-      date: '2022 – 2023',
-      title: { en: 'Specialised technician diploma — Digital Development, Web Full Stack', fr: 'Technicien spécialisé — Développement Digital, option Web Full Stack' },
+      date: '2022 - 2023',
+      title: { en: 'Specialised technician diploma - Digital Development, Web Full Stack', fr: 'Technicien spécialisé - Développement Digital, option Web Full Stack' },
       text: { en: 'ISTA Taourirt (OFPPT).', fr: 'ISTA Taourirt (OFPPT).' }
     }
   ];
@@ -102,7 +103,7 @@
 </script>
 
 <svelte:head>
-  <title>About — El Houcine QARA</title>
+  <title>About - El Houcine QARA</title>
   <meta
     name="description"
     content="Full Stack Developer based in Morocco. Passionate about building modern web platforms with Laravel, React and SvelteKit."

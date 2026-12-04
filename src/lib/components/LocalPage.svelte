@@ -43,7 +43,7 @@
 
 <SEO
   noindex={true}
-  title={`${title} ${city.in} — El Houcine QARA`}
+  title={`${title} ${city.in} - El Houcine QARA`}
   description={`${title} ${city.in} : ${service.tagline.fr} Devis écrit gratuit, travail à distance en français, arabe et anglais.`.slice(0, 158)}
   keywords={`${title.toLowerCase()} ${city.name}, développeur ${city.name}, ${service.tech.join(', ')}`}
   locale="fr_FR"
@@ -100,7 +100,7 @@
     <div class="glass-card p-6">
       <h2 class="font-bold text-slate-900 dark:text-white mb-3">Déroulement</h2>
       <ol class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-        {#each process as step, i}<li><span class="font-semibold text-slate-800 dark:text-slate-100">{i + 1}. {step.title.fr}</span> — {step.text.fr}</li>{/each}
+        {#each process as step, i}<li><span class="font-semibold text-slate-800 dark:text-slate-100">{i + 1}. {step.title.fr}</span> - {step.text.fr}</li>{/each}
       </ol>
     </div>
   </div>
