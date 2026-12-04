@@ -1,6 +1,5 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
-  import { onMount } from 'svelte';
   import { t, currentLang } from '$lib/i18n/i18n';
   import { page } from '$app/stores';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
@@ -20,11 +19,6 @@
 
   export let data: { post: BlogPost };
 
-  let mounted = false;
-
-  onMount(() => {
-    mounted = true;
-  });
 
   $: post = data.post;
   $: title = post.title[$currentLang] || post.title.en;
@@ -77,8 +71,7 @@
       </a>
     </div>
 
-    {#if mounted}
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8" in:fly={{ y: 30, duration: 600 }}>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 fade-in-up">
         <!-- Main Content -->
         <article class="lg:col-span-8 xl:col-span-8">
           <!-- Hero Header -->
@@ -184,7 +177,6 @@
           </div>
         </aside>
       </div>
-    {/if}
   </div>
 </div>
 

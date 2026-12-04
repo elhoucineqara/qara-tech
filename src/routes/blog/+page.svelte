@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { fly, fade } from 'svelte/transition';
   import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
   import { t, currentLang } from '$lib/i18n/i18n';
@@ -19,19 +18,11 @@
 
   export let data: { posts: BlogPost[] };
 
-  let posts: BlogPost[] = [];
-  let loading = true;
-  let mounted = false;
+  // Posts come from the server load: render them directly so they are in the HTML.
+  let posts: BlogPost[] = data.posts || [];
+  let loading = false;
   let selectedTag = 'all';
 
-  onMount(() => {
-    mounted = true;
-    // Keep a slight delay for the loading transition effect
-    setTimeout(() => {
-      posts = data.posts || [];
-      loading = false;
-    }, 400);
-  });
 
   $: filteredPosts =
     selectedTag === 'all' ? posts : posts.filter((post) => post.tags.includes(selectedTag));
@@ -65,24 +56,22 @@
   <AnimatedBackground variant="aurora" />
 
   <div class="container relative z-10 text-center">
-    {#if mounted}
-      <div in:fly={{ y: 20, duration: 500 }} class="badge-glass mb-5">
+      <div class="badge-glass mb-5 fade-in-up">
         <i class="fa-solid fa-pen-nib text-amber-500"></i>
         {$t('blog.badge')}
       </div>
       <h1
-        in:fly={{ y: 30, duration: 700, delay: 100 }}
-        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        style="animation-delay: 0.1s"
+        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('blog.titlePart1')} <span class="text-gradient">{$t('blog.titleHighlight')}</span>
       </h1>
       <p
-        in:fade={{ duration: 700, delay: 200 }}
-        class="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        style="animation-delay: 0.2s"
+        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
       >
         {$t('blog.subtitle')}
       </p>
-    {/if}
   </div>
 </section>
 

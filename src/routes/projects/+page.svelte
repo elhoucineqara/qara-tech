@@ -1,11 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { fly, fade } from 'svelte/transition';
   import { t } from '$lib/i18n/i18n';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { tilt3d, reveal } from '$lib/actions/motion';
 
-  let mounted = false;
   let selectedCategory = 'all';
 
   interface Project {
@@ -120,7 +118,6 @@
     }
   ] as Project[];
 
-  onMount(() => (mounted = true));
 
   let expandedTech = new Set<number>();
   function toggleTech(id: number) {
@@ -157,29 +154,26 @@
   <AnimatedBackground variant="aurora" />
 
   <div class="container relative z-10 text-center">
-    {#if mounted}
-      <div in:fly={{ y: 20, duration: 500 }} class="badge-glass mb-5">
+      <div class="badge-glass mb-5 fade-in-up">
         <i class="fa-solid fa-layer-group text-purple-500"></i>
         {$t('projects.badge')}
       </div>
       <h1
-        in:fly={{ y: 30, duration: 600, delay: 100 }}
-        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        style="animation-delay: 0.1s"
+        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('projects.titlePart1')} <span class="text-gradient">{$t('projects.titleHighlight')}</span>
       </h1>
       <p
-        in:fade={{ duration: 600, delay: 200 }}
-        class="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        style="animation-delay: 0.2s"
+        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
       >
         {$t('projects.subtitle')}
       </p>
-    {/if}
   </div>
 </section>
 
 <!-- Featured projects (live URLs) -->
-{#if mounted}
   <section class="relative pb-12">
     <div class="container">
       <div class="flex items-center gap-3 mb-6">
@@ -292,7 +286,6 @@
       </div>
     </div>
   </section>
-{/if}
 
 <!-- Filter -->
 <section class="relative py-8">
