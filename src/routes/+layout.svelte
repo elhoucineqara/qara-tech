@@ -9,6 +9,7 @@
   import CodeStream from '$lib/components/CodeStream.svelte';
   import { theme } from '$lib/stores/theme';
   import { currentLang, t } from '$lib/i18n/i18n';
+  import { SITE_URL } from '$lib/config';
 
   type TechTheme = 'matrix' | 'neural' | 'code' | 'none';
 
@@ -24,6 +25,11 @@
     '/contact': 'matrix',
     '/blog': 'code'
   };
+
+  // Une URL canonique par page, sur le domaine principal (évite le contenu
+  // dupliqué entre elhoucineqara.com, www et qaratech.vercel.app).
+  $: canonicalUrl = `${SITE_URL}${$page.url.pathname === '/' ? '/' : $page.url.pathname.replace(/\/$/, '')}`;
+  $: isPrivateRoute = $page.url.pathname.startsWith('/admin');
 
   let isMobile = false;
   let reduceMotion = false;
@@ -102,6 +108,15 @@
     }
   ];
 </script>
+
+<svelte:head>
+  {#if isPrivateRoute}
+    <meta name="robots" content="noindex, nofollow" />
+  {:else}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+  {/if}
+</svelte:head>
 
 <!-- Global animated tech background — fixed, visible on full page scroll -->
 {#if !isAdminRoute}

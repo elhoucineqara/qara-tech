@@ -4,7 +4,10 @@ import { env } from '$env/dynamic/private';
 export const ADMIN_COOKIE = 'qara_admin';
 
 function adminPassword(): string {
-	return env.ADMIN_PASSWORD || 'qaratech2026';
+	// No fallback: a default password in a public repository is a known password.
+	const password = env.ADMIN_PASSWORD;
+	if (!password) throw new Error('ADMIN_PASSWORD is not configured');
+	return password;
 }
 
 export function createAdminToken(): string {
@@ -25,8 +28,8 @@ export function verifyAdminToken(token: string | undefined): boolean {
 }
 
 export function checkAdminPassword(password: string): boolean {
-	const expected = adminPassword();
 	try {
+		const expected = adminPassword();
 		const a = Buffer.from(password);
 		const b = Buffer.from(expected);
 		if (a.length !== b.length) return false;

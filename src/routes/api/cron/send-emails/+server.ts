@@ -8,7 +8,8 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async ({ request }) => {
   // Check authorization to ensure only Vercel Cron (or us) can trigger this
   const authHeader = request.headers.get('Authorization');
-  if (authHeader !== `Bearer ${env.CRON_SECRET}`) {
+  // Without a secret, the header "Bearer undefined" would be accepted.
+  if (!env.CRON_SECRET || authHeader !== `Bearer ${env.CRON_SECRET}`) {
     return json({ error: 'Unauthorized' }, { status: 401 });
   }
 
