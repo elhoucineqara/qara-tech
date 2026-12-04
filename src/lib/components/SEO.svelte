@@ -28,7 +28,7 @@
   <meta name="robots" content="index, follow" />
   <meta name="language" content={locale.startsWith('fr') ? 'French' : 'English'} />
   <meta name="revisit-after" content="7 days" />
-  <meta name="theme-color" content="#8b5cf6" />
+  <meta name="theme-color" content="#2563eb" />
   
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content={type} />

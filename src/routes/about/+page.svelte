@@ -56,28 +56,28 @@
       label: $t('about.page.labels.email'),
       value: 'elhoucineqara114@gmail.com',
       href: 'mailto:elhoucineqara114@gmail.com',
-      color: 'from-rose-400 to-pink-500'
+      color: 'from-blue-400 to-blue-500'
     },
     {
       icon: 'fa-solid fa-phone',
       label: $t('about.page.labels.phone'),
       value: '+212 637 446 431',
       href: 'tel:+212637446431',
-      color: 'from-indigo-400 to-purple-500'
+      color: 'from-blue-400 to-blue-500'
     },
     {
       icon: 'fa-brands fa-whatsapp',
       label: $t('about.page.labels.whatsapp'),
       value: $t('about.page.labels.whatsappValue'),
       href: 'https://wa.me/212637446431',
-      color: 'from-emerald-400 to-green-500'
+      color: 'from-blue-400 to-green-500'
     },
     {
       icon: 'fa-brands fa-linkedin-in',
       label: $t('about.page.labels.linkedin'),
       value: 'el-houcine-qara',
       href: 'https://www.linkedin.com/in/el-houcine-qara-927b07302/',
-      color: 'from-blue-400 to-sky-500'
+      color: 'from-blue-400 to-blue-500'
     },
     {
       icon: 'fa-brands fa-github',
@@ -91,7 +91,7 @@
       label: $t('about.page.labels.location'),
       value: 'Bouznika, ' + $t('common.morocco'),
       href: '#',
-      color: 'from-amber-400 to-orange-500'
+      color: 'from-blue-400 to-blue-500'
     }
   ];
 
@@ -146,8 +146,8 @@
               />
               <defs>
                 <linearGradient id="dashStroke" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0%" stop-color="#a855f7" />
-                  <stop offset="50%" stop-color="#ec4899" />
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="50%" stop-color="#2563eb" />
                   <stop offset="100%" stop-color="#06b6d4" />
                 </linearGradient>
               </defs>
@@ -156,16 +156,16 @@
             <!-- Orbiting tech icons -->
             <div class="orbit-container absolute inset-0 rotate-cw-slow">
               {#each [
-                { icon: 'fa-brands fa-react',   color: 'text-cyan-400',    pos: 'top-0 left-1/2 -translate-x-1/2' },
-                { icon: 'fa-brands fa-laravel', color: 'text-rose-500',    pos: 'right-0 top-1/2 -translate-y-1/2' },
-                { icon: 'fa-solid fa-bolt',     color: 'text-amber-400',   pos: 'bottom-0 left-1/2 -translate-x-1/2' },
-                { icon: 'fa-brands fa-node-js', color: 'text-emerald-500', pos: 'left-0 top-1/2 -translate-y-1/2' }
+                { icon: 'fa-brands fa-react',   color: 'text-blue-400',    pos: 'top-0 left-1/2 -translate-x-1/2' },
+                { icon: 'fa-brands fa-laravel', color: 'text-blue-500',    pos: 'right-0 top-1/2 -translate-y-1/2' },
+                { icon: 'fa-solid fa-bolt',     color: 'text-blue-400',   pos: 'bottom-0 left-1/2 -translate-x-1/2' },
+                { icon: 'fa-brands fa-node-js', color: 'text-blue-500', pos: 'left-0 top-1/2 -translate-y-1/2' }
               ] as orb}
                 <div class="absolute {orb.pos}">
                   <!-- Counter-rotate so icons stay upright while parent spins -->
                   <div class="rotate-ccw-slow">
                     <div class="w-10 h-10 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md
-                                shadow-lg shadow-purple-500/20 border border-white/70 dark:border-slate-700
+                                shadow-lg shadow-blue-500/20 border border-white/70 dark:border-slate-700
                                 flex items-center justify-center">
                       <i class="{orb.icon} {orb.color} text-lg"></i>
                     </div>
@@ -183,17 +183,17 @@
               />
 
               <!-- Sparkle dots -->
-              <span class="sparkle absolute -top-1 left-6 w-2 h-2 rounded-full bg-pink-400"></span>
-              <span class="sparkle absolute top-12 -right-1 w-1.5 h-1.5 rounded-full bg-cyan-400" style="animation-delay: -1.2s"></span>
-              <span class="sparkle absolute bottom-6 -left-2 w-2 h-2 rounded-full bg-purple-400" style="animation-delay: -2.4s"></span>
-              <span class="sparkle absolute -bottom-1 right-10 w-1.5 h-1.5 rounded-full bg-amber-300" style="animation-delay: -0.6s"></span>
+              <span class="sparkle absolute -top-1 left-6 w-2 h-2 rounded-full bg-blue-400"></span>
+              <span class="sparkle absolute top-12 -right-1 w-1.5 h-1.5 rounded-full bg-blue-400" style="animation-delay: -1.2s"></span>
+              <span class="sparkle absolute bottom-6 -left-2 w-2 h-2 rounded-full bg-blue-400" style="animation-delay: -2.4s"></span>
+              <span class="sparkle absolute -bottom-1 right-10 w-1.5 h-1.5 rounded-full bg-blue-300" style="animation-delay: -0.6s"></span>
             </div>
 
             <!-- Status badge floating -->
             <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 badge-glass animate-float z-10" style="animation-delay: -1.5s">
               <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
               </span>
               <span class="font-semibold">{$t('about.page.openToWork')}</span>
             </div>
@@ -203,7 +203,7 @@
       <!-- Content -->
       <div class="lg:col-span-3 text-center lg:text-left">
           <div class="badge-glass mb-5 fade-in-up" style="animation-duration: 0.5s">
-            <i class="fa-solid fa-user text-purple-500"></i>
+            <i class="fa-solid fa-user text-blue-500"></i>
             {$t('about.page.badge')}
           </div>
 
@@ -219,7 +219,7 @@
             class="fade-in-up mt-4 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
           >
             {$t('about.page.introPart1')}
-            <span class="text-purple-600 dark:text-purple-400 font-semibold inline-flex items-center"
+            <span class="text-blue-600 dark:text-blue-400 font-semibold inline-flex items-center"
               ><span class="typewriter">{company}</span></span
             > {$t('about.page.introPart2')}
           </p>
@@ -228,9 +228,9 @@
             style="animation-delay: 0.4s"
             class="fade-in-up mt-6 flex flex-wrap gap-2 justify-center lg:justify-start"
           >
-            <span class="badge-glass"><i class="fa-solid fa-flag text-rose-500"></i> {$t('common.morocco')}</span>
+            <span class="badge-glass"><i class="fa-solid fa-flag text-blue-500"></i> {$t('common.morocco')}</span>
             <span class="badge-glass"><i class="fa-solid fa-language text-blue-500"></i> {$t('about.page.languages')}</span>
-            <span class="badge-glass"><i class="fa-solid fa-briefcase text-amber-500"></i> {$t('about.page.remote')}</span>
+            <span class="badge-glass"><i class="fa-solid fa-briefcase text-blue-500"></i> {$t('about.page.remote')}</span>
           </div>
 
           <div
@@ -298,7 +298,7 @@
       <ol class="space-y-4">
         {#each experience as e}
           <li>
-            <div class="text-xs font-semibold text-purple-600 dark:text-purple-400">{e.date[$currentLang]}</div>
+            <div class="text-xs font-semibold text-blue-600 dark:text-blue-400">{e.date[$currentLang]}</div>
             <div class="font-bold text-slate-900 dark:text-white">{e.title[$currentLang]}</div>
             <p class="text-sm text-slate-600 dark:text-slate-300">{e.text[$currentLang]}</p>
           </li>
@@ -310,7 +310,7 @@
       <ol class="space-y-4">
         {#each education as e}
           <li>
-            <div class="text-xs font-semibold text-purple-600 dark:text-purple-400">{e.date}</div>
+            <div class="text-xs font-semibold text-blue-600 dark:text-blue-400">{e.date}</div>
             <div class="font-bold text-slate-900 dark:text-white">{e.title[$currentLang]}</div>
             <p class="text-sm text-slate-600 dark:text-slate-300">{e.text[$currentLang]}</p>
           </li>
@@ -325,7 +325,7 @@
   <div class="container">
     <div class="text-center mb-10">
       <span class="badge-glass mb-4">
-        <i class="fa-solid fa-address-card text-indigo-500"></i>
+        <i class="fa-solid fa-address-card text-blue-500"></i>
         {$t('about.page.contactBadge')}
       </span>
       <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
@@ -353,7 +353,7 @@
             <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">{c.value}</div>
           </div>
           <i
-            class="fa-solid fa-arrow-right text-slate-400 dark:text-slate-500 group-hover:text-purple-500 group-hover:translate-x-1 transition-all"
+            class="fa-solid fa-arrow-right text-slate-400 dark:text-slate-500 group-hover:text-blue-500 group-hover:translate-x-1 transition-all"
           ></i>
         </a>
       {/each}
@@ -376,7 +376,7 @@
     right: 0;
     top: 10%;
     bottom: 10%;
-    border-right: 2px solid #a855f7;
+    border-right: 2px solid #2563eb;
     animation: blink 0.75s step-end 0.5s 4 both;
     opacity: 0;
   }
@@ -393,17 +393,17 @@
   .avatar-conic {
     background: conic-gradient(
       from 0deg,
-      rgba(99, 102, 241, 0.0)  0%,
-      rgba(99, 102, 241, 0.5)  10%,
-      rgba(168, 85, 247, 0.7)  30%,
-      rgba(236, 72, 153, 0.7)  50%,
+      rgba(37, 99, 235, 0.0)  0%,
+      rgba(37, 99, 235, 0.5)  10%,
+      rgba(37, 99, 235, 0.7)  30%,
+      rgba(37, 99, 235, 0.7)  50%,
       rgba(6, 182, 212, 0.6)   70%,
-      rgba(99, 102, 241, 0.0) 100%
+      rgba(37, 99, 235, 0.0) 100%
     );
     -webkit-mask: radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%);
             mask: radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%);
     animation: spin-cw 10s linear infinite;
-    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.45));
+    filter: drop-shadow(0 0 12px rgba(37, 99, 235, 0.45));
   }
 
   @keyframes spin-cw {

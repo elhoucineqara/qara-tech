@@ -50,7 +50,7 @@
               <td class="px-6 py-4 whitespace-nowrap text-slate-400">
                 {formatDate(email.createdAt)}
               </td>
-              <td class="px-6 py-4 whitespace-nowrap text-purple-400">
+              <td class="px-6 py-4 whitespace-nowrap text-blue-400">
                 {formatDate(email.scheduledAt)}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-slate-400">
@@ -58,18 +58,18 @@
               </td>
               <td class="px-6 py-4">
                 {#if email.status === 'sent'}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium border border-emerald-500/20">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     Envoyé
                   </span>
                 {:else if email.status === 'pending'}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium border border-amber-500/20">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     En attente
                   </span>
                 {:else if email.status === 'failed'}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 text-xs font-medium border border-rose-500/20" title={email.error}>
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20" title={email.error}>
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     Échoué
                   </span>
                 {:else}

@@ -22,7 +22,7 @@ export const services: Service[] = [
 	{
 		slug: 'custom-web-applications',
 		icon: 'fa-solid fa-code',
-		gradient: 'from-indigo-500 to-purple-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'Custom web applications', fr: 'Applications web sur mesure' },
 		tagline: {
 			en: 'Back-offices, client portals and business platforms built around your process.',
@@ -57,7 +57,7 @@ export const services: Service[] = [
 	{
 		slug: 'elearning-lms-platforms',
 		icon: 'fa-solid fa-graduation-cap',
-		gradient: 'from-sky-500 to-cyan-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'E-learning and LMS platforms', fr: 'Plateformes e-learning et LMS' },
 		tagline: {
 			en: 'Online course platforms with learners, trainers, progress tracking and certificates.',
@@ -92,7 +92,7 @@ export const services: Service[] = [
 	{
 		slug: 'crm-call-center-integrations',
 		icon: 'fa-solid fa-headset',
-		gradient: 'from-emerald-500 to-teal-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'CRM and call-center platforms', fr: 'CRM et plateformes de centres d’appels' },
 		tagline: {
 			en: 'Connect your CRM, telephony and reporting so agents and managers work from one source of truth.',
@@ -127,7 +127,7 @@ export const services: Service[] = [
 	{
 		slug: 'ai-integration-automation',
 		icon: 'fa-solid fa-brain',
-		gradient: 'from-fuchsia-500 to-pink-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'AI integration and automation', fr: 'Intégration d’IA et automatisation' },
 		tagline: {
 			en: 'Practical AI features and automations that save hours of repetitive work.',
@@ -162,7 +162,7 @@ export const services: Service[] = [
 	{
 		slug: 'ecommerce-business-websites',
 		icon: 'fa-solid fa-cart-shopping',
-		gradient: 'from-pink-500 to-rose-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'E-commerce and business websites', fr: 'Sites e-commerce et sites vitrines' },
 		tagline: {
 			en: 'Fast, search-friendly websites and online shops that turn visitors into customers.',
@@ -197,7 +197,7 @@ export const services: Service[] = [
 	{
 		slug: 'mobile-applications',
 		icon: 'fa-solid fa-mobile-screen',
-		gradient: 'from-amber-500 to-orange-500',
+		gradient: 'from-blue-500 to-blue-500',
 		title: { en: 'Mobile applications', fr: 'Applications mobiles' },
 		tagline: {
 			en: 'Android and cross-platform apps connected to your back-end.',

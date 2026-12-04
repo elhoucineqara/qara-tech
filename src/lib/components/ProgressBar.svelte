@@ -11,16 +11,16 @@
     blue: 'bg-blue-500',
     green: 'bg-green-500',
     red: 'bg-red-500',
-    yellow: 'bg-yellow-500',
-    purple: 'bg-purple-500'
+    yellow: 'bg-blue-500',
+    purple: 'bg-blue-500'
   };
   
   const bgColorClasses = {
     blue: 'bg-blue-100',
     green: 'bg-green-100',
     red: 'bg-red-100',
-    yellow: 'bg-yellow-100',
-    purple: 'bg-purple-100'
+    yellow: 'bg-blue-100',
+    purple: 'bg-blue-100'
   };
 </script>
 

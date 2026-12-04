@@ -127,7 +127,7 @@
             <!-- Rating Stars -->
             <div class="flex justify-center mb-4">
               {#each Array(testimonial.rating) as _, i}
-                <i class="fas fa-star text-yellow-400 text-xl"></i>
+                <i class="fas fa-star text-blue-400 text-xl"></i>
               {/each}
             </div>
             
@@ -141,12 +141,12 @@
               <img 
                 src={testimonial.image} 
                 alt={testimonial.name}
-                class="w-16 h-16 rounded-full mr-4 border-4 border-indigo-100"
+                class="w-16 h-16 rounded-full mr-4 border-4 border-blue-100"
               />
               <div class="text-left">
                 <div class="font-bold text-gray-900">{testimonial.name}</div>
                 <div class="text-sm text-gray-600">{testimonial.role}</div>
-                <div class="text-xs text-indigo-600 font-semibold">{testimonial.company}</div>
+                <div class="text-xs text-blue-600 font-semibold">{testimonial.company}</div>
               </div>
             </div>
           </div>
@@ -156,7 +156,7 @@
       <!-- Navigation Arrows -->
       <button
         on:click={prevTestimonial}
-        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white rounded-full p-4 shadow-lg hover:bg-indigo-600 hover:text-white transition-all duration-300 z-20 text-gray-900 border"
+        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white rounded-full p-4 shadow-lg hover:bg-blue-600 hover:text-white transition-all duration-300 z-20 text-gray-900 border"
         aria-label="Previous testimonial"
       >
         <i class="fas fa-chevron-left text-xl"></i>
@@ -164,7 +164,7 @@
       
       <button
         on:click={nextTestimonial}
-        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white rounded-full p-4 shadow-lg hover:bg-indigo-600 hover:text-white transition-all duration-300 z-20 text-gray-900 border"
+        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white rounded-full p-4 shadow-lg hover:bg-blue-600 hover:text-white transition-all duration-300 z-20 text-gray-900 border"
         aria-label="Next testimonial"
       >
         <i class="fas fa-chevron-right text-xl"></i>
@@ -176,7 +176,7 @@
       {#each testimonials as _, index}
         <button
           on:click={() => goToTestimonial(index)}
-          class="w-3 h-3 rounded-full transition-all duration-300 {index === currentIndex ? 'bg-indigo-600 w-8' : 'bg-gray-300 hover:bg-gray-400'}"
+          class="w-3 h-3 rounded-full transition-all duration-300 {index === currentIndex ? 'bg-blue-600 w-8' : 'bg-gray-300 hover:bg-gray-400'}"
           aria-label="Go to testimonial {index + 1}"
         ></button>
       {/each}
@@ -185,15 +185,15 @@
     <!-- Stats -->
     <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
       <div class="text-center">
-        <div class="text-4xl font-bold text-indigo-600 mb-2">100%</div>
+        <div class="text-4xl font-bold text-blue-600 mb-2">100%</div>
         <div class="text-gray-600 font-medium">Client Satisfaction</div>
       </div>
       <div class="text-center">
-        <div class="text-4xl font-bold text-indigo-600 mb-2">15+</div>
+        <div class="text-4xl font-bold text-blue-600 mb-2">15+</div>
         <div class="text-gray-600 font-medium">Happy Clients</div>
       </div>
       <div class="text-center">
-        <div class="text-4xl font-bold text-indigo-600 mb-2">5.0</div>
+        <div class="text-4xl font-bold text-blue-600 mb-2">5.0</div>
         <div class="text-gray-600 font-medium">Average Rating</div>
       </div>
     </div>

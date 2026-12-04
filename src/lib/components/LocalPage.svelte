@@ -58,8 +58,8 @@
   <AnimatedBackground variant="cube" />
   <div class="container relative z-10 max-w-4xl text-center">
     <nav class="fade-in-up text-sm text-slate-500 dark:text-slate-400 mb-5" aria-label="Fil d'Ariane">
-      <a href="/fr/services" class="hover:text-purple-600">Services</a> ·
-      <a href={`/fr/services/${service.slug}`} class="hover:text-purple-600">{title}</a> · {city.name}
+      <a href="/fr/services" class="hover:text-blue-600">Services</a> ·
+      <a href={`/fr/services/${service.slug}`} class="hover:text-blue-600">{title}</a> · {city.name}
     </nav>
     <div class={`mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white text-2xl shadow-lg fade-in-up`}><i class={service.icon}></i></div>
     <h1 class="fade-in-up mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">
@@ -94,7 +94,7 @@
       <h2 class="font-bold text-slate-900 dark:text-white mb-3">Ce que vous obtenez</h2>
       <ul class="space-y-2">
         {#each service.deliverables.fr as d}
-          <li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span>{d}</span></li>
+          <li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-blue-500 mt-0.5"></i><span>{d}</span></li>
         {/each}
       </ul>
     </div>

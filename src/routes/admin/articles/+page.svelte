@@ -108,8 +108,8 @@
               </td>
               <td class="px-6 py-4">
                 {#if post.published}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium border border-emerald-500/20">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     Publié
                   </span>
                 {:else}
@@ -122,7 +122,7 @@
               <td class="px-6 py-4 text-right flex justify-end gap-1">
                 <button
                   on:click={() => openShareModal(post)}
-                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-purple-500/20 transition-all border border-transparent hover:border-purple-500/30 group relative"
+                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-blue-500/20 transition-all border border-transparent hover:border-blue-500/30 group relative"
                   title="Partager via Brevo (Email)"
                 >
                   <i class="fa-solid fa-envelope group-hover:scale-110 transition-transform"></i>
@@ -149,7 +149,7 @@
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent($page.url.origin + '/blog/' + post.slug)}&text=${encodeURIComponent(post.title.fr || post.title.en)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-2 rounded-xl text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 transition-all"
+                  class="p-2 rounded-xl text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
                   title="Twitter"
                 >
                   <i class="fa-brands fa-twitter"></i>
@@ -168,7 +168,7 @@
                   class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all"
                   title={copySuccessId === post.slug ? 'Copié !' : 'Copier le lien'}
                 >
-                  <i class="fa-solid {copySuccessId === post.slug ? 'fa-check text-emerald-400' : 'fa-link'}"></i>
+                  <i class="fa-solid {copySuccessId === post.slug ? 'fa-check text-blue-400' : 'fa-link'}"></i>
                 </button>
                 <a
                   href={`/blog/${post.slug}`}
@@ -209,7 +209,7 @@
 
       <h3 class="text-xl font-bold text-white mb-2">Partager par Email</h3>
       <p class="text-sm text-slate-400 mb-6">
-        Envoyer l'article <strong class="text-purple-400">"{selectedPost?.title.fr}"</strong> via Brevo.
+        Envoyer l'article <strong class="text-blue-400">"{selectedPost?.title.fr}"</strong> via Brevo.
       </p>
 
       <form on:submit|preventDefault={handleShare} class="space-y-4">
@@ -221,7 +221,7 @@
             required
             rows="3"
             placeholder="exemple1@domaine.com, exemple2@domaine.com..."
-            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 resize-none"
+            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
           ></textarea>
         </div>
 
@@ -231,17 +231,17 @@
             type="datetime-local"
             id="scheduledAt"
             bind:value={scheduledAt}
-            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500"
+            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           <p class="text-xs text-slate-500 mt-1">Laissez vide pour envoyer immédiatement.</p>
         </div>
 
         {#if shareStatus === 'success'}
-          <div class="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-sm flex items-center gap-2">
+          <div class="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg text-sm flex items-center gap-2">
             <i class="fa-solid fa-check-circle"></i> {scheduledAt ? 'Email planifié avec succès !' : 'Email envoyé avec succès !'}
           </div>
         {:else if shareStatus.startsWith('error')}
-          <div class="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-lg text-sm flex items-center gap-2">
+          <div class="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg text-sm flex items-center gap-2">
             <i class="fa-solid fa-triangle-exclamation"></i> {shareStatus.replace('error: ', '')}
           </div>
         {/if}
@@ -257,7 +257,7 @@
           <button
             type="submit"
             disabled={sharing || !targetEmail}
-            class="px-4 py-2 rounded-lg bg-purple-600 text-white font-medium hover:bg-purple-500 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            class="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {#if sharing}
               <i class="fa-solid fa-circle-notch fa-spin"></i> Traitement...

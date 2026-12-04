@@ -67,7 +67,7 @@
 <section class="relative pt-32 pb-12 sm:pt-40 overflow-hidden">
   <AnimatedBackground variant="cube" />
   <div class="container relative z-10 text-center max-w-3xl">
-    <div class="badge-glass mb-5 fade-in-up"><i class="fa-solid fa-briefcase text-purple-500"></i> {ui.badge[$currentLang]}</div>
+    <div class="badge-glass mb-5 fade-in-up"><i class="fa-solid fa-briefcase text-blue-500"></i> {ui.badge[$currentLang]}</div>
     <h1 class="fade-in-up text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">
       {ui.title[$currentLang]}
     </h1>
@@ -90,7 +90,7 @@
           </div>
           <div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{s.title[$currentLang]}</h2>
-            <p class="mt-1 text-purple-700 dark:text-purple-300 font-medium">{s.tagline[$currentLang]}</p>
+            <p class="mt-1 text-blue-700 dark:text-blue-300 font-medium">{s.tagline[$currentLang]}</p>
           </div>
         </div>
         <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed">{s.description[$currentLang]}</p>
@@ -100,7 +100,7 @@
             <ul class="space-y-2">
               {#each s.deliverables[$currentLang] as d}
                 <li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
-                  <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span>{d}</span>
+                  <i class="fa-solid fa-circle-check text-blue-500 mt-0.5"></i><span>{d}</span>
                 </li>
               {/each}
             </ul>

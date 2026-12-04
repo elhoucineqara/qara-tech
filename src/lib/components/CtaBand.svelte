@@ -11,14 +11,14 @@
   };
 </script>
 
-<section class="relative py-16">
+<section class="section">
   <div class="container">
-    <div class="glass-strong rounded-3xl p-8 sm:p-12 text-center">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">{txt.title[$currentLang]}</h2>
-      <p class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">{txt.text[$currentLang]}</p>
+    <div class="rounded-2xl bg-blue-700 dark:bg-blue-800 p-8 sm:p-12 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">{txt.title[$currentLang]}</h2>
+      <p class="mt-3 text-blue-100 max-w-2xl mx-auto">{txt.text[$currentLang]}</p>
       <div class="mt-7 flex flex-wrap gap-3 justify-center">
-        <a href="/contact" class="btn-primary-gradient shine"><i class="fa-solid fa-paper-plane"></i> {txt.quote[$currentLang]}</a>
-        <a href="https://wa.me/212637446431" target="_blank" rel="noopener noreferrer" class="btn-secondary-light"><i class="fa-brands fa-whatsapp"></i> {txt.wa[$currentLang]}</a>
+        <a href="/contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-white text-blue-700 hover:bg-blue-50 transition">{txt.quote[$currentLang]}</a>
+        <a href="https://wa.me/212637446431" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold border border-white/40 text-white hover:bg-white/10 transition"><i class="fa-brands fa-whatsapp"></i> {txt.wa[$currentLang]}</a>
       </div>
     </div>
   </div>
