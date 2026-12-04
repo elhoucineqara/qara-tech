@@ -29,7 +29,7 @@
     "blog": "Blog"
   },
   "header": {
-    "tagline": "Développeur Full Stack"
+    "tagline": "Services informatiques & logiciels sur mesure"
   },
   "home": {
     "badge": "Disponible pour de nouveaux projets",
@@ -451,7 +451,7 @@
     "copied": "Copié !"
   },
   "footer": {
-    "tagline": "Création de plateformes web modernes — centres de contact, LMS et logiciels d'entreprise avec Laravel, React et SvelteKit.",
+    "tagline": "Services informatiques et logiciels sur mesure : applications web, plateformes e-learning, intégrations CRM, e-commerce et automatisation IA.",
     "available": "Disponible pour de nouveaux projets",
     "navigate": "Navigation",
     "liveProjects": "Projets en ligne",
