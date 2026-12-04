@@ -30,9 +30,8 @@
     }
   ];
 
-  function isActive(href: string) {
-    return $page.url.pathname.startsWith(href);
-  }
+  $: pathname = $page.url.pathname;
+  const isActive = (path: string, href: string) => path.startsWith(href);
 </script>
 
 <!-- Mobile overlay -->
@@ -75,7 +74,7 @@
         href={link.href}
         on:click={() => (mobileOpen = false)}
         class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition
-               {isActive(link.href)
+               {isActive(pathname, link.href)
           ? 'bg-blue-500/15 text-blue-300 border border-blue-500/20'
           : 'text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent'}"
       >
