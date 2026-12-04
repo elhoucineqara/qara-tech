@@ -119,7 +119,7 @@
         <a href="/blog/{featured.slug}" class="group glass-card overflow-hidden lift block mb-8 md:grid md:grid-cols-2">
           <div class="relative h-56 md:h-full min-h-[16rem] overflow-hidden bg-gradient-to-br {fc.gradient}">
             {#if featured.image}
-              <img src={featured.image} alt={featured.title[$currentLang] || featured.title.en} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <img src={featured.image} alt={featured.title[$currentLang] || featured.title.en || featured.title.fr} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             {:else}
               <div class="absolute inset-0 flex items-center justify-center"><i class="{fc.icon} text-white/90 text-6xl"></i></div>
             {/if}
@@ -127,9 +127,9 @@
           <div class="p-7 sm:p-9 flex flex-col justify-center">
             <span class="badge-glass self-start mb-3"><i class="fa-solid fa-star text-blue-500"></i> {$currentLang === 'fr' ? 'À la une' : 'Featured'}</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              {featured.title[$currentLang] || featured.title.en}
+              {featured.title[$currentLang] || featured.title.en || featured.title.fr}
             </h2>
-            <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{featured.excerpt[$currentLang] || featured.excerpt.en}</p>
+            <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{featured.excerpt[$currentLang] || featured.excerpt.en || featured.excerpt.fr}</p>
             <div class="mt-4 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
               <span>{formatDate(featured.date, $currentLang)}</span><span>·</span>
               <span><i class="fa-solid fa-clock"></i> {featured.readTime} {$t('blog.minRead')}</span>
@@ -145,7 +145,7 @@
           <a href="/blog/{post.slug}" class="group glass-card overflow-hidden lift block text-left flex flex-col">
             <div class="relative h-44 overflow-hidden bg-gradient-to-br {c.gradient}">
               {#if post.image}
-                <img src={post.image} alt={post.title[$currentLang] || post.title.en} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={post.image} alt={post.title[$currentLang] || post.title.en || post.title.fr} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               {:else}
                 <div class="absolute inset-0 flex items-center justify-center"><i class="{c.icon} text-white/90 text-5xl"></i></div>
               {/if}
@@ -153,9 +153,9 @@
             </div>
             <div class="p-6 flex-1 flex flex-col">
               <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {post.title[$currentLang] || post.title.en}
+                {post.title[$currentLang] || post.title.en || post.title.fr}
               </h2>
-              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">{post.excerpt[$currentLang] || post.excerpt.en}</p>
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">{post.excerpt[$currentLang] || post.excerpt.en || post.excerpt.fr}</p>
               <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span>{formatDate(post.date, $currentLang)}</span>
                 <span class="flex items-center gap-1"><i class="fa-solid fa-clock"></i> {post.readTime} {$t('blog.minRead')}</span>

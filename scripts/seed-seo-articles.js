@@ -6,7 +6,7 @@ import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { articles } from './articles/seo-articles.js';
+import { articles } from './articles/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 

@@ -20,9 +20,9 @@
 
 
   $: post = data.post;
-  $: title = post.title[$currentLang] || post.title.en;
-  $: excerpt = post.excerpt[$currentLang] || post.excerpt.en;
-  $: rawContent = post.content[$currentLang] || post.content.en;
+  $: title = post.title[$currentLang] || post.title.en || post.title.fr;
+  $: excerpt = post.excerpt[$currentLang] || post.excerpt.en || post.excerpt.fr;
+  $: rawContent = post.content[$currentLang] || post.content.en || post.content.fr;
   $: renderedHtml = renderMarkdown(rawContent);
 
   function formatDate(dateString: string, lang: string): string {
