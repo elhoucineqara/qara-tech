@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { fly, fade } from 'svelte/transition';
   import { get } from 'svelte/store';
   import { t } from '$lib/i18n/i18n';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { reveal, tilt3d } from '$lib/actions/motion';
 
-  let mounted = false;
   let isSubmitting = false;
   let submitStatus: 'idle' | 'success' | 'error' = 'idle';
   let errorMessage = '';
@@ -19,7 +17,6 @@
     message: ''
   };
 
-  onMount(() => (mounted = true));
 
   async function handleSubmit() {
     if (!formData.firstName || !formData.lastName || !formData.email || !formData.message) {
@@ -110,24 +107,22 @@
   <AnimatedBackground variant="aurora" showStars={true} />
 
   <div class="container relative z-10 text-center">
-    {#if mounted}
-      <div in:fly={{ y: 20, duration: 500 }} class="badge-glass mb-5">
+      <div class="badge-glass mb-5 fade-in-up">
         <i class="fa-solid fa-paper-plane text-purple-500"></i>
         {$t('contact.badge')}
       </div>
       <h1
-        in:fly={{ y: 30, duration: 700, delay: 100 }}
-        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        style="animation-delay: 0.1s"
+        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('contact.titlePart1')} <span class="text-gradient">{$t('contact.titleHighlight')}</span>
       </h1>
       <p
-        in:fade={{ duration: 700, delay: 200 }}
-        class="mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        style="animation-delay: 0.2s"
+        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
       >
         {$t('contact.description')}
       </p>
-    {/if}
   </div>
 </section>
 
