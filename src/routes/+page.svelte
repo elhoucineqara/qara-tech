@@ -257,7 +257,7 @@
               particleCount={180}
               radius={90}
               rotationSpeed={0.005}
-              centerImage="/images/logo-eq.svg"
+              centerImage="/images/logo-emblem-512.webp"
             />
           </div>
         </div>
