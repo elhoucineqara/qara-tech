@@ -2,8 +2,6 @@
   import { fly, fade } from 'svelte/transition';
   import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
   import { t, currentLang } from '$lib/i18n/i18n';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
-  import { tilt3d, reveal } from '$lib/actions/motion';
   import { categories, categoryOf } from '$lib/content/blog';
   import CtaBand from '$lib/components/CtaBand.svelte';
 
@@ -58,22 +56,18 @@
 
 <!-- Hero -->
 <section class="relative pt-32 pb-12 sm:pt-40 overflow-hidden">
-  <AnimatedBackground variant="aurora" />
 
-  <div class="container relative z-10 text-center">
-      <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-pen-nib text-blue-500"></i>
-        {$t('blog.badge')}
-      </div>
+  <div class="container relative z-10">
+      <p class="eyebrow fade-in-up">{$t('blog.badge')}</p>
       <h1
         style="animation-delay: 0.1s"
-        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        class="fade-in-up text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('blog.titlePart1')} <span class="text-gradient">{$t('blog.titleHighlight')}</span>
       </h1>
       <p
         style="animation-delay: 0.2s"
-        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl"
       >
         {$t('blog.subtitle')}
       </p>

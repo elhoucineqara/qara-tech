@@ -1,7 +1,6 @@
 <script lang="ts">
   import { currentLang } from '$lib/i18n/i18n';
   import SEO from '$lib/components/SEO.svelte';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import FaqList from '$lib/components/FaqList.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, process, faq } from '$lib/content/site';
@@ -65,14 +64,13 @@
 </svelte:head>
 
 <section class="relative pt-32 pb-12 sm:pt-40 overflow-hidden">
-  <AnimatedBackground variant="cube" />
-  <div class="container relative z-10 text-center max-w-3xl">
-    <div class="badge-glass mb-5 fade-in-up"><i class="fa-solid fa-briefcase text-blue-500"></i> {ui.badge[$currentLang]}</div>
-    <h1 class="fade-in-up text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">
+  <div class="container relative z-10 max-w-4xl">
+    <p class="eyebrow fade-in-up">{ui.badge[$currentLang]}</p>
+    <h1 class="fade-in-up text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">
       {ui.title[$currentLang]}
     </h1>
     <p class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 leading-relaxed" style="animation-delay: 0.2s">{ui.sub[$currentLang]}</p>
-    <nav class="fade-in-up mt-8 flex flex-wrap gap-2 justify-center" style="animation-delay: 0.3s" aria-label="Services">
+    <nav class="fade-in-up mt-8 flex flex-wrap gap-2" style="animation-delay: 0.3s" aria-label="Services">
       {#each services as s}
         <a href={`#${s.slug}`} class="badge-glass hover:shadow-md transition">{s.title[$currentLang]}</a>
       {/each}
@@ -85,7 +83,7 @@
     {#each services as s}
       <article id={s.slug} class="glass-card p-6 sm:p-9 scroll-mt-28">
         <div class="flex items-start gap-4">
-          <div class={`shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br ${s.gradient} flex items-center justify-center text-white text-xl shadow-lg`}>
+          <div class={`shrink-0 w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow-lg`}>
             <i class={s.icon}></i>
           </div>
           <div>
@@ -125,7 +123,7 @@
 
 <section class="relative py-16">
   <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.processTitle[$currentLang]}</h2>
+    <h2 class="section-title mb-10">{ui.processTitle[$currentLang]}</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {#each process as step, i}
         <div class="glass-card p-6">
@@ -140,7 +138,7 @@
 
 <section class="relative py-8">
   <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.faqTitle[$currentLang]}</h2>
+    <h2 class="section-title mb-10">{ui.faqTitle[$currentLang]}</h2>
     <FaqList />
   </div>
 </section>

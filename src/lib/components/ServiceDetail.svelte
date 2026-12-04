@@ -1,7 +1,6 @@
 <script lang="ts">
   import { currentLang } from '$lib/i18n/i18n';
   import SEO from '$lib/components/SEO.svelte';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import FaqList from '$lib/components/FaqList.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, process, faq, type Service } from '$lib/content/site';
@@ -63,11 +62,10 @@
 </svelte:head>
 
 <section class="relative pt-32 pb-10 sm:pt-40 overflow-hidden">
-  <AnimatedBackground variant="cube" />
-  <div class="container relative z-10 max-w-4xl text-center">
-    <a href={`${prefix}/services`} class="badge-glass mb-5 fade-in-up"><i class="fa-solid fa-arrow-left text-blue-500"></i> {ui.all[$currentLang]}</a>
-    <div class={`mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white text-2xl shadow-lg fade-in-up`}><i class={service.icon}></i></div>
-    <h1 class="fade-in-up mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">{service.title[$currentLang]}</h1>
+  <div class="container relative z-10 max-w-4xl">
+    <a href={`${prefix}/services`} class="eyebrow inline-block mb-5 fade-in-up hover:underline">← {ui.all[$currentLang]}</a>
+    <div class={`w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white text-2xl fade-in-up`}><i class={service.icon}></i></div>
+    <h1 class="fade-in-up mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">{service.title[$currentLang]}</h1>
     <p class="fade-in-up mt-4 text-lg text-blue-700 dark:text-blue-300 font-medium" style="animation-delay: 0.2s">{service.tagline[$currentLang]}</p>
   </div>
 </section>
@@ -99,7 +97,7 @@
 
 <section class="relative py-12">
   <div class="container">
-    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-8">{ui.process[$currentLang]}</h2>
+    <h2 class="section-title mb-8">{ui.process[$currentLang]}</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {#each process as step, i}
         <div class="glass-card p-6"><div class="text-5xl font-extrabold text-gradient opacity-60">0{i + 1}</div><h3 class="mt-2 font-bold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{step.text[$currentLang]}</p></div>
@@ -122,7 +120,7 @@
 
 <section class="relative py-12">
   <div class="container">
-    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-8">{ui.faq[$currentLang]}</h2>
+    <h2 class="section-title mb-8">{ui.faq[$currentLang]}</h2>
     <FaqList />
   </div>
 </section>

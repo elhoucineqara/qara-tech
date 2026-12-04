@@ -83,6 +83,7 @@
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400;
   }
+  .eyebrow + h1 { @apply mt-3; }
   .section { @apply py-16 sm:py-20; }
   .section-alt {
     @apply py-16 sm:py-20 bg-white dark:bg-slate-900/60
