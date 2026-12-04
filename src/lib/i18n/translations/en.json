@@ -458,6 +458,7 @@
     "getInTouch": "Get in Touch",
     "rights": "All rights reserved.",
     "craftedWith": "Crafted with",
-    "craftedWithEnd": "using SvelteKit & TailwindCSS"
+    "craftedWithEnd": "using SvelteKit & TailwindCSS",
+    "privacy": "Privacy policy"
   }
 }

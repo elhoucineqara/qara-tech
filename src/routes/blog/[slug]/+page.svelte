@@ -5,7 +5,6 @@
   import { page } from '$app/stores';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { renderMarkdown } from '$lib/utils/markdown';
-  import AdSense from '$lib/components/AdSense.svelte';
 
   interface BlogPost {
     slug: string;
@@ -182,11 +181,6 @@
               </div>
             </div>
 
-            <!-- AdSense Advertisement -->
-            <div class="glass-card p-6 shadow-xl border border-white/40 dark:border-slate-800/40">
-              <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Publicité</h3>
-              <AdSense client="ca-pub-7245366364935377" slot="1234567890" format="auto" responsive={true} />
-            </div>
           </div>
         </aside>
       </div>
