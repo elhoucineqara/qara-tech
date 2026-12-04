@@ -121,81 +121,19 @@
     <div class="grid lg:grid-cols-5 gap-12 items-center">
       <!-- Avatar -->
       <div class="lg:col-span-2 flex justify-center">
-          <div class="fade-in-up relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-            <!-- Rotating conic gradient ring -->
-            <div class="avatar-conic absolute inset-0 rounded-full"></div>
-
-            <!-- Counter-rotating dashed ring -->
-            <svg
-              class="absolute inset-0 w-full h-full rotate-ccw-slow"
-              viewBox="0 0 100 100"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <circle
-                cx="50"
-                cy="50"
-                r="48"
-                stroke="url(#dashStroke)"
-                stroke-width="0.6"
-                stroke-dasharray="2 3"
-                stroke-linecap="round"
-              />
-              <defs>
-                <linearGradient id="dashStroke" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0%" stop-color="#2563eb" />
-                  <stop offset="50%" stop-color="#2563eb" />
-                  <stop offset="100%" stop-color="#06b6d4" />
-                </linearGradient>
-              </defs>
-            </svg>
-
-            <!-- Orbiting tech icons -->
-            <div class="orbit-container absolute inset-0 rotate-cw-slow">
-              {#each [
-                { icon: 'fa-brands fa-react',   color: 'text-blue-400',    pos: 'top-0 left-1/2 -translate-x-1/2' },
-                { icon: 'fa-brands fa-laravel', color: 'text-blue-500',    pos: 'right-0 top-1/2 -translate-y-1/2' },
-                { icon: 'fa-solid fa-bolt',     color: 'text-blue-400',   pos: 'bottom-0 left-1/2 -translate-x-1/2' },
-                { icon: 'fa-brands fa-node-js', color: 'text-blue-500', pos: 'left-0 top-1/2 -translate-y-1/2' }
-              ] as orb}
-                <div class="absolute {orb.pos}">
-                  <!-- Counter-rotate so icons stay upright while parent spins -->
-                  <div class="rotate-ccw-slow">
-                    <div class="w-10 h-10 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md
-                                shadow-lg shadow-blue-500/20 border border-white/70 dark:border-slate-700
-                                flex items-center justify-center">
-                      <i class="{orb.icon} {orb.color} text-lg"></i>
-                    </div>
-                  </div>
-                </div>
-              {/each}
-            </div>
-
-            <!-- Photo card (kept floating) -->
-            <div class="relative w-64 h-64 sm:w-72 sm:h-72 glass-card p-2 rounded-full animate-float">
-              <img
-                src="/images/el-houcine-qara.jpg"
-                alt="El Houcine QARA"
-                class="w-full h-full object-cover rounded-full"
-              />
-
-              <!-- Sparkle dots -->
-              <span class="sparkle absolute -top-1 left-6 w-2 h-2 rounded-full bg-blue-400"></span>
-              <span class="sparkle absolute top-12 -right-1 w-1.5 h-1.5 rounded-full bg-blue-400" style="animation-delay: -1.2s"></span>
-              <span class="sparkle absolute bottom-6 -left-2 w-2 h-2 rounded-full bg-blue-400" style="animation-delay: -2.4s"></span>
-              <span class="sparkle absolute -bottom-1 right-10 w-1.5 h-1.5 rounded-full bg-blue-300" style="animation-delay: -0.6s"></span>
-            </div>
-
-            <!-- Status badge floating -->
-            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 badge-glass animate-float z-10" style="animation-delay: -1.5s">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-              </span>
-              <span class="font-semibold">{$t('about.page.openToWork')}</span>
-            </div>
+        <div class="fade-in-up flex flex-col items-center gap-4">
+          <img
+            src="/images/el-houcine-qara.jpg"
+            alt="El Houcine QARA"
+            width="320"
+            height="320"
+            class="w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-2xl"
+          />
+          <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            {$t('about.page.openToWork')}
           </div>
+        </div>
       </div>
 
       <!-- Content -->
