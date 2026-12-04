@@ -3,7 +3,7 @@ import { ADMIN_COOKIE, verifyAdminToken } from '$lib/server/admin-auth';
 import { COLLECTIONS, getCollection } from '$lib/server/db-collections';
 // Same source of truth as scripts/seed-seo-articles.js
 // @ts-ignore - plain JS module outside src
-import { articles } from '../../../../../../scripts/articles/seo-articles.js';
+import { articles } from '../../../../../../scripts/articles/index.js';
 import type { RequestHandler } from './$types';
 
 /** Publishes (or updates) the long-form articles. Admin only. Idempotent: same slug = update. */
