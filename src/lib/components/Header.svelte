@@ -33,11 +33,9 @@
 
   $: navItems = [
     { href: '/', label: $t('nav.home') },
-    { href: '/about', label: $t('nav.about') },
-    { href: '/skills', label: $t('nav.skills') },
-    { href: '/experience', label: $t('nav.experience') },
-    { href: '/projects', label: $t('nav.projects') },
     { href: '/services', label: $t('nav.services') },
+    { href: '/projects', label: $t('nav.projects') },
+    { href: '/about', label: $t('nav.about') },
     { href: '/blog', label: $t('nav.blog') },
     { href: '/contact', label: $t('nav.contact') }
   ];

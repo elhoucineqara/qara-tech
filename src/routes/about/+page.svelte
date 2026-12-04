@@ -2,10 +2,53 @@
   import { t } from '$lib/i18n/i18n';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { tilt3d, reveal } from '$lib/actions/motion';
+  import { currentLang } from '$lib/i18n/i18n';
+  import { about } from '$lib/content/site';
+  import CtaBand from '$lib/components/CtaBand.svelte';
 
   // Affiché tel quel dans le HTML rendu côté serveur (visible par Google) ;
   // l'effet de frappe est purement CSS.
   const company = 'I-ETERIA';
+
+  const aboutUi = {
+    bio: { en: 'Background', fr: 'Parcours' },
+    exp: { en: 'Experience', fr: 'Expérience' },
+    edu: { en: 'Education', fr: 'Formation' },
+    skills: { en: 'Skills', fr: 'Compétences' },
+    langs: { en: 'Languages', fr: 'Langues' }
+  };
+  const experience = [
+    {
+      date: { en: 'Feb 2024 – present', fr: 'Fév. 2024 – aujourd’hui' },
+      title: { en: 'Web developer — I-ETERIA', fr: 'Développeur web — I-ETERIA' },
+      text: {
+        en: 'Enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
+        fr: "Plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
+      }
+    },
+    {
+      date: { en: 'Feb – Oct 2024', fr: 'Fév. – oct. 2024' },
+      title: { en: 'Web developer intern — I-ETERIA', fr: 'Stagiaire développeur web — I-ETERIA' },
+      text: { en: 'Laravel, Svelte, Node.js, MySQL and MongoDB.', fr: 'Laravel, Svelte, Node.js, MySQL et MongoDB.' }
+    }
+  ];
+  const education = [
+    {
+      date: '2025 –',
+      title: { en: 'Master’s degree in Digital Transformation', fr: 'Master en Transformation Digitale' },
+      text: { en: 'In progress.', fr: 'En cours.' }
+    },
+    {
+      date: '2023 – 2024',
+      title: { en: 'Professional bachelor’s — computer systems engineering and web technologies', fr: 'Licence professionnelle — ingénierie des systèmes informatiques et technologies web' },
+      text: { en: 'EST Sidi Bennour, Chouaib Doukkali University, El Jadida.', fr: 'EST Sidi Bennour, Université Chouaib Doukkali, El Jadida.' }
+    },
+    {
+      date: '2022 – 2023',
+      title: { en: 'Specialised technician diploma — Digital Development, Web Full Stack', fr: 'Technicien spécialisé — Développement Digital, option Web Full Stack' },
+      text: { en: 'ISTA Taourirt (OFPPT).', fr: 'ISTA Taourirt (OFPPT).' }
+    }
+  ];
 
   $: contacts = [
     {
@@ -227,6 +270,56 @@
   </div>
 </section>
 
+<!-- Background, experience, skills, education (server-rendered) -->
+<section class="relative py-12">
+  <div class="container grid lg:grid-cols-2 gap-8">
+    <div class="glass-card p-7">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">{aboutUi.bio[$currentLang]}</h2>
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed">{about.intro[$currentLang]}</p>
+      <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{about.current[$currentLang]}</p>
+      <h3 class="mt-5 font-bold text-slate-900 dark:text-white">{aboutUi.langs[$currentLang]}</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300">{about.languages[$currentLang]}</p>
+    </div>
+    <div class="glass-card p-7">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">{aboutUi.skills[$currentLang]}</h2>
+      <div class="space-y-3">
+        {#each about.skills as g}
+          <div>
+            <div class="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">{g.group[$currentLang]}</div>
+            <div class="mt-1 flex flex-wrap gap-1.5">
+              {#each g.items as item}<span class="badge-glass text-xs">{item}</span>{/each}
+            </div>
+          </div>
+        {/each}
+      </div>
+    </div>
+    <div class="glass-card p-7">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">{aboutUi.exp[$currentLang]}</h2>
+      <ol class="space-y-4">
+        {#each experience as e}
+          <li>
+            <div class="text-xs font-semibold text-purple-600 dark:text-purple-400">{e.date[$currentLang]}</div>
+            <div class="font-bold text-slate-900 dark:text-white">{e.title[$currentLang]}</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">{e.text[$currentLang]}</p>
+          </li>
+        {/each}
+      </ol>
+    </div>
+    <div class="glass-card p-7">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-4">{aboutUi.edu[$currentLang]}</h2>
+      <ol class="space-y-4">
+        {#each education as e}
+          <li>
+            <div class="text-xs font-semibold text-purple-600 dark:text-purple-400">{e.date}</div>
+            <div class="font-bold text-slate-900 dark:text-white">{e.title[$currentLang]}</div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">{e.text[$currentLang]}</p>
+          </li>
+        {/each}
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- Contact Methods -->
 <section class="relative py-16">
   <div class="container">
@@ -267,6 +360,8 @@
     </div>
   </div>
 </section>
+
+<CtaBand />
 
 <style>
   .typewriter {
