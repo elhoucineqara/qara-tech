@@ -10,6 +10,7 @@
   import { theme } from '$lib/stores/theme';
   import { currentLang, t } from '$lib/i18n/i18n';
   import { SITE_URL } from '$lib/config';
+  import { browser } from '$app/environment';
 
   type TechTheme = 'matrix' | 'neural' | 'code' | 'none';
 
@@ -23,7 +24,8 @@
     '/services': 'code',
     '/education': 'neural',
     '/contact': 'matrix',
-    '/blog': 'code'
+    '/blog': 'code',
+    '/fr/services': 'code'
   };
 
   // Une URL canonique par page, sur le domaine principal (évite le contenu
@@ -31,13 +33,22 @@
   $: canonicalUrl = `${SITE_URL}${$page.url.pathname === '/' ? '/' : $page.url.pathname.replace(/\/$/, '')}`;
   $: isPrivateRoute = $page.url.pathname.startsWith('/admin');
 
+  // /fr/... URLs are always French (so Google gets French HTML); every other URL
+  // follows the visitor's saved choice. Set before the children render, on every request.
+  $: pathIsFr = $page.url.pathname === '/fr' || $page.url.pathname.startsWith('/fr/');
+  $: {
+    if (!browser) currentLang.force(pathIsFr ? 'fr' : 'en');
+    else if (pathIsFr) currentLang.force('fr');
+    else currentLang.init();
+  }
+
   let isMobile = false;
   let reduceMotion = false;
   let enableHeavyFx = false;
 
   onMount(() => {
     theme.init();
-    currentLang.init();
+    if (!pathIsFr) currentLang.init();
 
     const mqMobile = window.matchMedia('(max-width: 768px)');
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -46,12 +46,20 @@
 </script>
 
 <SEO
-  title="IT Services — Web Apps, E-learning, CRM, AI Automation | El Houcine QARA"
-  description="Custom web applications, e-learning and LMS platforms, CRM and call-center integrations, AI automation, e-commerce websites, mobile apps and maintenance. Fixed-price quotes."
+  title={$currentLang === 'fr'
+    ? 'Services informatiques — Applications web, e-learning, CRM, IA | El Houcine QARA'
+    : 'IT Services — Web Apps, E-learning, CRM, AI Automation | El Houcine QARA'}
+  description={$currentLang === 'fr'
+    ? "Applications web sur mesure, plateformes e-learning et LMS, intégrations CRM et centres d'appels, automatisation IA, sites e-commerce, applications mobiles et maintenance. Devis à prix fixe."
+    : 'Custom web applications, e-learning and LMS platforms, CRM and call-center integrations, AI automation, e-commerce websites, mobile apps and maintenance. Fixed-price quotes.'}
   keywords="custom web application development, LMS development, CRM integration, AI automation, e-commerce website, mobile app development, software maintenance"
+  locale={$currentLang === 'fr' ? 'fr_FR' : 'en_US'}
 />
 
 <svelte:head>
+  <link rel="alternate" hreflang="en" href={`${SITE_URL}/services`} />
+  <link rel="alternate" hreflang="fr" href={`${SITE_URL}/fr/services`} />
+  <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/services`} />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   {@html `<script type="application/ld+json">${jsonLd}<\/script>`}
 </svelte:head>
@@ -106,7 +114,10 @@
             </div>
           </div>
         </div>
-        <a href="/contact" class="btn-primary-gradient shine mt-7 inline-flex"><i class="fa-solid fa-paper-plane"></i> {ui.quote[$currentLang]}</a>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/contact" class="btn-primary-gradient shine inline-flex"><i class="fa-solid fa-paper-plane"></i> {ui.quote[$currentLang]}</a>
+          <a href={`${$currentLang === 'fr' ? '/fr' : ''}/services/${s.slug}`} class="btn-secondary-light inline-flex">{$currentLang === 'fr' ? 'Voir le détail' : 'Full details'}</a>
+        </div>
       </article>
     {/each}
   </div>

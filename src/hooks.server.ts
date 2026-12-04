@@ -33,5 +33,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		});
 	}
 
-	return resolve(event);
+	// French URLs get lang="fr" in the initial HTML.
+	const isFr = event.url.pathname === '/fr' || event.url.pathname.startsWith('/fr/');
+	return resolve(event, {
+		transformPageChunk: ({ html }) => (isFr ? html.replace('<html lang="en">', '<html lang="fr">') : html)
+	});
 };

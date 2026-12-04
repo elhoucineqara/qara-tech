@@ -42,6 +42,8 @@ function createLangStore() {
         }
       }
     },
+    /** Set the language for this render without persisting it (used by /fr URLs). */
+    force: (lang: Lang) => set(lang),
     init: () => {
       if (!browser) return;
       const initial = getInitialLang();
