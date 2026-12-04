@@ -26,7 +26,7 @@
   <meta name="keywords" content={keywords} />
   <meta name="author" content={author} />
   <meta name="robots" content="index, follow" />
-  <meta name="language" content="English" />
+  <meta name="language" content={locale.startsWith('fr') ? 'French' : 'English'} />
   <meta name="revisit-after" content="7 days" />
   <meta name="theme-color" content="#8b5cf6" />
   

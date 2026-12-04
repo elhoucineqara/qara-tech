@@ -4,6 +4,8 @@
   import { t, currentLang } from '$lib/i18n/i18n';
   import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { tilt3d, reveal } from '$lib/actions/motion';
+  import { categories, categoryOf } from '$lib/content/blog';
+  import CtaBand from '$lib/components/CtaBand.svelte';
 
   interface BlogPost {
     slug: string;
@@ -21,13 +23,14 @@
   // Posts come from the server load: render them directly so they are in the HTML.
   let posts: BlogPost[] = data.posts || [];
   let loading = false;
-  let selectedTag = 'all';
+  let selectedCat = 'all';
 
 
-  $: filteredPosts =
-    selectedTag === 'all' ? posts : posts.filter((post) => post.tags.includes(selectedTag));
-
-  $: allTags = ['all', ...new Set(posts.flatMap((post) => post.tags))];
+  $: sorted = [...posts].sort((x, y) => +new Date(y.date) - +new Date(x.date));
+  $: filteredPosts = selectedCat === 'all' ? sorted : sorted.filter((p) => categoryOf(p.tags).id === selectedCat);
+  $: featured = selectedCat === 'all' ? filteredPosts[0] : undefined;
+  $: rest = featured ? filteredPosts.slice(1) : filteredPosts;
+  $: counts = Object.fromEntries(categories.map((c) => [c.id, posts.filter((p) => categoryOf(p.tags).id === c.id).length]));
 
   function formatDate(dateString: string, lang: string): string {
     const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
@@ -75,19 +78,26 @@
   </div>
 </section>
 
-<!-- Tags filter -->
+<!-- Categories -->
 <section class="relative pb-8">
   <div class="container">
     <div class="flex flex-wrap justify-center gap-2">
-      {#each allTags as tag}
+      <button
+        on:click={() => (selectedCat = 'all')}
+        class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 {selectedCat === 'all'
+          ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+          : 'bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/80'}"
+      >
+        {$t('blog.filterAll')} ({posts.length})
+      </button>
+      {#each categories.filter((c) => counts[c.id] > 0) as c}
         <button
-          on:click={() => (selectedTag = tag)}
-          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300
-                 {selectedTag === tag
+          on:click={() => (selectedCat = c.id)}
+          class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 {selectedCat === c.id
             ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
             : 'bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/80'}"
         >
-          {tag === 'all' ? $t('blog.filterAll') : tag}
+          <i class="{c.icon} mr-1.5 text-xs"></i>{c.label[$currentLang]} ({counts[c.id]})
         </button>
       {/each}
     </div>
@@ -108,56 +118,51 @@
         <p class="text-slate-600 dark:text-slate-300">{$t('blog.noPostsHint')}</p>
       </div>
     {:else}
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {#each filteredPosts as post, index}
-          <a
-            href="/blog/{post.slug}"
-            class="group glass-card overflow-hidden reveal-scale lift hover:shadow-2xl transition-all duration-500 block text-left"
-            use:reveal={{ delay: index * 100 }}
-            use:tilt3d={{ max: 8, scale: 1.02 }}
-          >
-            <div class="relative h-48 bg-slate-950 overflow-hidden">
-              <img
-                src={post.image}
-                alt={post.title[$currentLang] || post.title.en}
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+      {#if featured}
+        {@const fc = categoryOf(featured.tags)}
+        <a href="/blog/{featured.slug}" class="group glass-card overflow-hidden lift block mb-8 md:grid md:grid-cols-2">
+          <div class="relative h-56 md:h-full min-h-[16rem] overflow-hidden bg-gradient-to-br {fc.gradient}">
+            {#if featured.image}
+              <img src={featured.image} alt={featured.title[$currentLang] || featured.title.en} class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            {:else}
+              <div class="absolute inset-0 flex items-center justify-center"><i class="{fc.icon} text-white/90 text-6xl"></i></div>
+            {/if}
+          </div>
+          <div class="p-7 sm:p-9 flex flex-col justify-center">
+            <span class="badge-glass self-start mb-3"><i class="fa-solid fa-star text-amber-500"></i> {$currentLang === 'fr' ? 'À la une' : 'Featured'}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+              {featured.title[$currentLang] || featured.title.en}
+            </h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{featured.excerpt[$currentLang] || featured.excerpt.en}</p>
+            <div class="mt-4 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <span>{formatDate(featured.date, $currentLang)}</span><span>·</span>
+              <span><i class="fa-solid fa-clock"></i> {featured.readTime} {$t('blog.minRead')}</span>
             </div>
+            <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400">{$t('blog.readMore')} <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      {/if}
 
-            <div class="p-6">
-              <div class="flex flex-wrap gap-1.5 mb-3">
-                {#each post.tags.slice(0, 2) as tag}
-                  <span class="badge-tech">{tag}</span>
-                {/each}
-              </div>
-
-              <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {#each rest as post}
+          {@const c = categoryOf(post.tags)}
+          <a href="/blog/{post.slug}" class="group glass-card overflow-hidden lift block text-left flex flex-col">
+            <div class="relative h-44 overflow-hidden bg-gradient-to-br {c.gradient}">
+              {#if post.image}
+                <img src={post.image} alt={post.title[$currentLang] || post.title.en} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              {:else}
+                <div class="absolute inset-0 flex items-center justify-center"><i class="{c.icon} text-white/90 text-5xl"></i></div>
+              {/if}
+              <span class="absolute top-3 left-3 badge-glass !text-[10px]">{c.label[$currentLang]}</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                 {post.title[$currentLang] || post.title.en}
               </h2>
-
-              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
-                {post.excerpt[$currentLang] || post.excerpt.en}
-              </p>
-
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">{post.excerpt[$currentLang] || post.excerpt.en}</p>
               <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <div class="flex items-center gap-2">
-                  <span>{post.author}</span>
-                  <span>·</span>
-                  <span>{formatDate(post.date, $currentLang)}</span>
-                </div>
-                <span class="flex items-center gap-1">
-                  <i class="fa-solid fa-clock"></i>
-                  {post.readTime} {$t('blog.minRead')}
-                </span>
-              </div>
-
-              <div
-                class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400 group-hover:text-purple-800 dark:group-hover:text-purple-300 transition-colors"
-              >
-                {$t('blog.readMore')}
-                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                <span>{formatDate(post.date, $currentLang)}</span>
+                <span class="flex items-center gap-1"><i class="fa-solid fa-clock"></i> {post.readTime} {$t('blog.minRead')}</span>
               </div>
             </div>
           </a>
@@ -166,6 +171,8 @@
     {/if}
   </div>
 </section>
+
+<CtaBand />
 
 <style>
   .line-clamp-3 {
