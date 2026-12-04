@@ -29,7 +29,7 @@
     "blog": "Blog"
   },
   "header": {
-    "tagline": "Full Stack Developer"
+    "tagline": "IT services & custom software"
   },
   "home": {
     "badge": "Available for new projects",
@@ -451,7 +451,7 @@
     "copied": "Copied!"
   },
   "footer": {
-    "tagline": "Building modern web platforms — contact centers, LMS and enterprise software with Laravel, React and SvelteKit.",
+    "tagline": "IT services and custom software: web applications, e-learning platforms, CRM integrations, e-commerce and AI automation.",
     "available": "Available for new projects",
     "navigate": "Navigate",
     "liveProjects": "Live Projects",
