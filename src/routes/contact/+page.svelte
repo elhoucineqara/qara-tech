@@ -71,21 +71,21 @@
       label: $t('contact.sidebar.directLabels.email'),
       value: $t('contact.sidebar.directLabels.emailValue'),
       href: 'mailto:elhoucineqara114@gmail.com',
-      gradient: 'from-rose-400 to-pink-500'
+      gradient: 'from-blue-400 to-blue-500'
     },
     {
       icon: 'fa-brands fa-whatsapp',
       label: $t('contact.sidebar.directLabels.whatsapp'),
       value: $t('contact.sidebar.directLabels.whatsappValue'),
       href: 'https://wa.me/212637446431',
-      gradient: 'from-emerald-400 to-green-500'
+      gradient: 'from-blue-400 to-green-500'
     },
     {
       icon: 'fa-solid fa-phone',
       label: $t('contact.sidebar.directLabels.phone'),
       value: $t('contact.sidebar.directLabels.phoneValue'),
       href: 'tel:+212637446431',
-      gradient: 'from-indigo-400 to-purple-500'
+      gradient: 'from-blue-400 to-blue-500'
     }
   ];
 </script>
@@ -108,7 +108,7 @@
 
   <div class="container relative z-10 text-center">
       <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-paper-plane text-purple-500"></i>
+        <i class="fa-solid fa-paper-plane text-blue-500"></i>
         {$t('contact.badge')}
       </div>
       <h1
@@ -139,40 +139,40 @@
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                  {$t('contact.form.firstName')} <span class="text-rose-500">*</span>
+                  {$t('contact.form.firstName')} <span class="text-blue-500">*</span>
                 </label>
                 <input
                   type="text"
                   bind:value={formData.firstName}
                   placeholder="El Houcine"
                   class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100
-                         placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition"
+                         placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
               <div>
                 <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                  {$t('contact.form.lastName')} <span class="text-rose-500">*</span>
+                  {$t('contact.form.lastName')} <span class="text-blue-500">*</span>
                 </label>
                 <input
                   type="text"
                   bind:value={formData.lastName}
                   placeholder="QARA"
                   class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100
-                         placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition"
+                         placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
                 />
               </div>
             </div>
 
             <div>
               <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                {$t('contact.form.email')} <span class="text-rose-500">*</span>
+                {$t('contact.form.email')} <span class="text-blue-500">*</span>
               </label>
               <input
                 type="email"
                 bind:value={formData.email}
                 placeholder="you@email.com"
                 class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100
-                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition"
+                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
               />
             </div>
 
@@ -185,26 +185,26 @@
                 bind:value={formData.phone}
                 placeholder="+212 xxx xxx xxx"
                 class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100
-                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition"
+                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
               />
             </div>
 
             <div>
               <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                {$t('contact.form.message')} <span class="text-rose-500">*</span>
+                {$t('contact.form.message')} <span class="text-blue-500">*</span>
               </label>
               <textarea
                 rows="5"
                 bind:value={formData.message}
                 placeholder={$t('contact.form.messagePlaceholder')}
                 class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100
-                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 focus:border-purple-400 transition resize-none"
+                       placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition resize-none"
               ></textarea>
             </div>
 
             {#if submitStatus === 'success'}
               <div
-                class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 flex items-center gap-3"
+                class="p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 flex items-center gap-3"
               >
                 <i class="fa-solid fa-check-circle text-xl"></i>
                 <span>{errorMessage || $t('contact.form.successTitle')}</span>
@@ -213,7 +213,7 @@
 
             {#if submitStatus === 'error'}
               <div
-                class="p-4 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-center gap-3"
+                class="p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 text-blue-700 dark:text-blue-300 flex items-center gap-3"
               >
                 <i class="fa-solid fa-exclamation-circle text-xl"></i>
                 <span>{errorMessage}</span>
@@ -271,19 +271,19 @@
             <h3 class="font-bold text-slate-900 dark:text-white mb-4">{$t('contact.sidebar.quickInfo')}</h3>
             <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
               <li class="flex items-center gap-3">
-                <i class="fa-solid fa-clock text-purple-500 w-5"></i>
+                <i class="fa-solid fa-clock text-blue-500 w-5"></i>
                 {$t('contact.sidebar.responseTime')}
               </li>
               <li class="flex items-center gap-3">
-                <i class="fa-solid fa-globe text-purple-500 w-5"></i>
+                <i class="fa-solid fa-globe text-blue-500 w-5"></i>
                 {$t('contact.sidebar.availability')}
               </li>
               <li class="flex items-center gap-3">
-                <i class="fa-solid fa-language text-purple-500 w-5"></i>
+                <i class="fa-solid fa-language text-blue-500 w-5"></i>
                 {$t('contact.sidebar.spoken')}
               </li>
               <li class="flex items-center gap-3">
-                <i class="fa-solid fa-location-dot text-purple-500 w-5"></i>
+                <i class="fa-solid fa-location-dot text-blue-500 w-5"></i>
                 {$t('contact.sidebar.location')}
               </li>
             </ul>
@@ -293,8 +293,8 @@
           <div class="glass-card p-6 text-center" use:tilt3d={{ max: 6, scale: 1.02 }}>
             <div class="inline-flex items-center gap-2 badge-glass mb-3">
               <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
               </span>
               {$t('contact.sidebar.availableTitle')}
             </div>

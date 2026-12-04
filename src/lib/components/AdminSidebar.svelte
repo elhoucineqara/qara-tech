@@ -55,8 +55,8 @@
   <div class="px-5 py-5 border-b border-slate-800">
     <a href="/admin/messages" class="flex items-center gap-3 group">
       <div
-        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500
-               flex items-center justify-center shadow-lg shadow-purple-500/20"
+        class="w-10 h-10 rounded-xl bg-blue-600
+               flex items-center justify-center shadow-lg shadow-blue-500/20"
       >
         <i class="fa-solid fa-shield-halved text-white"></i>
       </div>
@@ -76,7 +76,7 @@
         on:click={() => (mobileOpen = false)}
         class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition
                {isActive(link.href)
-          ? 'bg-purple-500/15 text-purple-300 border border-purple-500/20'
+          ? 'bg-blue-500/15 text-blue-300 border border-blue-500/20'
           : 'text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent'}"
       >
         <i class="fa-solid {link.icon} w-4 text-center"></i>
@@ -93,7 +93,7 @@
     <div class="space-y-1.5">
       {#each links as link}
         <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-900/80">
-          <i class="fa-solid fa-database text-[10px] text-emerald-500"></i>
+          <i class="fa-solid fa-database text-[10px] text-blue-500"></i>
           <code class="text-[11px] text-slate-400 truncate">{link.collection}</code>
         </div>
       {/each}

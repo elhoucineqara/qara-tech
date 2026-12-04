@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* =========================================
-   QARA-TECH · Glassmorphic Premium Theme
+   El Houcine QARA · Clean professional theme (single blue accent)
    Light + Dark mode
    ========================================= */
 
@@ -15,73 +15,54 @@
   }
 
   body {
-    @apply text-slate-800 dark:text-slate-100;
-    font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
-    background-color: #f4f0ff;
-    background-image:
-      radial-gradient(at 12% 8%, hsla(263, 100%, 80%, 0.45) 0px, transparent 50%),
-      radial-gradient(at 86% 12%, hsla(206, 100%, 78%, 0.45) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, hsla(326, 100%, 84%, 0.32) 0px, transparent 50%),
-      radial-gradient(at 18% 92%, hsla(189, 100%, 78%, 0.38) 0px, transparent 50%),
-      radial-gradient(at 88% 88%, hsla(280, 100%, 82%, 0.38) 0px, transparent 50%);
-    background-attachment: fixed;
+    @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100;
+    font-family: 'Inter', system-ui, sans-serif;
     min-height: 100vh;
-    transition: background-color 0.4s ease;
-  }
-
-  .dark body {
-    background-color: #050414;
-    background-image:
-      radial-gradient(at 12% 8%, hsla(263, 80%, 30%, 0.55) 0px, transparent 50%),
-      radial-gradient(at 86% 12%, hsla(206, 80%, 25%, 0.55) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, hsla(326, 80%, 28%, 0.4) 0px, transparent 50%),
-      radial-gradient(at 18% 92%, hsla(189, 80%, 22%, 0.42) 0px, transparent 50%),
-      radial-gradient(at 88% 88%, hsla(280, 80%, 28%, 0.45) 0px, transparent 50%);
+    transition: background-color 0.3s ease;
   }
 }
 
 @layer components {
   /* ---------- Glass surfaces ---------- */
   .glass {
-    @apply bg-white/55 dark:bg-slate-900/55 backdrop-blur-xl
-           border border-white/60 dark:border-slate-700/60
-           shadow-[0_8px_32px_0_rgba(31,38,135,0.12)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
+    @apply bg-white dark:bg-slate-900
+           border border-slate-200 dark:border-slate-800
+           shadow-sm;
   }
 
   .glass-strong {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl
-           border border-white/70 dark:border-slate-700/70
-           shadow-[0_12px_40px_0_rgba(31,38,135,0.15)] dark:shadow-[0_12px_40px_0_rgba(0,0,0,0.5)];
+    @apply bg-white dark:bg-slate-900
+           border border-slate-200 dark:border-slate-800
+           shadow-md;
   }
 
   .glass-dark {
-    @apply bg-slate-900/55 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+    @apply bg-slate-900 border border-slate-800 shadow-md;
   }
 
   .glass-card {
-    @apply glass rounded-2xl;
+    @apply glass rounded-xl;
   }
 
   /* ---------- Buttons ---------- */
   .btn-glass {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold
-           bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl
-           border border-white/70 dark:border-slate-700/70
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold
+           bg-white dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700
            text-slate-800 dark:text-slate-100
            hover:bg-white/80 dark:hover:bg-slate-800/80 hover:shadow-lg
            transition-all duration-300;
   }
 
   .btn-primary-gradient {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white
-           bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
-           shadow-lg shadow-purple-500/30 dark:shadow-purple-500/40
-           hover:shadow-xl hover:shadow-purple-500/40 hover:-translate-y-0.5
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-white
+           bg-blue-600 hover:bg-blue-700
+           shadow-sm hover:shadow-md
            transition-all duration-300;
   }
 
   .btn-secondary-light {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold
            text-slate-700 dark:text-slate-200
            bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl
            border border-slate-200 dark:border-slate-700
@@ -91,52 +72,48 @@
 
   /* ---------- Text ---------- */
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600
-           dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400;
+    @apply text-blue-600 dark:text-blue-400;
   }
 
   .text-gradient-blue {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-600
-           dark:from-blue-400 dark:to-cyan-400;
+    @apply text-blue-600 dark:text-blue-400;
   }
 
   /* ---------- Badges ---------- */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400;
+  }
+  .section { @apply py-16 sm:py-20; }
+  .section-alt {
+    @apply py-16 sm:py-20 bg-white dark:bg-slate-900/60
+           border-y border-slate-200 dark:border-slate-800;
+  }
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white;
+  }
+  .section-sub { @apply mt-3 text-slate-600 dark:text-slate-300 max-w-2xl; }
+
   .badge-glass {
     @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium
-           bg-white/60 dark:bg-slate-800/60 backdrop-blur-md
-           border border-white/70 dark:border-slate-700/70
+           bg-slate-100 dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700
            text-slate-700 dark:text-slate-200;
   }
 
   .badge-tech {
     @apply inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium
-           bg-indigo-50 dark:bg-indigo-500/15
-           text-indigo-700 dark:text-indigo-300
-           border border-indigo-100 dark:border-indigo-500/20;
+           bg-blue-50 dark:bg-blue-500/15
+           text-blue-700 dark:text-blue-300
+           border border-blue-100 dark:border-blue-500/20;
   }
 }
 
 @layer utilities {
-  .bg-mesh-light {
-    background-color: #f8f5ff;
-    background-image:
-      radial-gradient(at 0% 0%, hsla(263, 100%, 85%, 0.5) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, hsla(206, 100%, 80%, 0.4) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, hsla(326, 100%, 85%, 0.4) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, hsla(189, 100%, 80%, 0.4) 0px, transparent 50%);
-  }
-
-  .bg-grid-light {
-    background-image:
-      linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .ring-glow-purple {
-    box-shadow:
-      0 0 0 1px rgba(168, 85, 247, 0.2),
-      0 0 30px -5px rgba(168, 85, 247, 0.35);
+  .bg-mesh-light,
+  .bg-grid-light,
+  .bg-aurora {
+    background: none;
+    animation: none;
   }
 }
 
@@ -216,40 +193,16 @@
 }
 
 /* ---------- Scrollbar ---------- */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.4);
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #818cf8, #c084fc);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #6366f1, #a855f7);
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6366f1, #a855f7);
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #818cf8, #c084fc);
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+.dark ::-webkit-scrollbar-track { background: #0f172a; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
 /* ---------- Selection ---------- */
-::selection {
-  background: rgba(168, 85, 247, 0.3);
-  color: #1e1b4b;
-}
-.dark ::selection {
-  background: rgba(168, 85, 247, 0.5);
-  color: #fff;
-}
+::selection { background: rgba(37, 99, 235, 0.25); color: inherit; }
 
 /* =========================================
    Extended animations (3D + reveal + ambient)
@@ -304,49 +257,8 @@
   will-change: transform, opacity;
 }
 
-/* ---- Aurora / mesh gradient sweep ---- */
-@keyframes aurora {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.bg-aurora {
-  background: linear-gradient(
-    120deg,
-    rgba(99,102,241,0.20),
-    rgba(168,85,247,0.20),
-    rgba(236,72,153,0.20),
-    rgba(6,182,212,0.20),
-    rgba(99,102,241,0.20)
-  );
-  background-size: 300% 300%;
-  animation: aurora 18s ease infinite;
-}
-.dark .bg-aurora {
-  background: linear-gradient(
-    120deg,
-    rgba(99,102,241,0.18),
-    rgba(168,85,247,0.18),
-    rgba(236,72,153,0.18),
-    rgba(6,182,212,0.18),
-    rgba(99,102,241,0.18)
-  );
-  background-size: 300% 300%;
-}
-
-/* ---- Shimmer text gradient (animated) ---- */
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.text-gradient-animated {
-  background-size: 200% auto;
-  background-image: linear-gradient(90deg, #6366f1, #a855f7, #ec4899, #06b6d4, #6366f1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 6s ease infinite;
-}
+.text-gradient-animated { color: #2563eb; }
+.dark .text-gradient-animated { color: #60a5fa; }
 
 /* ---- Scroll-reveal ---- */
 .js .reveal {
@@ -402,7 +314,7 @@
   will-change: transform;
 }
 .lift:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
 }
 
 /* ---- Pulse ring (decorative beacon) ---- */
@@ -439,11 +351,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(236,72,153,0.18));
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 24px rgba(168, 85, 247, 0.25) inset;
+  border: 1px solid rgba(37, 99, 235, 0.3);
 }
+
+/* Decorative motion removed for a professional look */
+.animate-drift,
+.cube-3d { display: none; }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {

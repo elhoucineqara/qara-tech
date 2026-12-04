@@ -22,7 +22,7 @@
     <article
       class="glass-card p-6 sm:p-10 text-slate-700 dark:text-slate-300 leading-relaxed space-y-5
              [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h2]:mt-8
-             [&_a]:text-purple-600 dark:[&_a]:text-purple-400 [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1"
+             [&_a]:text-blue-600 dark:[&_a]:text-blue-400 [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1"
     >
       {#if fr}
         <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Politique de confidentialité</h1>

@@ -89,13 +89,13 @@
 
 {#if loading}
   <div class="flex justify-center py-20">
-        <svg class="animate-spin h-8 w-8 text-purple-500" viewBox="0 0 24 24">
+        <svg class="animate-spin h-8 w-8 text-blue-500" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
       </div>
     {:else if error}
-      <div class="text-center py-16 text-rose-400">{error}</div>
+      <div class="text-center py-16 text-blue-400">{error}</div>
     {:else if messages.length === 0}
       <div class="text-center py-20 rounded-2xl border border-slate-800 bg-slate-900/50">
         <i class="fa-solid fa-inbox text-4xl text-slate-600 mb-4"></i>
@@ -112,16 +112,16 @@
               on:click={() => openMessage(msg)}
               class="w-full text-left p-4 rounded-xl border transition
                      {selected?.id === msg.id
-                ? 'border-purple-500/50 bg-purple-500/10'
+                ? 'border-blue-500/50 bg-blue-500/10'
                 : 'border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-900'}
-                     {!msg.read ? 'ring-1 ring-emerald-500/30' : ''}"
+                     {!msg.read ? 'ring-1 ring-blue-500/30' : ''}"
             >
               <div class="flex items-start justify-between gap-2 mb-1">
                 <span class="font-semibold text-white truncate">
                   {msg.firstName} {msg.lastName}
                 </span>
                 {#if !msg.read}
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-1.5"></span>
+                  <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-1.5"></span>
                 {/if}
               </div>
               <p class="text-xs text-slate-400 truncate">{msg.email}</p>
@@ -145,7 +145,7 @@
                 <button
                   type="button"
                   on:click={() => selected && removeMessage(selected.id)}
-                  class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/10 transition"
+                  class="p-2 rounded-lg text-blue-400 hover:bg-blue-500/10 transition"
                   title="Supprimer"
                 >
                   <i class="fa-solid fa-trash"></i>
@@ -157,7 +157,7 @@
                   href="mailto:{selected.email}"
                   class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition"
                 >
-                  <i class="fa-solid fa-envelope text-purple-400 w-5"></i>
+                  <i class="fa-solid fa-envelope text-blue-400 w-5"></i>
                   <span class="text-slate-200 break-all">{selected.email}</span>
                 </a>
                 {#if selected.phone}
@@ -165,7 +165,7 @@
                     href="tel:{selected.phone}"
                     class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition"
                   >
-                    <i class="fa-solid fa-phone text-emerald-400 w-5"></i>
+                    <i class="fa-solid fa-phone text-blue-400 w-5"></i>
                     <span class="text-slate-200">{selected.phone}</span>
                   </a>
                 {/if}
@@ -180,7 +180,7 @@
                 <a
                   href="mailto:{selected.email}?subject=Re: Contact elhoucineqara.com"
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white
-                         bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 transition"
+                         bg-blue-600 hover:opacity-90 transition"
                 >
                   <i class="fa-solid fa-reply"></i>
                   Répondre par email

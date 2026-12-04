@@ -60,21 +60,21 @@
 
 {#if loading}
       <div class="flex justify-center py-20">
-        <svg class="animate-spin h-8 w-8 text-purple-500" viewBox="0 0 24 24">
+        <svg class="animate-spin h-8 w-8 text-blue-500" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
       </div>
     {:else if error}
-      <div class="text-center py-16 text-rose-400">{error}</div>
+      <div class="text-center py-16 text-blue-400">{error}</div>
     {:else if stats}
       <!-- KPI cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {#each [
-          { label: 'Visites totales', value: stats.totals.visits, icon: 'fa-eye', color: 'from-indigo-500 to-purple-500' },
-          { label: "Aujourd'hui", value: stats.totals.today, icon: 'fa-calendar-day', color: 'from-emerald-500 to-teal-500' },
-          { label: 'Visiteurs uniques', value: stats.totals.uniqueVisitors, icon: 'fa-users', color: 'from-pink-500 to-rose-500' },
-          { label: 'Pays', value: stats.totals.countries, icon: 'fa-globe', color: 'from-amber-500 to-orange-500' }
+          { label: 'Visites totales', value: stats.totals.visits, icon: 'fa-eye', color: 'from-blue-500 to-blue-500' },
+          { label: "Aujourd'hui", value: stats.totals.today, icon: 'fa-calendar-day', color: 'from-blue-500 to-blue-500' },
+          { label: 'Visiteurs uniques', value: stats.totals.uniqueVisitors, icon: 'fa-users', color: 'from-blue-500 to-blue-500' },
+          { label: 'Pays', value: stats.totals.countries, icon: 'fa-globe', color: 'from-blue-500 to-blue-500' }
         ] as kpi}
           <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
             <div class="flex items-center justify-between mb-3">
@@ -92,7 +92,7 @@
         <!-- Countries -->
         <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
           <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-earth-africa text-purple-400"></i>
+            <i class="fa-solid fa-earth-africa text-blue-400"></i>
             Par pays
           </h2>
           {#if stats.byCountry.length === 0}
@@ -109,7 +109,7 @@
                   <div class="flex items-center gap-3 flex-shrink-0">
                     <div class="w-24 h-1.5 rounded-full bg-slate-800 overflow-hidden">
                       <div
-                        class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500"
+                        class="h-full rounded-full bg-blue-600"
                         style="width: {Math.round((row.count / stats.totals.visits) * 100)}%"
                       ></div>
                     </div>
@@ -124,7 +124,7 @@
         <!-- Pages -->
         <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
           <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-file-lines text-emerald-400"></i>
+            <i class="fa-solid fa-file-lines text-blue-400"></i>
             Pages visitées
           </h2>
           {#if stats.byPage.length === 0}
@@ -133,7 +133,7 @@
             <div class="space-y-2">
               {#each stats.byPage as row}
                 <div class="flex items-center justify-between py-2 border-b border-slate-800/80 last:border-0">
-                  <code class="text-sm text-purple-300">{row.path}</code>
+                  <code class="text-sm text-blue-300">{row.path}</code>
                   <span class="text-sm font-semibold text-slate-300">{row.count}</span>
                 </div>
               {/each}
@@ -197,7 +197,7 @@
                       <span class="text-slate-500 text-xs">· {visit.city}</span>
                     {/if}
                   </td>
-                  <td class="px-4 py-3"><code class="text-purple-300">{visit.path}</code></td>
+                  <td class="px-4 py-3"><code class="text-blue-300">{visit.path}</code></td>
                   <td class="px-4 py-3 text-slate-300 capitalize">{visit.device}</td>
                   <td class="px-4 py-3 text-slate-300">{visit.browser} / {visit.os}</td>
                   <td class="px-4 py-3 text-slate-400">{visit.language || '—'}</td>

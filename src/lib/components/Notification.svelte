@@ -39,9 +39,9 @@
     },
     warning: {
       icon: '⚠',
-      bgColor: 'bg-yellow-500',
-      textColor: 'text-yellow-800',
-      borderColor: 'border-yellow-200'
+      bgColor: 'bg-blue-500',
+      textColor: 'text-blue-800',
+      borderColor: 'border-blue-200'
     },
     info: {
       icon: 'ℹ',

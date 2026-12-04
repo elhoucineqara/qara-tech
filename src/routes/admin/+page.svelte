@@ -40,11 +40,11 @@
 
 <div class="min-h-screen flex items-center justify-center p-4">
   <div
-    class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 backdrop-blur-xl p-8 shadow-2xl shadow-purple-500/10"
+    class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 backdrop-blur-xl p-8 shadow-2xl shadow-blue-500/10"
   >
     <div class="text-center mb-8">
       <div
-        class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center"
+        class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center"
       >
         <i class="fa-solid fa-shield-halved text-white text-xl"></i>
       </div>
@@ -64,12 +64,12 @@
           autocomplete="current-password"
           placeholder="••••••••"
           class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white
-                 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/40 focus:border-purple-500"
+                 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
         />
       </div>
 
       {#if error}
-        <p class="text-sm text-rose-400 flex items-center gap-2">
+        <p class="text-sm text-blue-400 flex items-center gap-2">
           <i class="fa-solid fa-circle-exclamation"></i>
           {error}
         </p>
@@ -79,7 +79,7 @@
         type="submit"
         disabled={loading || !password}
         class="w-full py-3 rounded-xl font-semibold text-white
-               bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
+               bg-blue-600
                hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition"
       >
         {#if loading}
@@ -92,7 +92,7 @@
     </form>
 
     <p class="text-center mt-6 text-xs text-slate-500">
-      <a href="/" class="hover:text-purple-400 transition">← Retour au site</a>
+      <a href="/" class="hover:text-blue-400 transition">← Retour au site</a>
     </p>
   </div>
 </div>

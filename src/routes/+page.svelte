@@ -1,11 +1,9 @@
 <script lang="ts">
   import { currentLang } from '$lib/i18n/i18n';
   import SEO from '$lib/components/SEO.svelte';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import FaqList from '$lib/components/FaqList.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, why, process, work, about, brand } from '$lib/content/site';
-  import { tilt3d } from '$lib/actions/motion';
 
   const ui = {
     servicesBadge: { en: 'Services', fr: 'Services' },
@@ -43,48 +41,49 @@
 </svelte:head>
 
 <!-- Hero -->
-<section class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden">
-  <AnimatedBackground variant="cube" />
-  <div class="container relative z-10 text-center max-w-4xl">
-    <div class="badge-glass mb-5 fade-in-up">
-      <i class="fa-solid fa-laptop-code text-purple-500"></i>
-      {brand.tagline[$currentLang]}
+<section class="pt-32 pb-16 sm:pt-40 sm:pb-20">
+  <div class="container grid lg:grid-cols-5 gap-10 items-center">
+    <div class="lg:col-span-3">
+      <p class="eyebrow fade-in-up">{brand.tagline[$currentLang]}</p>
+      <h1 class="fade-in-up mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]" style="animation-delay: 0.1s">
+        {brand.heroTitle[$currentLang]}
+      </h1>
+      <p class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl" style="animation-delay: 0.2s">
+        {brand.heroText[$currentLang]}
+      </p>
+      <div class="fade-in-up mt-8 flex flex-wrap gap-3" style="animation-delay: 0.3s">
+        <a href="/contact" class="btn-primary-gradient">{ui.quote[$currentLang]}</a>
+        <a href="/services" class="btn-secondary-light">{ui.seeServices[$currentLang]}</a>
+      </div>
     </div>
-    <h1 class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">
-      {brand.heroTitle[$currentLang]}
-    </h1>
-    <p class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto" style="animation-delay: 0.2s">
-      {brand.heroText[$currentLang]}
-    </p>
-    <div class="fade-in-up mt-8 flex flex-wrap gap-3 justify-center" style="animation-delay: 0.3s">
-      <a href="/contact" class="btn-primary-gradient shine"><i class="fa-solid fa-paper-plane"></i> {ui.quote[$currentLang]}</a>
-      <a href="/services" class="btn-secondary-light"><i class="fa-solid fa-layer-group"></i> {ui.seeServices[$currentLang]}</a>
-    </div>
-    <div class="fade-in-up mt-8 flex flex-wrap gap-2 justify-center" style="animation-delay: 0.4s">
+    <ul class="lg:col-span-2 glass-card p-6 space-y-3 fade-in-up" style="animation-delay: 0.4s">
       {#each ui.chips[$currentLang] as chip}
-        <span class="badge-glass">{chip}</span>
+        <li class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
+          <i class="fa-solid fa-circle-check text-blue-600 dark:text-blue-400"></i>
+          <span>{chip}</span>
+        </li>
       {/each}
-    </div>
+    </ul>
   </div>
 </section>
 
 <!-- Services -->
-<section class="relative py-16">
+<section class="section-alt">
   <div class="container">
-    <div class="text-center mb-12">
-      <span class="badge-glass mb-4"><i class="fa-solid fa-briefcase text-indigo-500"></i> {ui.servicesBadge[$currentLang]}</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">{ui.servicesTitle[$currentLang]}</h2>
-      <p class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">{ui.servicesSub[$currentLang]}</p>
+    <div class="mb-10">
+      <p class="eyebrow">{ui.servicesBadge[$currentLang]}</p>
+      <h2 class="section-title mt-2">{ui.servicesTitle[$currentLang]}</h2>
+      <p class="section-sub">{ui.servicesSub[$currentLang]}</p>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {#each services as s}
-        <a href={`/services#${s.slug}`} class="group glass-card p-6 lift block" use:tilt3d>
-          <div class={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center text-white shadow-lg mb-4`}>
+        <a href={`/services#${s.slug}`} class="group glass-card p-6 lift block hover:border-blue-300 dark:hover:border-blue-700">
+          <div class="w-11 h-11 rounded-lg bg-blue-600 flex items-center justify-center text-white mb-4">
             <i class={s.icon}></i>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">{s.title[$currentLang]}</h3>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{s.title[$currentLang]}</h3>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.tagline[$currentLang]}</p>
-          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400">
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
             {ui.learn[$currentLang]} <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
           </span>
         </a>
@@ -94,15 +93,15 @@
 </section>
 
 <!-- Why -->
-<section class="relative py-16">
+<section class="section">
   <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.whyTitle[$currentLang]}</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <h2 class="section-title mb-10">{ui.whyTitle[$currentLang]}</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
       {#each why as w}
-        <div class="glass-card p-6 text-center lift">
-          <i class={`${w.icon} text-3xl text-gradient mb-3`}></i>
-          <h3 class="font-bold text-slate-900 dark:text-white">{w.title[$currentLang]}</h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{w.text[$currentLang]}</p>
+        <div class="border-t-2 border-blue-600 pt-4">
+          <i class={`${w.icon} text-xl text-blue-600 dark:text-blue-400 mb-3`}></i>
+          <h3 class="font-semibold text-slate-900 dark:text-white">{w.title[$currentLang]}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{w.text[$currentLang]}</p>
         </div>
       {/each}
     </div>
@@ -110,75 +109,75 @@
 </section>
 
 <!-- Process -->
-<section class="relative py-16">
+<section class="section-alt">
   <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.processTitle[$currentLang]}</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <h2 class="section-title mb-10">{ui.processTitle[$currentLang]}</h2>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {#each process as step, i}
-        <div class="glass-card p-6 relative overflow-hidden">
-          <div class="text-5xl font-extrabold text-gradient opacity-60">0{i + 1}</div>
-          <h3 class="mt-2 font-bold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{step.text[$currentLang]}</p>
-        </div>
+        <li class="glass-card p-6">
+          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center">{i + 1}</div>
+          <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{step.text[$currentLang]}</p>
+        </li>
       {/each}
-    </div>
+    </ol>
   </div>
 </section>
 
 <!-- Work -->
-<section class="relative py-16">
+<section class="section">
   <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.workTitle[$currentLang]}</h2>
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <h2 class="section-title">{ui.workTitle[$currentLang]}</h2>
+      <a href="/projects" class="btn-secondary-light">{ui.allWork[$currentLang]}</a>
+    </div>
     <div class="grid md:grid-cols-3 gap-6">
       {#each work as w}
-        <article class="glass-card overflow-hidden lift flex flex-col">
-          <img src={w.image} alt={w.title} loading="lazy" class="w-full h-44 object-cover object-top bg-slate-100 dark:bg-slate-800" />
+        <article class="glass-card overflow-hidden flex flex-col">
+          <img src={w.image} alt={w.title} loading="lazy" class="w-full h-44 object-cover object-top bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800" />
           <div class="p-6 flex-1 flex flex-col">
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">{w.title}</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 flex-1">{w.text[$currentLang]}</p>
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{w.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 flex-1 leading-relaxed">{w.text[$currentLang]}</p>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              {#each w.tags as tag}<span class="badge-glass text-xs">{tag}</span>{/each}
+              {#each w.tags as tag}<span class="badge-tech">{tag}</span>{/each}
             </div>
-            <a href={w.url} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400">
+            <a href={w.url} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
               {ui.visit[$currentLang]} <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
           </div>
         </article>
       {/each}
     </div>
-    <div class="text-center mt-8"><a href="/projects" class="btn-secondary-light">{ui.allWork[$currentLang]}</a></div>
   </div>
 </section>
 
 <!-- About (short) -->
-<section class="relative py-16">
-  <div class="container">
-    <div class="glass-card p-8 sm:p-10 grid md:grid-cols-3 gap-8 items-center">
-      <div class="flex justify-center">
-        <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover ring-4 ring-purple-300/40" />
+<section class="section-alt">
+  <div class="container grid md:grid-cols-3 gap-10 items-center">
+    <div class="flex justify-center">
+      <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-md" />
+    </div>
+    <div class="md:col-span-2">
+      <p class="eyebrow">{ui.aboutBadge[$currentLang]}</p>
+      <h2 class="section-title mt-2 !text-2xl sm:!text-3xl">{about.title[$currentLang]}</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{about.intro[$currentLang]}</p>
+      <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{about.current[$currentLang]}</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {#each ['Laravel', 'Node.js', 'SvelteKit', 'React', 'MySQL', 'MongoDB', 'OpenAI'] as tech}
+          <span class="badge-tech">{tech}</span>
+        {/each}
       </div>
-      <div class="md:col-span-2">
-        <span class="badge-glass mb-3"><i class="fa-solid fa-user text-purple-500"></i> {ui.aboutBadge[$currentLang]}</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{about.title[$currentLang]}</h2>
-        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{about.intro[$currentLang]}</p>
-        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{about.current[$currentLang]}</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          {#each ['Laravel', 'Node.js', 'SvelteKit', 'React', 'MySQL', 'MongoDB', 'OpenAI'] as tech}
-            <span class="badge-glass text-xs">{tech}</span>
-          {/each}
-        </div>
-        <a href="/about" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400">
-          {ui.moreAbout[$currentLang]} <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+      <a href="/about" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+        {ui.moreAbout[$currentLang]} <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="relative py-16">
-  <div class="container">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white text-center mb-10">{ui.faqTitle[$currentLang]}</h2>
+<section class="section">
+  <div class="container max-w-3xl">
+    <h2 class="section-title mb-8">{ui.faqTitle[$currentLang]}</h2>
     <FaqList limit={4} />
   </div>
 </section>

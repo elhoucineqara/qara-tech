@@ -46,7 +46,7 @@
 <header
   class="fixed top-0 inset-x-0 z-50 transition-all duration-500
          {isScrolled
-    ? 'bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border-b border-white/60 dark:border-slate-800/60 shadow-[0_4px_24px_-8px_rgba(99,102,241,0.15)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.6)]'
+    ? 'bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border-b border-white/60 dark:border-slate-800/60 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.6)]'
     : 'bg-white/30 dark:bg-slate-900/30 backdrop-blur-xl border-b border-white/30 dark:border-slate-800/30'}"
 >
   <nav class="container">
@@ -66,10 +66,7 @@
               class="w-full h-full object-contain"
             />
           </div>
-          <div
-            class="absolute inset-0 bg-gradient-to-br from-indigo-400 to-pink-400 rounded-full blur-xl opacity-40
-                   group-hover:opacity-70 transition-opacity duration-300 -z-10"
-          ></div>
+          
         </div>
         <div class="hidden xs:block sm:block">
           <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
@@ -88,13 +85,13 @@
             href={item.href}
             class="relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-300
                    {currentPath === item.href
-              ? 'text-purple-700 dark:text-purple-300 bg-purple-50/80 dark:bg-purple-500/15'
+              ? 'text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-500/15'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60'}"
           >
             {item.label}
             {#if currentPath === item.href}
               <span
-                class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500"
+                class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-blue-600"
               ></span>
             {/if}
           </a>
@@ -109,8 +106,8 @@
         <a
           href="/contact"
           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white
-                 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
-                 shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30
+                 bg-blue-600
+                 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30
                  hover:-translate-y-0.5 transition-all duration-300"
         >
           <i class="fa-solid fa-paper-plane text-xs"></i>
@@ -165,7 +162,7 @@
         on:click={closeMenu}
         class="block px-4 py-3 rounded-xl text-sm font-medium transition
                {currentPath === item.href
-          ? 'bg-gradient-to-r from-indigo-50 to-pink-50 dark:from-indigo-500/20 dark:to-pink-500/20 text-purple-700 dark:text-purple-300'
+          ? 'bg-blue-600 dark:from-blue-500/20 dark:to-blue-500/20 text-blue-700 dark:text-blue-300'
           : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/60'}"
       >
         {item.label}
@@ -175,7 +172,7 @@
       href="/contact"
       on:click={closeMenu}
       class="block mt-2 px-4 py-3 rounded-xl text-center text-sm font-semibold text-white
-             bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 shadow-md"
+             bg-blue-600 shadow-md"
     >
       <i class="fa-solid fa-paper-plane text-xs mr-2"></i>
       {$t('common.hireMe')}
