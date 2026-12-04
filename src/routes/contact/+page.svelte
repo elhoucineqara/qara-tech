@@ -2,7 +2,6 @@
   import { fly, fade } from 'svelte/transition';
   import { get } from 'svelte/store';
   import { t } from '$lib/i18n/i18n';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { reveal, tilt3d } from '$lib/actions/motion';
 
   let isSubmitting = false;
@@ -78,7 +77,7 @@
       label: $t('contact.sidebar.directLabels.whatsapp'),
       value: $t('contact.sidebar.directLabels.whatsappValue'),
       href: 'https://wa.me/212637446431',
-      gradient: 'from-blue-400 to-green-500'
+      gradient: 'from-blue-500 to-blue-600'
     },
     {
       icon: 'fa-solid fa-phone',
@@ -104,22 +103,18 @@
 
 <!-- Hero -->
 <section class="relative pt-32 pb-12 sm:pt-40 overflow-hidden">
-  <AnimatedBackground variant="aurora" showStars={true} />
 
-  <div class="container relative z-10 text-center">
-      <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-paper-plane text-blue-500"></i>
-        {$t('contact.badge')}
-      </div>
+  <div class="container relative z-10">
+      <p class="eyebrow fade-in-up">{$t('contact.badge')}</p>
       <h1
         style="animation-delay: 0.1s"
-        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        class="fade-in-up text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('contact.titlePart1')} <span class="text-gradient">{$t('contact.titleHighlight')}</span>
       </h1>
       <p
         style="animation-delay: 0.2s"
-        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl"
       >
         {$t('contact.description')}
       </p>
@@ -133,7 +128,7 @@
       <!-- Form -->
       <div class="lg:col-span-3 reveal-left" use:reveal>
           <form
-            class="glass-strong rounded-3xl p-6 sm:p-8 space-y-5"
+            class="glass-strong rounded-2xl p-6 sm:p-8 space-y-5"
             on:submit|preventDefault={handleSubmit}
           >
             <div class="grid sm:grid-cols-2 gap-5">
@@ -242,7 +237,7 @@
       <!-- Sidebar -->
       <div class="lg:col-span-2 space-y-5 reveal-right" use:reveal={{ delay: 200 }}>
           <!-- Direct contact -->
-          <div class="glass-card p-6" use:tilt3d={{ max: 5, scale: 1.01 }}>
+          <div class="glass-card p-6">
             <h3 class="font-bold text-slate-900 dark:text-white mb-4">{$t('contact.sidebar.direct')}</h3>
             <div class="space-y-3">
               {#each directContacts as c}
@@ -267,7 +262,7 @@
           </div>
 
           <!-- Info card -->
-          <div class="glass-card p-6" use:tilt3d={{ max: 5, scale: 1.01 }}>
+          <div class="glass-card p-6">
             <h3 class="font-bold text-slate-900 dark:text-white mb-4">{$t('contact.sidebar.quickInfo')}</h3>
             <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
               <li class="flex items-center gap-3">
@@ -290,7 +285,7 @@
           </div>
 
           <!-- Availability -->
-          <div class="glass-card p-6 text-center" use:tilt3d={{ max: 6, scale: 1.02 }}>
+          <div class="glass-card p-6 text-center">
             <div class="inline-flex items-center gap-2 badge-glass mb-3">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>

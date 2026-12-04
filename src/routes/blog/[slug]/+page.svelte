@@ -2,7 +2,6 @@
   import { fly } from 'svelte/transition';
   import { t, currentLang } from '$lib/i18n/i18n';
   import { page } from '$app/stores';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
   import { renderMarkdown } from '$lib/utils/markdown';
 
   interface BlogPost {
@@ -54,7 +53,6 @@
 
 <!-- Background -->
 <div class="relative min-h-screen pt-24 pb-20 overflow-hidden">
-  <AnimatedBackground variant="aurora" />
 
   <div class="container relative z-10 max-w-7xl mx-auto px-4">
     <!-- Back to Blog Button -->
@@ -152,7 +150,7 @@
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(title + ' ' + $page.url.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-green-500/10 text-green-600 dark:text-green-400 hover:bg-green-500 hover:text-white transition-all border border-green-500/20"
+                  class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-green-500 hover:text-white transition-all border border-green-500/20"
                 >
                   <span class="font-medium">WhatsApp</span>
                   <i class="fa-brands fa-whatsapp text-lg"></i>

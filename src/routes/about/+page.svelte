@@ -1,7 +1,5 @@
 <script lang="ts">
   import { t } from '$lib/i18n/i18n';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
-  import { tilt3d, reveal } from '$lib/actions/motion';
   import { currentLang } from '$lib/i18n/i18n';
   import { about } from '$lib/content/site';
   import CtaBand from '$lib/components/CtaBand.svelte';
@@ -70,7 +68,7 @@
       label: $t('about.page.labels.whatsapp'),
       value: $t('about.page.labels.whatsappValue'),
       href: 'https://wa.me/212637446431',
-      color: 'from-blue-400 to-green-500'
+      color: 'from-blue-500 to-blue-600'
     },
     {
       icon: 'fa-brands fa-linkedin-in',
@@ -117,7 +115,6 @@
 
 <!-- Hero -->
 <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden">
-  <AnimatedBackground variant="cube" showStars={true} />
 
   <div class="container relative z-10">
     <div class="grid lg:grid-cols-5 gap-12 items-center">
@@ -202,14 +199,11 @@
 
       <!-- Content -->
       <div class="lg:col-span-3 text-center lg:text-left">
-          <div class="badge-glass mb-5 fade-in-up" style="animation-duration: 0.5s">
-            <i class="fa-solid fa-user text-blue-500"></i>
-            {$t('about.page.badge')}
-          </div>
+          <p class="eyebrow fade-in-up">{$t('about.page.badge')}</p>
 
           <h1
             style="animation-delay: 0.1s"
-            class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+            class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
           >
             {$t('about.page.titlePart1')} <span class="text-gradient">{$t('about.page.titlePart2')}</span>
           </h1>
@@ -259,7 +253,6 @@
         <div
           class="glass-card p-5 text-center reveal-scale lift cursor-default"
           use:reveal={{ delay: i * 100 }}
-          use:tilt3d={{ max: 8, scale: 1.04 }}
         >
           <i class="{h.icon} text-3xl text-gradient mb-2"></i>
           <div class="text-sm font-bold text-slate-900 dark:text-white mt-2">{h.label}</div>
@@ -341,7 +334,6 @@
           rel="noopener noreferrer"
           class="group glass-card p-5 flex items-center gap-4 reveal lift transition-all"
           use:reveal={{ delay: i * 80 }}
-          use:tilt3d={{ max: 6, scale: 1.02 }}
         >
           <div
             class="w-12 h-12 rounded-xl bg-gradient-to-br {c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform"
