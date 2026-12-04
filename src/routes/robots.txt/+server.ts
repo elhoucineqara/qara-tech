@@ -9,7 +9,6 @@ export const GET: RequestHandler = () => {
 		'Allow: /',
 		'Disallow: /admin',
 		'Disallow: /api/',
-		'Disallow: /data/',
 		'',
 		`Sitemap: ${SITE_URL}/sitemap.xml`,
 		''

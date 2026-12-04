@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-  <title>Visiteurs — Admin QARATECH</title>
+  <title>Visiteurs — Admin</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

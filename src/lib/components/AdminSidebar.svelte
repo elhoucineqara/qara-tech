@@ -61,7 +61,7 @@
         <i class="fa-solid fa-shield-halved text-white"></i>
       </div>
       <div>
-        <div class="font-bold text-white leading-tight">QARATECH</div>
+        <div class="font-bold text-white leading-tight">El Houcine QARA</div>
         <div class="text-[10px] uppercase tracking-widest text-slate-500">Administration</div>
       </div>
     </a>

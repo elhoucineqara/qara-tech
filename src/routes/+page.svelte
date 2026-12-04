@@ -257,7 +257,7 @@
               particleCount={180}
               radius={90}
               rotationSpeed={0.005}
-              centerImage="/images/qaratech-icon.png"
+              centerImage="/images/logo-eq.svg"
             />
           </div>
         </div>

@@ -27,7 +27,7 @@
   };
 
   // Une URL canonique par page, sur le domaine principal (évite le contenu
-  // dupliqué entre elhoucineqara.com, www et qaratech.vercel.app).
+  // dupliqué entre elhoucineqara.com, www et les anciennes adresses).
   $: canonicalUrl = `${SITE_URL}${$page.url.pathname === '/' ? '/' : $page.url.pathname.replace(/\/$/, '')}`;
   $: isPrivateRoute = $page.url.pathname.startsWith('/admin');
 
@@ -172,14 +172,16 @@
             <a href="/" class="flex items-center gap-3 mb-4 group">
               <div class="relative">
                 <div
-                  class="w-12 h-12 rounded-full overflow-hidden
+                  class="w-12 h-12 rounded-xl overflow-hidden
                          ring-2 ring-white/60 dark:ring-purple-500/30
                          shadow-lg shadow-purple-500/30
                          group-hover:scale-105 transition-transform duration-300"
                 >
                   <img
-                    src="/images/qaratech-icon.png"
-                    alt="QARATECH logo"
+                    src="/images/logo-eq.svg"
+                    alt="El Houcine QARA"
+                    width="48"
+                    height="48"
                     class="w-full h-full object-contain"
                   />
                 </div>
@@ -187,7 +189,7 @@
               </div>
               <div>
                 <div class="text-xl font-extrabold tracking-tight leading-none">
-                  <span class="text-gradient">QARA</span><span class="text-slate-800 dark:text-slate-100">TECH</span>
+                  <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
                 </div>
                 <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{$t('header.tagline')}</div>
               </div>
@@ -283,6 +285,7 @@
         <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p class="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
             © {currentYear} <span class="font-semibold text-slate-700 dark:text-slate-200">El Houcine QARA</span>. {$t('footer.rights')}
+            · <a href="/privacy" class="underline hover:text-purple-600 dark:hover:text-purple-400">{$t('footer.privacy')}</a>
           </p>
           <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
             {$t('footer.craftedWith')}

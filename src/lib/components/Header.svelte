@@ -57,14 +57,16 @@
       <a href="/" class="group flex items-center gap-3" on:click={closeMenu}>
         <div class="relative">
           <div
-            class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden
+            class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden
                    ring-2 ring-white/60 dark:ring-purple-500/30
                    shadow-lg shadow-purple-500/30
                    group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
           >
             <img
-              src="/images/qaratech-icon.png"
-              alt="QARATECH logo"
+              src="/images/logo-eq.svg"
+              alt="El Houcine QARA"
+              width="48"
+              height="48"
               class="w-full h-full object-contain"
             />
           </div>
@@ -75,7 +77,7 @@
         </div>
         <div class="hidden xs:block sm:block">
           <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
-            <span class="text-gradient">QARA</span><span class="text-slate-800 dark:text-slate-100">TECH</span>
+            <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
           </div>
           <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide">
             {$t('header.tagline')}
