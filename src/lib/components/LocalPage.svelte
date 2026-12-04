@@ -42,6 +42,7 @@
 </script>
 
 <SEO
+  noindex={true}
   title={`${title} ${city.in} — El Houcine QARA`}
   description={`${title} ${city.in} : ${service.tagline.fr} Devis écrit gratuit, travail à distance en français, arabe et anglais.`.slice(0, 158)}
   keywords={`${title.toLowerCase()} ${city.name}, développeur ${city.name}, ${service.tech.join(', ')}`}

@@ -90,9 +90,9 @@
       "remote": "Télétravail",
       "highlights": {
         "cleanCode": "Code propre",
-        "cleanCodeValue": "15+ projets livrés",
+        "cleanCodeValue": "Projets livrés en production",
         "performance": "Performance",
-        "performanceValue": "Requêtes 60% plus rapides",
+        "performanceValue": "Requêtes optimisées",
         "teamWork": "Travail d'équipe",
         "teamWorkValue": "Équipes transverses",
         "learning": "Apprendre toujours",
@@ -145,33 +145,33 @@
         "title": "HARX",
         "subtitle": "Plateforme de centre de contact",
         "description": "Solution avancée de centre de contact dans le cloud, avec VoIP temps réel, intégration CRM et analytique IA.",
-        "impact": "Efficacité du centre d'appels +45% et satisfaction client +60%"
+        "impact": "Plateforme utilisée au quotidien par les agents et managers de centres d'appels"
       },
       "lms": {
         "title": "Dar Al-Ilm",
         "subtitle": "Plateforme d'apprentissage en ligne",
         "description": "LMS multi-entreprises pour des programmes de formation spécialisés avec cours, forum et suivi de progression.",
-        "impact": "500+ apprenants formés avec 95% de taux de complétion"
+        "impact": "Plateforme d'apprentissage multi-entreprises avec cours, forum et suivi de progression"
       },
       "hr": {
         "title": "Système RH automatisé",
         "description": "Solution complète de gestion RH avec workflows automatisés, gestion des congés et paie.",
-        "impact": "Temps de traitement RH réduit de 70% et erreurs manuelles éliminées"
+        "impact": "Processus RH numérisé remplaçant le traitement manuel"
       },
       "portfolio": {
         "title": "Portfolio assisté par IA",
         "description": "Portfolio moderne avec assistant chatbot IA intégré.",
-        "impact": "Engagement des recruteurs +80% grâce à l'assistant IA interactif"
+        "impact": "Assistant IA interactif intégré au portfolio"
       },
       "ecommerce": {
         "title": "Plateforme e-commerce",
         "description": "Solution e-commerce complète avec intégration des paiements.",
-        "impact": "Plus de 500 000 $ de transactions traitées avec 99,9% de disponibilité"
+        "impact": "Boutique en ligne avec catalogue, panier et paiements"
       },
       "chat": {
         "title": "Application de chat temps réel",
         "description": "Application de messagerie scalable avec WebSockets et appels vidéo.",
-        "impact": "Supporte 10 000+ utilisateurs simultanés avec <100ms de latence"
+        "impact": "Application de chat en temps réel basée sur WebSockets"
       },
       "bahijastore": {
         "title": "Bahija Store",
@@ -308,7 +308,7 @@
         "a4": "Création du tableau de bord admin responsive en React",
         "a5": "Intégration de la téléphonie VoIP avec distribution automatique d'appels (ACD)",
         "a6": "Système de notifications temps réel via WebSockets",
-        "a7": "Optimisation des requêtes BD réduisant le temps de réponse de 60%"
+        "a7": "Optimisation des requêtes BD pour accélérer les temps de réponse"
       },
       "lms": {
         "title": "Développeur Web — LMS Dar Al-Ilm",

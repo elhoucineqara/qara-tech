@@ -42,7 +42,7 @@ export const GET: RequestHandler = async () => {
 			(p) =>
 				`  <url>\n    <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`
 		),
-		...localPaths().map(
+		...localPaths().filter((path) => path.split('/').length <= 4).map(
 			(path) =>
 				`  <url>
     <loc>${SITE_URL}${path}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${path.split('/').length > 4 ? '0.5' : '0.7'}</priority>\n  </url>`

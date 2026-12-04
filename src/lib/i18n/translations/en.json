@@ -90,9 +90,9 @@
       "remote": "Remote",
       "highlights": {
         "cleanCode": "Clean Code",
-        "cleanCodeValue": "15+ projects shipped",
+        "cleanCodeValue": "Projects delivered in production",
         "performance": "Performance",
-        "performanceValue": "60% faster queries",
+        "performanceValue": "Optimised database queries",
         "teamWork": "Team Work",
         "teamWorkValue": "Cross-functional teams",
         "learning": "Always learning",
@@ -145,33 +145,33 @@
         "title": "HARX",
         "subtitle": "Contact Center Platform",
         "description": "Advanced cloud-based contact center solution with real-time VoIP, CRM integration and AI analytics.",
-        "impact": "Improved call center efficiency by 45% and customer satisfaction by 60%"
+        "impact": "Platform used daily by contact-center agents and managers"
       },
       "lms": {
         "title": "Dar Al-Ilm",
         "subtitle": "Online Learning Platform",
         "description": "Multi-company LMS for specialized training programs with courses, forum and progress tracking.",
-        "impact": "Trained 500+ students with 95% completion rate"
+        "impact": "Multi-company learning platform with courses, forum and progress tracking"
       },
       "hr": {
         "title": "HR Automation System",
         "description": "Complete HR management solution with automated workflows, leave management and payroll.",
-        "impact": "Reduced HR processing time by 70% and eliminated manual errors"
+        "impact": "Digital HR workflow that replaces manual processing"
       },
       "portfolio": {
         "title": "AI-Powered Portfolio",
         "description": "Modern portfolio website with integrated AI chatbot assistant.",
-        "impact": "Increased recruiter engagement by 80% with interactive AI assistant"
+        "impact": "Interactive AI assistant built into the portfolio"
       },
       "ecommerce": {
         "title": "E-Commerce Platform",
         "description": "Full-featured e-commerce solution with payment integration.",
-        "impact": "Processed $500K+ in transactions with 99.9% uptime"
+        "impact": "Online store with product catalogue, cart and payments"
       },
       "chat": {
         "title": "Real-Time Chat App",
         "description": "Scalable chat application with WebSocket communication and video calls.",
-        "impact": "Supports 10,000+ concurrent users with <100ms latency"
+        "impact": "Real-time chat application built on WebSockets"
       },
       "bahijastore": {
         "title": "Bahija Store",
@@ -308,7 +308,7 @@
         "a4": "Developed responsive admin dashboard with React",
         "a5": "Integrated VoIP telephony with automatic call distribution (ACD)",
         "a6": "Created real-time notifications system using WebSockets",
-        "a7": "Optimized database queries reducing response time by 60%"
+        "a7": "Optimized database queries to speed up response times"
       },
       "lms": {
         "title": "Web Developer — Dar Al-Ilm LMS",
