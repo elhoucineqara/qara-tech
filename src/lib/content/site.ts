@@ -402,6 +402,7 @@ export const work: {
 	title: string;
 	url: string;
 	image: string;
+	embed?: boolean;
 	tags: string[];
 	text: L;
 }[] = [
@@ -419,6 +420,7 @@ export const work: {
 		title: 'Dar Al-Ilm LMS',
 		url: 'https://learn.qaranetwork.com/',
 		image: '/images/dar-al-ilm.png',
+		embed: true,
 		tags: ['SvelteKit', 'Laravel', 'MySQL', 'i18n'],
 		text: {
 			en: 'Multilingual e-learning platform with courses, learners, trainers and administration.',
@@ -429,6 +431,7 @@ export const work: {
 		title: 'Bahija Store',
 		url: 'https://bahijastore.vercel.app/',
 		image: '/images/bahijastore-screenshot.png',
+		embed: true,
 		tags: ['Next.js', 'MongoDB', 'E-commerce'],
 		text: {
 			en: 'Online shop with product catalogue, cart and order management.',

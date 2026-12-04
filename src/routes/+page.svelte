@@ -2,6 +2,7 @@
   import { currentLang } from '$lib/i18n/i18n';
   import SEO from '$lib/components/SEO.svelte';
   import FaqList from '$lib/components/FaqList.svelte';
+  import LivePreview from '$lib/components/LivePreview.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, why, process, work, about, brand } from '$lib/content/site';
 
@@ -31,7 +32,7 @@
 </script>
 
 <SEO
-  title="IT Services & Custom Software Development — El Houcine QARA"
+  title="IT Services & Custom Software Development - El Houcine QARA"
   description="Custom web applications, e-learning platforms, CRM integrations, e-commerce sites, mobile apps and AI automation. Full stack developer in Morocco working with clients worldwide."
   keywords="IT services, custom software development, web application development, e-learning platform, LMS, CRM integration, e-commerce website, AI automation, Morocco"
 />
@@ -134,7 +135,9 @@
     <div class="grid md:grid-cols-3 gap-6">
       {#each work as w}
         <article class="glass-card overflow-hidden flex flex-col">
-          <img src={w.image} alt={w.title} loading="lazy" class="w-full h-44 object-cover object-top bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800" />
+          <div class="h-44 border-b border-slate-200 dark:border-slate-800">
+            <LivePreview url={w.url} image={w.image} title={w.title} embed={w.embed ?? false} />
+          </div>
           <div class="p-6 flex-1 flex flex-col">
             <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{w.title}</h3>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 flex-1 leading-relaxed">{w.text[$currentLang]}</p>

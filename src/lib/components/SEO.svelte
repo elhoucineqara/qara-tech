@@ -11,6 +11,7 @@
   export let type = 'website';
   export let twitterHandle = '@elhoucineqara';
   export let locale = 'en_US';
+  export let noindex = false;
   
   // URL canonique : toujours le domaine principal + le chemin (sans query string),
   // calculée côté serveur pour que Google la voie dans le HTML initial.
@@ -25,7 +26,7 @@
   <meta name="description" content={description} />
   <meta name="keywords" content={keywords} />
   <meta name="author" content={author} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
   <meta name="language" content={locale.startsWith('fr') ? 'French' : 'English'} />
   <meta name="revisit-after" content="7 days" />
   <meta name="theme-color" content="#2563eb" />

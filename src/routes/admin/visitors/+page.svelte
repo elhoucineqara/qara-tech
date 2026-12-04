@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-  <title>Visiteurs — Admin</title>
+  <title>Visiteurs - Admin</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
@@ -200,7 +200,7 @@
                   <td class="px-4 py-3"><code class="text-blue-300">{visit.path}</code></td>
                   <td class="px-4 py-3 text-slate-300 capitalize">{visit.device}</td>
                   <td class="px-4 py-3 text-slate-300">{visit.browser} / {visit.os}</td>
-                  <td class="px-4 py-3 text-slate-400">{visit.language || '—'}</td>
+                  <td class="px-4 py-3 text-slate-400">{visit.language || '-'}</td>
                 </tr>
               {:else}
                 <tr>

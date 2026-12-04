@@ -83,7 +83,7 @@
 </script>
 
 <svelte:head>
-  <title>Messages — Admin</title>
+  <title>Messages - Admin</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

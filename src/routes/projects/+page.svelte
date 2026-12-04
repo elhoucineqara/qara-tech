@@ -1,10 +1,13 @@
 <script lang="ts">
+  import { reveal } from '$lib/actions/motion';
+  import LivePreview from '$lib/components/LivePreview.svelte';
   import { fly, fade } from 'svelte/transition';
   import { t } from '$lib/i18n/i18n';
 
   let selectedCategory = 'all';
 
   interface Project {
+    embed?: boolean;
     id: number;
     key: string;
     title: string;
@@ -52,6 +55,7 @@
       gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-graduation-cap',
       image: '/images/dar-al-ilm.png',
+      embed: true,
       logo: '/images/logo_dar-alilm.svg',
       impact: $t('projects.items.lms.impact')
     },
@@ -108,9 +112,10 @@
       technologies: ['Next.js', 'Node.js', 'TailwindCSS', 'Vercel'],
       category: 'E-Commerce',
       demoUrl: 'https://bahijastore.vercel.app/',
-      gradient: 'from-blue-500 via-red-500 to-blue-500',
+      gradient: 'from-blue-500 to-blue-600',
       icon: 'fa-solid fa-store',
       image: '/images/bahijastore-screenshot.png',
+      embed: true,
       logo: '/images/bahijastore-logo.png',
       impact: $t('projects.items.bahijastore.impact')
     }
@@ -139,7 +144,7 @@
   <title>Projects · El Houcine QARA</title>
   <meta
     name="description"
-    content="Portfolio of web platforms — HARX contact center, Dar Al-Ilm LMS, HR automation, e-commerce and more."
+    content="Portfolio of web platforms - HARX contact center, Dar Al-Ilm LMS, HR automation, e-commerce and more."
   />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -186,7 +191,9 @@
           >
             <!-- Screenshot block -->
             <div class="relative h-64 bg-gradient-to-br {project.gradient} overflow-hidden">
-              {#if project.image}
+              {#if project.image && project.demoUrl && project.embed}
+                <LivePreview url={project.demoUrl} image={project.image} title={project.title} embed={true} />
+              {:else if project.image}
                 <img
                   src={project.image}
                   alt="{project.title} screenshot"
@@ -254,7 +261,7 @@
               </div>
 
               <div
-                class="mb-5 p-4 rounded-xl bg-blue-600 border border-blue-100 dark:border-blue-500/20"
+                class="mb-5 p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20"
               >
                 <p class="text-sm text-blue-700 dark:text-blue-300 flex items-start gap-2">
                   <i class="fa-solid fa-chart-line mt-0.5"></i>
@@ -317,7 +324,9 @@
           use:reveal={{ delay: i * 80 }}
         >
           <div class="relative h-40 bg-gradient-to-br {project.gradient} overflow-hidden">
-            {#if project.image}
+            {#if project.image && project.demoUrl && project.embed}
+              <LivePreview url={project.demoUrl} image={project.image} title={project.title} embed={true} />
+            {:else if project.image}
               <img
                 src={project.image}
                 alt="{project.title} screenshot"

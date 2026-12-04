@@ -1,5 +1,5 @@
 /**
- * tilt3d — Svelte action
+ * tilt3d - Svelte action
  * Applies a smooth 3D tilt effect that follows the mouse position.
  *
  * Usage:
@@ -107,7 +107,7 @@ export function tilt3d(node: HTMLElement, options: TiltOptions = {}) {
 }
 
 /**
- * reveal — Svelte action
+ * reveal - Svelte action
  * Adds `in-view` class when the element enters the viewport (uses IntersectionObserver).
  *
  * Usage:
@@ -118,7 +118,7 @@ export function tilt3d(node: HTMLElement, options: TiltOptions = {}) {
 interface RevealOptions {
   /** Delay before adding the class (ms) */
   delay?: number;
-  /** IntersectionObserver threshold (0–1) */
+  /** IntersectionObserver threshold (0-1) */
   threshold?: number;
   /** Trigger only once (default true) */
   once?: boolean;
