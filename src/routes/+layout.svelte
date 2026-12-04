@@ -172,13 +172,11 @@
             <a href="/" class="flex items-center gap-3 mb-4 group">
               <div class="relative">
                 <div
-                  class="w-12 h-12 rounded-xl overflow-hidden
-                         ring-2 ring-white/60 dark:ring-purple-500/30
-                         shadow-lg shadow-purple-500/30
+                  class="w-14 h-14
                          group-hover:scale-105 transition-transform duration-300"
                 >
                   <img
-                    src="/images/logo-eq.svg"
+                    src="/images/logo-emblem.png"
                     alt="El Houcine QARA"
                     width="48"
                     height="48"

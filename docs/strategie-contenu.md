@@ -8,7 +8,7 @@ Objectif : attirer des visiteurs qualifiés (clients potentiels) depuis Google e
 |---|---|
 | Nom de marque | **El Houcine QARA** (plus de « QARATECH ») |
 | Domaine | elhoucineqara.com |
-| Logo | Monogramme **EQ** blanc sur dégradé indigo → violet → rose (`static/images/logo-eq.svg`) |
+| Logo | Logo « Q » avec toque et balise </> (`static/images/logo-full.webp`, emblème : `logo-emblem.png`) |
 | Accroche | « Développeur Full Stack au Maroc — plateformes web, e-learning et centres d'appels » |
 | Image de partage | `static/images/og-image.jpg` (1200×630) |
 
