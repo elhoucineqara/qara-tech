@@ -83,7 +83,7 @@
 </script>
 
 <svelte:head>
-  <title>Messages — Admin QARATECH</title>
+  <title>Messages — Admin</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
@@ -178,7 +178,7 @@
 
               <div class="mt-6 flex flex-wrap gap-3">
                 <a
-                  href="mailto:{selected.email}?subject=Re: Contact QARATECH"
+                  href="mailto:{selected.email}?subject=Re: Contact elhoucineqara.com"
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white
                          bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 transition"
                 >

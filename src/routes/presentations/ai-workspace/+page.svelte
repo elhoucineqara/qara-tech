@@ -177,6 +177,11 @@
   }
 </script>
 
+<svelte:head>
+  <title>The Impact of AI on the Workspace — El Houcine QARA</title>
+  <meta name="description" content="Presentation by El Houcine QARA (ENSET Mohammedia, Master in Digital Transformation of Educational Processes) on the impact of AI on the workspace." />
+</svelte:head>
+
 <div class="min-h-screen text-white relative flex">
   <div class="absolute inset-0 bg-[#0f172a]"></div>
   <div class="absolute inset-0 bg-[#18181b] clip-diagonal"></div>

@@ -17,5 +17,6 @@ export const STATIC_PAGES: { path: string; priority: number; changefreq: string 
 	{ path: '/skills', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/education', priority: 0.5, changefreq: 'yearly' },
 	{ path: '/blog', priority: 0.8, changefreq: 'weekly' },
-	{ path: '/contact', priority: 0.8, changefreq: 'yearly' }
+	{ path: '/contact', priority: 0.8, changefreq: 'yearly' },
+	{ path: '/privacy', priority: 0.3, changefreq: 'yearly' }
 ];

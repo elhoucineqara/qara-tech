@@ -17,7 +17,7 @@ export function generateArticleEmailHtml(title: string, excerpt: string, url: st
           <!-- Header -->
           <tr>
             <td style="padding: 40px 40px 20px 40px; text-align: center; background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);">
-              <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 800; letter-spacing: 2px;">QARATECH</h1>
+              <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 800; letter-spacing: 1px;">El Houcine QARA</h1>
               <p style="margin: 5px 0 0 0; color: rgba(255, 255, 255, 0.8); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Nouvel Article</p>
             </td>
           </tr>
@@ -52,7 +52,7 @@ export function generateArticleEmailHtml(title: string, excerpt: string, url: st
           <tr>
             <td style="padding: 30px 40px; background-color: #162032; border-top: 1px solid #334155; text-align: center;">
               <p style="margin: 0; color: #64748b; font-size: 13px;">
-                Cet email a été envoyé par <strong>QaraTech</strong>.
+                Cet email a été envoyé par <strong>El Houcine QARA</strong> (elhoucineqara.com).
               </p>
             </td>
           </tr>

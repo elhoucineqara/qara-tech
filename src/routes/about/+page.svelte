@@ -152,7 +152,7 @@
             <!-- Photo card (kept floating) -->
             <div class="relative w-64 h-64 sm:w-72 sm:h-72 glass-card p-2 rounded-full animate-float">
               <img
-                src="/images/qaratech.jpg"
+                src="/images/el-houcine-qara.jpg"
                 alt="El Houcine QARA"
                 class="w-full h-full object-cover rounded-full"
               />

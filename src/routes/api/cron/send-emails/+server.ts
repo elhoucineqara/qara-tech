@@ -59,8 +59,8 @@ export const GET: RequestHandler = async ({ request }) => {
         const htmlContent = generateArticleEmailHtml(articleTitle, articleExcerpt, articleUrl);
 
         await transporter.sendMail({
-          from: `"QaraTech" <${env.SMTP_FROM || 'no-reply@qaratech.com'}>`,
-          to: env.SMTP_FROM || 'no-reply@qaratech.com',
+          from: `"El Houcine QARA" <${env.SMTP_FROM || 'no-reply@elhoucineqara.com'}>`,
+          to: env.SMTP_FROM || 'no-reply@elhoucineqara.com',
           bcc: job.email,
           subject: `Nouvel article : ${articleTitle}`,
           html: htmlContent

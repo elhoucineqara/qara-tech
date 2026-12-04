@@ -7,7 +7,7 @@
   export let description = 'Full Stack Developer specializing in Laravel, React, Svelte, Node.js. Building scalable web applications with modern technologies. 2+ years experience in enterprise solutions.';
   export let keywords = 'Full Stack Developer, Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Morocco Developer, Software Engineer, Web Applications';
   export let author = 'El Houcine QARA';
-  export let image = '/images/qaratech.jpg'; // Image optimisée pour SEO et réseaux sociaux
+  export let image = '/images/og-image.jpg'; // 1200x630, réseaux sociaux
   export let type = 'website';
   export let twitterHandle = '@elhoucineqara';
   export let locale = 'en_US';
@@ -64,7 +64,7 @@
     "@type": "Person",
     "name": "El Houcine QARA",
     "url": SITE_URL,
-    "image": fullImageUrl,
+    "image": `${SITE_URL}/images/el-houcine-qara.jpg`,
     "jobTitle": "Full Stack Developer",
     "description": description,
     "alumniOf": "ENSET Mohammedia",
@@ -91,12 +91,7 @@
       "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
       "https://github.com/elhoucineqara",
       "https://wa.me/212637446431"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "QARATECH",
-      "url": SITE_URL
-    }
+    ]
   })}</script>`}
 </svelte:head>
 
