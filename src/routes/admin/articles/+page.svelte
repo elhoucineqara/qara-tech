@@ -12,11 +12,33 @@
   let scheduledAt = '';
   let sharing = false;
   let shareStatus = '';
+  let publishing = false;
+  let publishMsg = '';
 
   onMount(() => {
     adminPageTitle.set('Articles');
     adminPageSubtitle.set('Gérer et partager vos articles de blog');
   });
+
+  async function publishSeo() {
+    if (!confirm('Publier ou mettre à jour les articles longs sur le blog ?')) return;
+    publishing = true;
+    publishMsg = '';
+    try {
+      const res = await fetch('/api/admin/articles/publish-seo', { method: 'POST' });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok) {
+        publishMsg = `${out.count} article(s) publié(s). Rechargement...`;
+        setTimeout(() => location.reload(), 1200);
+      } else {
+        publishMsg = out.error || 'Erreur lors de la publication';
+      }
+    } catch {
+      publishMsg = 'Erreur réseau';
+    } finally {
+      publishing = false;
+    }
+  }
 
   function openShareModal(post: any) {
     selectedPost = post;
@@ -80,6 +102,18 @@
 </script>
 
 <div class="space-y-6">
+  <div class="flex flex-wrap items-center gap-3">
+    <button
+      type="button"
+      on:click={publishSeo}
+      disabled={publishing}
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 transition"
+    >
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      {publishing ? 'Publication...' : 'Publier les articles longs'}
+    </button>
+    {#if publishMsg}<span class="text-sm text-slate-300">{publishMsg}</span>{/if}
+  </div>
   <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-xl">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-sm text-slate-300">
