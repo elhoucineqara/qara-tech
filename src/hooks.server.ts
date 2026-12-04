@@ -3,6 +3,7 @@ import { ensureDbCollections } from '$lib/server/db-collections';
 import { recordVisit } from '$lib/server/visitors';
 import { redirect, type Handle } from '@sveltejs/kit';
 import { SITE_URL } from '$lib/config';
+import { building } from '$app/environment';
 
 // Old hostnames that must permanently redirect to the canonical domain.
 const LEGACY_HOSTS = new Set(['qaratech.vercel.app', 'www.elhoucineqara.com']);
@@ -13,6 +14,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (LEGACY_HOSTS.has(event.url.hostname)) {
 		redirect(301, `${SITE_URL}${event.url.pathname}${event.url.search}`);
 	}
+
+	// Prerendering (robots.txt, llms.txt) runs at build time: no database, no tracking.
+	if (building) return resolve(event);
 
 	if (!dbReady) {
 		dbReady = true;

@@ -10,7 +10,7 @@ const config = {
 	kit: {
 		// Configuration optimisée pour Vercel
 		adapter: adapter({
-			runtime: 'nodejs20.x'
+			runtime: 'nodejs22.x'
 		})
 	}
 };
