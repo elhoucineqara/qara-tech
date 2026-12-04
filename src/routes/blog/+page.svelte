@@ -41,7 +41,7 @@
 </script>
 
 <svelte:head>
-  <title>{$currentLang === 'fr' ? 'Blog — Développement web, e-learning et IA' : 'Blog — Web development, e-learning and AI'} | El Houcine QARA</title>
+  <title>{$currentLang === 'fr' ? 'Blog - Développement web, e-learning et IA' : 'Blog - Web development, e-learning and AI'} | El Houcine QARA</title>
   <meta
     name="description"
     content={$currentLang === 'fr'

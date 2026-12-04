@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-  <title>Admin — El Houcine QARA</title>
+  <title>Admin - El Houcine QARA</title>
   <meta name="robots" content="noindex, nofollow" />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -49,7 +49,7 @@
         <i class="fa-solid fa-shield-halved text-white text-xl"></i>
       </div>
       <h1 class="text-2xl font-bold text-white">Admin</h1>
-      <p class="text-sm text-slate-400 mt-2">Accès réservé — messages de contact</p>
+      <p class="text-sm text-slate-400 mt-2">Accès réservé - messages de contact</p>
     </div>
 
     <form class="space-y-4" on:submit|preventDefault={handleLogin}>

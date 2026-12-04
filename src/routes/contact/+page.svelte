@@ -90,7 +90,7 @@
 </script>
 
 <svelte:head>
-  <title>Contact — El Houcine QARA</title>
+  <title>Contact - El Houcine QARA</title>
   <meta
     name="description"
     content="Get in touch for collaboration, freelance projects or job opportunities."

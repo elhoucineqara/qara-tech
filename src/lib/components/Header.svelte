@@ -162,7 +162,7 @@
         on:click={closeMenu}
         class="block px-4 py-3 rounded-xl text-sm font-medium transition
                {currentPath === item.href
-          ? 'bg-blue-600 dark:from-blue-500/20 dark:to-blue-500/20 text-blue-700 dark:text-blue-300'
+          ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
           : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/60'}"
       >
         {item.label}

@@ -6,7 +6,7 @@ export const prerender = true;
 // llms.txt (https://llmstxt.org): a plain-language summary that AI assistants and
 // answer engines can read to understand who the site is about and where to look.
 export const GET: RequestHandler = () => {
-	const body = `# El Houcine QARA — IT services and custom software
+	const body = `# El Houcine QARA - IT services and custom software
 
 > El Houcine QARA offers IT services from Morocco: custom web applications, e-learning (LMS)
 > platforms, CRM and call-center integrations, AI automation, e-commerce websites, mobile apps

@@ -46,8 +46,8 @@
 
 <SEO
   title={$currentLang === 'fr'
-    ? 'Services informatiques — Applications web, e-learning, CRM, IA | El Houcine QARA'
-    : 'IT Services — Web Apps, E-learning, CRM, AI Automation | El Houcine QARA'}
+    ? 'Services informatiques - Applications web, e-learning, CRM, IA | El Houcine QARA'
+    : 'IT Services - Web Apps, E-learning, CRM, AI Automation | El Houcine QARA'}
   description={$currentLang === 'fr'
     ? "Applications web sur mesure, plateformes e-learning et LMS, intégrations CRM et centres d'appels, automatisation IA, sites e-commerce, applications mobiles et maintenance. Devis à prix fixe."
     : 'Custom web applications, e-learning and LMS platforms, CRM and call-center integrations, AI automation, e-commerce websites, mobile apps and maintenance. Fixed-price quotes.'}

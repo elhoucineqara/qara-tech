@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>{title} — El Houcine QARA</title>
+  <title>{title} - El Houcine QARA</title>
   <meta name="description" content={excerpt} />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"

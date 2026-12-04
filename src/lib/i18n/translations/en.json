@@ -37,7 +37,7 @@
     "name": "El Houcine",
     "titlePart1": "Full Stack",
     "titlePart2": "Developer",
-    "subtitle": "I build modern, scalable web platforms — from",
+    "subtitle": "I build modern, scalable web platforms - from",
     "subtitleHighlight1": "contact centers",
     "subtitleAnd": "and",
     "subtitleHighlight2": "learning platforms",
@@ -84,15 +84,15 @@
       "titlePart1": "Full Stack",
       "titlePart2": "Developer",
       "introPart1": "Currently at",
-      "introPart2": "— building enterprise platforms with passion. Pursuing a Master's in Digital Transformation with 2+ years of hands-on experience, I turn ideas into production-grade software.",
+      "introPart2": "- building enterprise platforms with passion. Pursuing a Master's in Digital Transformation with 2+ years of hands-on experience, I turn ideas into production-grade software.",
       "openToWork": "Open to work",
       "languages": "EN · FR · AR",
       "remote": "Remote",
       "highlights": {
         "cleanCode": "Clean Code",
-        "cleanCodeValue": "15+ projects shipped",
+        "cleanCodeValue": "Projects delivered in production",
         "performance": "Performance",
-        "performanceValue": "60% faster queries",
+        "performanceValue": "Optimised database queries",
         "teamWork": "Team Work",
         "teamWorkValue": "Cross-functional teams",
         "learning": "Always learning",
@@ -145,33 +145,33 @@
         "title": "HARX",
         "subtitle": "Contact Center Platform",
         "description": "Advanced cloud-based contact center solution with real-time VoIP, CRM integration and AI analytics.",
-        "impact": "Improved call center efficiency by 45% and customer satisfaction by 60%"
+        "impact": "Platform used daily by contact-center agents and managers"
       },
       "lms": {
         "title": "Dar Al-Ilm",
         "subtitle": "Online Learning Platform",
         "description": "Multi-company LMS for specialized training programs with courses, forum and progress tracking.",
-        "impact": "Trained 500+ students with 95% completion rate"
+        "impact": "Multi-company learning platform with courses, forum and progress tracking"
       },
       "hr": {
         "title": "HR Automation System",
         "description": "Complete HR management solution with automated workflows, leave management and payroll.",
-        "impact": "Reduced HR processing time by 70% and eliminated manual errors"
+        "impact": "Digital HR workflow that replaces manual processing"
       },
       "portfolio": {
         "title": "AI-Powered Portfolio",
         "description": "Modern portfolio website with integrated AI chatbot assistant.",
-        "impact": "Increased recruiter engagement by 80% with interactive AI assistant"
+        "impact": "Interactive AI assistant built into the portfolio"
       },
       "ecommerce": {
         "title": "E-Commerce Platform",
         "description": "Full-featured e-commerce solution with payment integration.",
-        "impact": "Processed $500K+ in transactions with 99.9% uptime"
+        "impact": "Online store with product catalogue, cart and payments"
       },
       "chat": {
         "title": "Real-Time Chat App",
         "description": "Scalable chat application with WebSocket communication and video calls.",
-        "impact": "Supports 10,000+ concurrent users with <100ms latency"
+        "impact": "Real-time chat application built on WebSockets"
       },
       "bahijastore": {
         "title": "Bahija Store",
@@ -195,7 +195,7 @@
         "planning": "Planning",
         "planningDesc": "I design the architecture and break work into milestones.",
         "building": "Building",
-        "buildingDesc": "I code, test and ship — with regular demos.",
+        "buildingDesc": "I code, test and ship - with regular demos.",
         "support": "Support",
         "supportDesc": "Maintenance, monitoring and iterations after launch."
       }
@@ -203,7 +203,7 @@
     "cta": {
       "title": "Ready to",
       "titleHighlight": "start",
-      "subtitle": "Tell me about your project — I'll get back within 24h with a free estimate.",
+      "subtitle": "Tell me about your project - I'll get back within 24h with a free estimate.",
       "button": "Request a Quote"
     },
     "items": {
@@ -293,13 +293,13 @@
     "subtitle": "2+ years of experience building innovative solutions for enterprise clients.",
     "cta": {
       "title": "Looking for an experienced developer?",
-      "subtitle": "I'm currently open to new opportunities — full-time, contract or freelance."
+      "subtitle": "I'm currently open to new opportunities - full-time, contract or freelance."
     },
     "items": {
       "harx": {
-        "title": "Full Stack Developer — HARX Contact Center",
+        "title": "Full Stack Developer - HARX Contact Center",
         "company": "I-ETERIA",
-        "period": "Feb 2024 — Present",
+        "period": "Feb 2024 - Present",
         "location": "Remote",
         "description": "Leading development of HARX, an advanced cloud-based contact center solution. Architecting a comprehensive VoIP platform with real-time communication, intelligent call routing, CRM integration and analytics dashboards.",
         "a1": "Designed real-time call management system with WebRTC integration",
@@ -308,12 +308,12 @@
         "a4": "Developed responsive admin dashboard with React",
         "a5": "Integrated VoIP telephony with automatic call distribution (ACD)",
         "a6": "Created real-time notifications system using WebSockets",
-        "a7": "Optimized database queries reducing response time by 60%"
+        "a7": "Optimized database queries to speed up response times"
       },
       "lms": {
-        "title": "Web Developer — Dar Al-Ilm LMS",
+        "title": "Web Developer - Dar Al-Ilm LMS",
         "company": "I-ETERIA",
-        "period": "Feb 2024 — Oct 2024",
+        "period": "Feb 2024 - Oct 2024",
         "location": "Remote",
         "description": "Developed a comprehensive multi-company Learning Management System for HARX organization, delivering specialized trading training programs with course management, progress tracking and certifications.",
         "a1": "Architected multi-company LMS platform for trader training programs",
@@ -324,9 +324,9 @@
         "a6": "Implemented reporting system for tracking learner performance"
       },
       "hr": {
-        "title": "Full Stack Developer — HR Automation",
+        "title": "Full Stack Developer - HR Automation",
         "company": "HR Automation Project",
-        "period": "March 2023 — April 2023",
+        "period": "March 2023 - April 2023",
         "location": "Remote",
         "description": "Developed an HR management system automating employee onboarding, leave management, payroll processing and performance evaluation.",
         "a1": "Designed employee management dashboard with real-time data visualization",
@@ -338,7 +338,7 @@
       "electronics": {
         "title": "Electronics Repair Technician",
         "company": "C2EZ",
-        "period": "Feb 2020 — Mar 2020",
+        "period": "Feb 2020 - Mar 2020",
         "location": "Casablanca, Morocco",
         "description": "Specialized in electronics card conception and repair, Arduino programming and machine software troubleshooting.",
         "a1": "Electronics card design and repair",
@@ -351,7 +351,7 @@
     "badge": "Education",
     "titlePart1": "Academic",
     "titleHighlight": "Excellence",
-    "subtitle": "From physical sciences to digital transformation — a journey of continuous learning.",
+    "subtitle": "From physical sciences to digital transformation - a journey of continuous learning.",
     "period": "Period",
     "certsBadge": "Certifications & Skills",
     "certsTitle": "Continuously",
@@ -373,7 +373,7 @@
         "description": "Comprehensive software engineering program covering advanced programming, software architecture, project management and modern development methodologies."
       },
       "tech": {
-        "degree": "Specialized Technician Diploma — Digital Development, Web Full Stack",
+        "degree": "Specialized Technician Diploma - Digital Development, Web Full Stack",
         "school": "ISTA TAOURIRT, Morocco",
         "description": "Intensive program focused on full-stack web development, covering frontend & backend technologies with hands-on project experience."
       },
@@ -392,7 +392,7 @@
       "laravel": { "title": "Laravel Expert", "sub": "Framework Mastery", "desc": "Advanced backend dev, RESTful APIs and microservices" },
       "react": { "title": "React Developer", "sub": "Frontend Excellence", "desc": "React, Redux, Hooks and modern frontend patterns" },
       "node": { "title": "Node.js Expert", "sub": "Server-Side Pro", "desc": "Scalable backend with Node, Express and real-time comms" },
-      "db": { "title": "Database Design", "sub": "Data Architect", "desc": "MySQL, MongoDB, PostgreSQL, Redis — optimized design" },
+      "db": { "title": "Database Design", "sub": "Data Architect", "desc": "MySQL, MongoDB, PostgreSQL, Redis - optimized design" },
       "cloud": { "title": "Cloud Computing", "sub": "AWS & Azure", "desc": "Cloud deployment, scalability and DevOps practices" },
       "agile": { "title": "Agile & Scrum", "sub": "Project Management", "desc": "Agile methodologies, Scrum, JIRA and team collaboration" }
     }

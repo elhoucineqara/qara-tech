@@ -37,7 +37,7 @@
     "name": "El Houcine",
     "titlePart1": "Développeur",
     "titlePart2": "Full Stack",
-    "subtitle": "Je conçois des plateformes web modernes et évolutives — des",
+    "subtitle": "Je conçois des plateformes web modernes et évolutives - des",
     "subtitleHighlight1": "centres d'appels",
     "subtitleAnd": "aux",
     "subtitleHighlight2": "plateformes d'apprentissage",
@@ -84,15 +84,15 @@
       "titlePart1": "Développeur",
       "titlePart2": "Full Stack",
       "introPart1": "Actuellement chez",
-      "introPart2": "— je construis des plateformes d'entreprise avec passion. En Master de Transformation Numérique et fort de 2+ ans d'expérience, je transforme les idées en logiciels prêts pour la production.",
+      "introPart2": "- je construis des plateformes d'entreprise avec passion. En Master de Transformation Numérique et fort de 2+ ans d'expérience, je transforme les idées en logiciels prêts pour la production.",
       "openToWork": "Ouvert aux offres",
       "languages": "FR · EN · AR",
       "remote": "Télétravail",
       "highlights": {
         "cleanCode": "Code propre",
-        "cleanCodeValue": "15+ projets livrés",
+        "cleanCodeValue": "Projets livrés en production",
         "performance": "Performance",
-        "performanceValue": "Requêtes 60% plus rapides",
+        "performanceValue": "Requêtes optimisées",
         "teamWork": "Travail d'équipe",
         "teamWorkValue": "Équipes transverses",
         "learning": "Apprendre toujours",
@@ -145,33 +145,33 @@
         "title": "HARX",
         "subtitle": "Plateforme de centre de contact",
         "description": "Solution avancée de centre de contact dans le cloud, avec VoIP temps réel, intégration CRM et analytique IA.",
-        "impact": "Efficacité du centre d'appels +45% et satisfaction client +60%"
+        "impact": "Plateforme utilisée au quotidien par les agents et managers de centres d'appels"
       },
       "lms": {
         "title": "Dar Al-Ilm",
         "subtitle": "Plateforme d'apprentissage en ligne",
         "description": "LMS multi-entreprises pour des programmes de formation spécialisés avec cours, forum et suivi de progression.",
-        "impact": "500+ apprenants formés avec 95% de taux de complétion"
+        "impact": "Plateforme d'apprentissage multi-entreprises avec cours, forum et suivi de progression"
       },
       "hr": {
         "title": "Système RH automatisé",
         "description": "Solution complète de gestion RH avec workflows automatisés, gestion des congés et paie.",
-        "impact": "Temps de traitement RH réduit de 70% et erreurs manuelles éliminées"
+        "impact": "Processus RH numérisé remplaçant le traitement manuel"
       },
       "portfolio": {
         "title": "Portfolio assisté par IA",
         "description": "Portfolio moderne avec assistant chatbot IA intégré.",
-        "impact": "Engagement des recruteurs +80% grâce à l'assistant IA interactif"
+        "impact": "Assistant IA interactif intégré au portfolio"
       },
       "ecommerce": {
         "title": "Plateforme e-commerce",
         "description": "Solution e-commerce complète avec intégration des paiements.",
-        "impact": "Plus de 500 000 $ de transactions traitées avec 99,9% de disponibilité"
+        "impact": "Boutique en ligne avec catalogue, panier et paiements"
       },
       "chat": {
         "title": "Application de chat temps réel",
         "description": "Application de messagerie scalable avec WebSockets et appels vidéo.",
-        "impact": "Supporte 10 000+ utilisateurs simultanés avec <100ms de latence"
+        "impact": "Application de chat en temps réel basée sur WebSockets"
       },
       "bahijastore": {
         "title": "Bahija Store",
@@ -195,7 +195,7 @@
         "planning": "Planification",
         "planningDesc": "Je conçois l'architecture et découpe le travail en jalons.",
         "building": "Développement",
-        "buildingDesc": "Je code, teste et livre — avec des démos régulières.",
+        "buildingDesc": "Je code, teste et livre - avec des démos régulières.",
         "support": "Support",
         "supportDesc": "Maintenance, supervision et itérations après le lancement."
       }
@@ -203,7 +203,7 @@
     "cta": {
       "title": "Prêt à",
       "titleHighlight": "démarrer",
-      "subtitle": "Parlez-moi de votre projet — je reviens vers vous sous 24h avec un devis gratuit.",
+      "subtitle": "Parlez-moi de votre projet - je reviens vers vous sous 24h avec un devis gratuit.",
       "button": "Demander un devis"
     },
     "items": {
@@ -293,13 +293,13 @@
     "subtitle": "Plus de 2 ans d'expérience à construire des solutions innovantes pour des clients d'entreprise.",
     "cta": {
       "title": "À la recherche d'un développeur expérimenté ?",
-      "subtitle": "Je suis actuellement ouvert aux nouvelles opportunités — CDI, CDD ou freelance."
+      "subtitle": "Je suis actuellement ouvert aux nouvelles opportunités - CDI, CDD ou freelance."
     },
     "items": {
       "harx": {
-        "title": "Développeur Full Stack — HARX Contact Center",
+        "title": "Développeur Full Stack - HARX Contact Center",
         "company": "I-ETERIA",
-        "period": "Fév 2024 — Aujourd'hui",
+        "period": "Fév 2024 - Aujourd'hui",
         "location": "Télétravail",
         "description": "Pilotage du développement de HARX, une solution avancée de centre de contact cloud. Architecture d'une plateforme VoIP complète avec communication temps réel, routage intelligent des appels, intégration CRM et tableaux de bord analytiques.",
         "a1": "Conception du système de gestion d'appels temps réel avec intégration WebRTC",
@@ -308,12 +308,12 @@
         "a4": "Création du tableau de bord admin responsive en React",
         "a5": "Intégration de la téléphonie VoIP avec distribution automatique d'appels (ACD)",
         "a6": "Système de notifications temps réel via WebSockets",
-        "a7": "Optimisation des requêtes BD réduisant le temps de réponse de 60%"
+        "a7": "Optimisation des requêtes BD pour accélérer les temps de réponse"
       },
       "lms": {
-        "title": "Développeur Web — LMS Dar Al-Ilm",
+        "title": "Développeur Web - LMS Dar Al-Ilm",
         "company": "I-ETERIA",
-        "period": "Fév 2024 — Oct 2024",
+        "period": "Fév 2024 - Oct 2024",
         "location": "Télétravail",
         "description": "Développement d'un Learning Management System multi-entreprises complet pour HARX, dédié à des formations spécialisées avec gestion de cours, suivi de progression et certifications.",
         "a1": "Architecture d'une plateforme LMS multi-entreprises pour la formation de traders",
@@ -324,9 +324,9 @@
         "a6": "Système de reporting pour le suivi des performances des apprenants"
       },
       "hr": {
-        "title": "Développeur Full Stack — Automatisation RH",
+        "title": "Développeur Full Stack - Automatisation RH",
         "company": "Projet RH",
-        "period": "Mars 2023 — Avril 2023",
+        "period": "Mars 2023 - Avril 2023",
         "location": "Télétravail",
         "description": "Développement d'un système RH automatisant l'onboarding, la gestion des congés, le traitement de la paie et l'évaluation des performances.",
         "a1": "Tableau de bord de gestion des employés avec visualisation temps réel",
@@ -338,7 +338,7 @@
       "electronics": {
         "title": "Technicien de réparation électronique",
         "company": "C2EZ",
-        "period": "Fév 2020 — Mar 2020",
+        "period": "Fév 2020 - Mar 2020",
         "location": "Casablanca, Maroc",
         "description": "Spécialisation dans la conception et réparation de cartes électroniques, programmation Arduino et dépannage logiciel de machines.",
         "a1": "Conception et réparation de cartes électroniques",
@@ -351,7 +351,7 @@
     "badge": "Formation",
     "titlePart1": "Excellence",
     "titleHighlight": "académique",
-    "subtitle": "Des sciences physiques à la transformation digitale — un parcours d'apprentissage continu.",
+    "subtitle": "Des sciences physiques à la transformation digitale - un parcours d'apprentissage continu.",
     "period": "Période",
     "certsBadge": "Certifications & Compétences",
     "certsTitle": "En progression",
@@ -373,7 +373,7 @@
         "description": "Programme complet en génie logiciel couvrant la programmation avancée, l'architecture logicielle, la gestion de projet et les méthodologies modernes."
       },
       "tech": {
-        "degree": "Diplôme de Technicien Spécialisé — Développement Digital, Web Full Stack",
+        "degree": "Diplôme de Technicien Spécialisé - Développement Digital, Web Full Stack",
         "school": "ISTA TAOURIRT, Maroc",
         "description": "Programme intensif axé sur le développement web full-stack, couvrant les technologies frontend et backend avec une expérience pratique sur projets."
       },
@@ -392,7 +392,7 @@
       "laravel": { "title": "Expert Laravel", "sub": "Maîtrise du framework", "desc": "Backend avancé, API RESTful et microservices" },
       "react": { "title": "Développeur React", "sub": "Excellence frontend", "desc": "React, Redux, Hooks et patterns frontend modernes" },
       "node": { "title": "Expert Node.js", "sub": "Pro côté serveur", "desc": "Backend scalable avec Node, Express et temps réel" },
-      "db": { "title": "Conception BDD", "sub": "Architecte de données", "desc": "MySQL, MongoDB, PostgreSQL, Redis — conception optimisée" },
+      "db": { "title": "Conception BDD", "sub": "Architecte de données", "desc": "MySQL, MongoDB, PostgreSQL, Redis - conception optimisée" },
       "cloud": { "title": "Cloud Computing", "sub": "AWS & Azure", "desc": "Déploiement cloud, scalabilité et pratiques DevOps" },
       "agile": { "title": "Agile & Scrum", "sub": "Gestion de projet", "desc": "Méthodologies agiles, Scrum, JIRA et collaboration d'équipe" }
     }

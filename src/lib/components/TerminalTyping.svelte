@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
-   * TerminalTyping — small floating terminal window with auto-typed hacking commands.
-   * Decorative — use as overlay element near the hero section.
+   * TerminalTyping - small floating terminal window with auto-typed hacking commands.
+   * Decorative - use as overlay element near the hero section.
    */
   import { onMount, onDestroy } from 'svelte';
 
