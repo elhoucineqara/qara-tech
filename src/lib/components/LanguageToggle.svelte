@@ -54,7 +54,7 @@
       class="absolute right-0 mt-2 w-44 rounded-xl overflow-hidden z-50
              bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl
              border border-white/70 dark:border-slate-700/60
-             shadow-xl shadow-purple-500/10 dark:shadow-black/40
+             shadow-xl shadow-blue-500/10 dark:shadow-black/40
              animate-fadeDown"
     >
       {#each Object.entries(languages) as [code, info]}
@@ -65,7 +65,7 @@
           on:click={() => select(code)}
           class="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors
                  {$currentLang === code
-            ? 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 font-semibold'
+            ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
             : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'}"
         >
           <img
@@ -76,7 +76,7 @@
           />
           <span>{info.label}</span>
           {#if $currentLang === code}
-            <i class="fa-solid fa-check ml-auto text-purple-500 dark:text-purple-300 text-xs"></i>
+            <i class="fa-solid fa-check ml-auto text-blue-500 dark:text-blue-300 text-xs"></i>
           {/if}
         </button>
       {/each}

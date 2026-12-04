@@ -63,7 +63,7 @@
         href="/blog"
         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold
                bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700
-               text-slate-700 dark:text-slate-200 hover:text-purple-600 dark:hover:text-purple-400
+               text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400
                hover:-translate-x-1 transition-all duration-300 shadow-sm"
       >
         <i class="fa-solid fa-arrow-left"></i>
@@ -124,7 +124,7 @@
             <div class="glass-card p-6 shadow-xl border border-white/40 dark:border-slate-800/40">
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">À propos de l'auteur</h3>
               <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-purple-500/30">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-600 to-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/30">
                   {post.author.charAt(0)}
                 </div>
                 <div>
@@ -170,7 +170,7 @@
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent($page.url.href)}&text=${encodeURIComponent(title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500 hover:text-white transition-all border border-sky-500/20"
+                  class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500 hover:text-white transition-all border border-blue-500/20"
                 >
                   <span class="font-medium">Twitter</span>
                   <i class="fa-brands fa-twitter text-lg"></i>
@@ -221,8 +221,8 @@
     margin-bottom: 0.5rem;
   }
   :global(.prose blockquote) {
-    border-left-color: #9333ea;
-    background-color: rgba(147, 51, 234, 0.05);
+    border-left-color: #2563eb;
+    background-color: rgba(37, 99, 235, 0.05);
     padding: 1rem 1.5rem;
     border-radius: 0 0.5rem 0.5rem 0;
     font-style: italic;

@@ -214,11 +214,11 @@
   <div class="w-80 bg-gray-900/80 border-r border-gray-800 h-screen fixed left-0">
     <div class="h-full flex flex-col">
       <div class="p-4">
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Table of Contents</h3>
+        <h3 class="text-lg font-semibold text-blue-400 mb-4">Table of Contents</h3>
         <div class="grid grid-cols-1 gap-1">
           {#each Array(totalSlides) as _, i}
             <button
-              class="text-left py-1.5 px-3 rounded-lg transition-all duration-200 flex items-center text-sm {currentSlide === i + 1 ? 'bg-cyan-500/20 text-cyan-400 font-medium' : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'}"
+              class="text-left py-1.5 px-3 rounded-lg transition-all duration-200 flex items-center text-sm {currentSlide === i + 1 ? 'bg-blue-500/20 text-blue-400 font-medium' : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'}"
               on:click={() => currentSlide = i + 1}
             >
               <span class="w-6 opacity-60">{(i + 1).toString().padStart(2, '0')}</span>

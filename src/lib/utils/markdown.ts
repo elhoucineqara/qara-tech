@@ -19,12 +19,12 @@ export function renderMarkdown(markdown: string): string {
 
   const inline = (text: string) =>
     text
-      .replace(/`([^`]+)`/g, '<code class="bg-slate-100 dark:bg-slate-800 text-purple-600 dark:text-purple-400 px-1.5 py-0.5 rounded font-mono text-sm">$1</code>')
+      .replace(/`([^`]+)`/g, '<code class="bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 px-1.5 py-0.5 rounded font-mono text-sm">$1</code>')
       .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900 dark:text-white">$1</strong>')
       .replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em class="italic">$2</em>')
       .replace(
         /\[([^\]]+)\]\(([^)\s]+)\)/g,
-        '<a href="$2" class="text-purple-600 dark:text-purple-400 underline underline-offset-2 hover:text-purple-800">$1</a>'
+        '<a href="$2" class="text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-800">$1</a>'
       );
 
   const out: string[] = [];
@@ -75,7 +75,7 @@ export function renderMarkdown(markdown: string): string {
     }
     if (line.startsWith('> ')) {
       out.push(
-        `<blockquote class="border-l-4 border-purple-500 pl-4 py-2 my-4 italic text-slate-700 dark:text-slate-300 bg-purple-500/5 dark:bg-purple-500/10 rounded-r-lg">${inline(line.slice(2))}</blockquote>`
+        `<blockquote class="border-l-4 border-blue-500 pl-4 py-2 my-4 italic text-slate-700 dark:text-slate-300 bg-blue-500/5 dark:bg-blue-500/10 rounded-r-lg">${inline(line.slice(2))}</blockquote>`
       );
       continue;
     }

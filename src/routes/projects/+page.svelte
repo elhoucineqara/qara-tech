@@ -35,7 +35,7 @@
       category: 'Enterprise',
       demoUrl: 'http://harx.ai/',
       featured: true,
-      gradient: 'from-indigo-500 via-purple-500 to-pink-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-headset',
       image: '/images/HARX.png',
       logo: '/images/harx-mascotte.webp',
@@ -51,7 +51,7 @@
       category: 'Education',
       demoUrl: 'https://learn.qaranetwork.com/',
       featured: true,
-      gradient: 'from-blue-500 via-cyan-500 to-teal-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-graduation-cap',
       image: '/images/dar-al-ilm.png',
       logo: '/images/logo_dar-alilm.svg',
@@ -64,7 +64,7 @@
       description: $t('projects.items.hr.description'),
       technologies: ['Laravel', 'React', 'MySQL', 'RESTful API', 'Bootstrap'],
       category: 'Enterprise',
-      gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-users-gear',
       impact: $t('projects.items.hr.impact')
     },
@@ -75,7 +75,7 @@
       description: $t('projects.items.portfolio.description'),
       technologies: ['SvelteKit', 'TypeScript', 'TailwindCSS', 'OpenAI API', 'Vite'],
       category: 'Personal',
-      gradient: 'from-fuchsia-500 via-pink-500 to-rose-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-robot',
       githubUrl: 'https://github.com/elhoucineqara',
       impact: $t('projects.items.portfolio.impact')
@@ -87,7 +87,7 @@
       description: $t('projects.items.ecommerce.description'),
       technologies: ['Laravel', 'Vue.js', 'MySQL', 'Stripe', 'PayPal', 'Redis', 'Docker'],
       category: 'E-Commerce',
-      gradient: 'from-orange-500 via-amber-500 to-yellow-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-cart-shopping',
       impact: $t('projects.items.ecommerce.impact')
     },
@@ -98,7 +98,7 @@
       description: $t('projects.items.chat.description'),
       technologies: ['Node.js', 'React', 'WebSockets', 'MongoDB', 'Redis', 'WebRTC'],
       category: 'Communication',
-      gradient: 'from-sky-500 via-blue-500 to-indigo-500',
+      gradient: 'from-blue-500 to-blue-500',
       icon: 'fa-solid fa-comments',
       impact: $t('projects.items.chat.impact')
     },
@@ -110,7 +110,7 @@
       technologies: ['Next.js', 'Node.js', 'TailwindCSS', 'Vercel'],
       category: 'E-Commerce',
       demoUrl: 'https://bahijastore.vercel.app/',
-      gradient: 'from-pink-500 via-red-500 to-yellow-500',
+      gradient: 'from-blue-500 via-red-500 to-blue-500',
       icon: 'fa-solid fa-store',
       image: '/images/bahijastore-screenshot.png',
       logo: '/images/bahijastore-logo.png',
@@ -155,7 +155,7 @@
 
   <div class="container relative z-10 text-center">
       <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-layer-group text-purple-500"></i>
+        <i class="fa-solid fa-layer-group text-blue-500"></i>
         {$t('projects.badge')}
       </div>
       <h1
@@ -178,10 +178,10 @@
     <div class="container">
       <div class="flex items-center gap-3 mb-6">
         <span class="badge-glass">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
           {$t('projects.live')}
         </span>
-        <div class="h-px flex-1 bg-gradient-to-r from-purple-200 to-transparent"></div>
+        <div class="h-px flex-1 bg-gradient-to-r from-blue-200 to-transparent"></div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
@@ -208,7 +208,7 @@
                 </div>
               {/if}
               <div class="absolute top-4 right-4 badge-glass">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                 {$t('common.live')}
               </div>
               <div class="absolute top-4 left-4 badge-glass">
@@ -248,7 +248,7 @@
                   <button
                     type="button"
                     on:click|preventDefault|stopPropagation={() => toggleTech(project.id)}
-                    class="badge-tech hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition cursor-pointer"
+                    class="badge-tech hover:bg-blue-100 dark:hover:bg-blue-500/20 transition cursor-pointer"
                     aria-label="Show all technologies"
                   >
                     {#if expandedTech.has(project.id)}
@@ -261,9 +261,9 @@
               </div>
 
               <div
-                class="mb-5 p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 dark:border-emerald-500/20"
+                class="mb-5 p-4 rounded-xl bg-blue-600 border border-blue-100 dark:border-blue-500/20"
               >
-                <p class="text-sm text-emerald-700 dark:text-emerald-300 flex items-start gap-2">
+                <p class="text-sm text-blue-700 dark:text-blue-300 flex items-start gap-2">
                   <i class="fa-solid fa-chart-line mt-0.5"></i>
                   <span>{project.impact}</span>
                 </p>
@@ -292,10 +292,10 @@
   <div class="container">
     <div class="flex items-center gap-3 mb-6">
       <span class="badge-glass">
-        <i class="fa-solid fa-filter text-indigo-500"></i>
+        <i class="fa-solid fa-filter text-blue-500"></i>
         {$t('projects.all')}
       </span>
-      <div class="h-px flex-1 bg-gradient-to-r from-indigo-200 to-transparent"></div>
+      <div class="h-px flex-1 bg-gradient-to-r from-blue-200 to-transparent"></div>
     </div>
 
     <div class="flex flex-wrap gap-2.5">
@@ -304,7 +304,7 @@
           on:click={() => (selectedCategory = category)}
           class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300
                  {selectedCategory === category
-            ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+            ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
             : 'bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/80'}"
         >
           {categoryLabel(category)}
@@ -344,7 +344,7 @@
             </div>
             {#if project.demoUrl}
               <div class="absolute top-3 right-3 badge-glass !text-[10px]">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
                 {$t('common.live')}
               </div>
             {/if}
@@ -374,7 +374,7 @@
                 <button
                   type="button"
                   on:click|preventDefault|stopPropagation={() => toggleTech(project.id)}
-                  class="badge-tech !text-[10px] !px-2 !py-0.5 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition cursor-pointer"
+                  class="badge-tech !text-[10px] !px-2 !py-0.5 hover:bg-blue-100 dark:hover:bg-blue-500/20 transition cursor-pointer"
                   aria-label="Show all technologies"
                 >
                   {#if expandedTech.has(project.id)}
@@ -393,7 +393,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-white
-                         bg-gradient-to-r from-indigo-500 to-purple-500 hover:shadow-md transition"
+                         bg-blue-600 hover:shadow-md transition"
                 >
                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   {$t('projects.actions.demo')}
@@ -429,7 +429,7 @@
     <!-- CTA -->
     <div class="mt-16">
       <div class="relative overflow-hidden glass-strong rounded-3xl p-10 sm:p-14 text-center">
-        <div class="absolute -top-20 -right-20 w-80 h-80 bg-purple-300/50 rounded-full blur-3xl"></div>
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-blue-300/50 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-300/50 rounded-full blur-3xl"></div>
         <div class="relative">
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">

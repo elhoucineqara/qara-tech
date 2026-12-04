@@ -45,7 +45,7 @@
       type="button"
       on:click={onLogout}
       class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-300
-             hover:bg-rose-500/10 hover:text-rose-300 border border-transparent hover:border-rose-500/20 transition"
+             hover:bg-blue-500/10 hover:text-blue-300 border border-transparent hover:border-blue-500/20 transition"
     >
       <i class="fa-solid fa-right-from-bracket"></i>
       <span class="hidden sm:inline">Déconnexion</span>

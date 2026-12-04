@@ -62,7 +62,7 @@
 
   <div class="container relative z-10 text-center">
       <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-pen-nib text-amber-500"></i>
+        <i class="fa-solid fa-pen-nib text-blue-500"></i>
         {$t('blog.badge')}
       </div>
       <h1
@@ -87,7 +87,7 @@
       <button
         on:click={() => (selectedCat = 'all')}
         class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 {selectedCat === 'all'
-          ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+          ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
           : 'bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/80'}"
       >
         {$t('blog.filterAll')} ({posts.length})
@@ -96,7 +96,7 @@
         <button
           on:click={() => (selectedCat = c.id)}
           class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 {selectedCat === c.id
-            ? 'bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/30'
+            ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
             : 'bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/80'}"
         >
           <i class="{c.icon} mr-1.5 text-xs"></i>{c.label[$currentLang]} ({counts[c.id]})
@@ -131,8 +131,8 @@
             {/if}
           </div>
           <div class="p-7 sm:p-9 flex flex-col justify-center">
-            <span class="badge-glass self-start mb-3"><i class="fa-solid fa-star text-amber-500"></i> {$currentLang === 'fr' ? 'À la une' : 'Featured'}</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+            <span class="badge-glass self-start mb-3"><i class="fa-solid fa-star text-blue-500"></i> {$currentLang === 'fr' ? 'À la une' : 'Featured'}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               {featured.title[$currentLang] || featured.title.en}
             </h2>
             <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{featured.excerpt[$currentLang] || featured.excerpt.en}</p>
@@ -140,7 +140,7 @@
               <span>{formatDate(featured.date, $currentLang)}</span><span>·</span>
               <span><i class="fa-solid fa-clock"></i> {featured.readTime} {$t('blog.minRead')}</span>
             </div>
-            <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400">{$t('blog.readMore')} <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">{$t('blog.readMore')} <i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </a>
       {/if}
@@ -158,7 +158,7 @@
               <span class="absolute top-3 left-3 badge-glass !text-[10px]">{c.label[$currentLang]}</span>
             </div>
             <div class="p-6 flex-1 flex flex-col">
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 {post.title[$currentLang] || post.title.en}
               </h2>
               <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">{post.excerpt[$currentLang] || post.excerpt.en}</p>

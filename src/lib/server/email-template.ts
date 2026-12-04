@@ -16,7 +16,7 @@ export function generateArticleEmailHtml(title: string, excerpt: string, url: st
           
           <!-- Header -->
           <tr>
-            <td style="padding: 40px 40px 20px 40px; text-align: center; background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);">
+            <td style="padding: 40px 40px 20px 40px; text-align: center; background: #1d4ed8;">
               <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 800; letter-spacing: 1px;">El Houcine QARA</h1>
               <p style="margin: 5px 0 0 0; color: rgba(255, 255, 255, 0.8); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Nouvel Article</p>
             </td>
@@ -29,7 +29,7 @@ export function generateArticleEmailHtml(title: string, excerpt: string, url: st
                 ${title}
               </h2>
               
-              <div style="width: 40px; height: 4px; background-color: #a855f7; border-radius: 2px; margin-bottom: 25px;"></div>
+              <div style="width: 40px; height: 4px; background-color: #2563eb; border-radius: 2px; margin-bottom: 25px;"></div>
               
               <p style="margin: 0 0 30px 0; color: #94a3b8; font-size: 16px; line-height: 1.6;">
                 ${excerpt}
@@ -39,7 +39,7 @@ export function generateArticleEmailHtml(title: string, excerpt: string, url: st
               <table width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td align="center">
-                    <a href="${url}" style="display: inline-block; padding: 14px 32px; background-color: #a855f7; background-image: linear-gradient(to right, #9333ea, #c084fc); color: #ffffff; text-decoration: none; border-radius: 9999px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 14px 0 rgba(168, 85, 247, 0.39);">
+                    <a href="${url}" style="display: inline-block; padding: 14px 32px; background-color: #2563eb;  color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.35);">
                       Lire l'article complet
                     </a>
                   </td>
