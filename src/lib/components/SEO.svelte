@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { browser } from '$app/environment';
+  import { SITE_URL } from '$lib/config';
 
   // Props avec valeurs par défaut
   export let title = 'El Houcine QARA - Full Stack Developer';
@@ -12,12 +12,10 @@
   export let twitterHandle = '@elhoucineqara';
   export let locale = 'en_US';
   
-  // Configuration de l'URL de base
-  const baseUrl = 'https://qaratech.vercel.app';
-  
-  // Obtenir l'URL complète dynamiquement
-  $: currentUrl = browser ? window.location.href : baseUrl;
-  $: fullImageUrl = image.startsWith('http') ? image : `${baseUrl}${image}`;
+  // URL canonique : toujours le domaine principal + le chemin (sans query string),
+  // calculée côté serveur pour que Google la voie dans le HTML initial.
+  $: currentUrl = `${SITE_URL}${$page.url.pathname === '/' ? '/' : $page.url.pathname}`;
+  $: fullImageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
 </script>
 
 <svelte:head>
@@ -34,7 +32,6 @@
   
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
   <meta property="og:type" content={type} />
-  <meta property="og:url" content={currentUrl} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={fullImageUrl} />
@@ -60,15 +57,13 @@
   <!-- Telegram -->
   <meta property="telegram:channel" content={twitterHandle} />
   
-  <!-- Additional SEO -->
-  <link rel="canonical" href={currentUrl} />
   
   <!-- Structured Data (JSON-LD) -->
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "El Houcine QARA",
-    "url": currentUrl,
+    "url": SITE_URL,
     "image": fullImageUrl,
     "jobTitle": "Full Stack Developer",
     "description": description,
@@ -96,7 +91,12 @@
       "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
       "https://github.com/elhoucineqara",
       "https://wa.me/212637446431"
-    ]
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "QARATECH",
+      "url": SITE_URL
+    }
   })}</script>`}
 </svelte:head>
 
