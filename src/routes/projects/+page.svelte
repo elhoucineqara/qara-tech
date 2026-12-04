@@ -1,8 +1,6 @@
 <script lang="ts">
   import { fly, fade } from 'svelte/transition';
   import { t } from '$lib/i18n/i18n';
-  import AnimatedBackground from '$lib/components/AnimatedBackground.svelte';
-  import { tilt3d, reveal } from '$lib/actions/motion';
 
   let selectedCategory = 'all';
 
@@ -151,22 +149,18 @@
 
 <!-- Header section -->
 <section class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 overflow-hidden">
-  <AnimatedBackground variant="aurora" />
 
-  <div class="container relative z-10 text-center">
-      <div class="badge-glass mb-5 fade-in-up">
-        <i class="fa-solid fa-layer-group text-blue-500"></i>
-        {$t('projects.badge')}
-      </div>
+  <div class="container relative z-10">
+      <p class="eyebrow fade-in-up">{$t('projects.badge')}</p>
       <h1
         style="animation-delay: 0.1s"
-        class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+        class="fade-in-up text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
       >
         {$t('projects.titlePart1')} <span class="text-gradient">{$t('projects.titleHighlight')}</span>
       </h1>
       <p
         style="animation-delay: 0.2s"
-        class="fade-in-up mt-5 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
+        class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl"
       >
         {$t('projects.subtitle')}
       </p>
@@ -189,7 +183,6 @@
           <div
             class="group glass-card overflow-hidden reveal-scale lift hover:shadow-2xl transition-all duration-500"
             use:reveal={{ delay: i * 120 }}
-            use:tilt3d={{ max: 6, scale: 1.01 }}
           >
             <!-- Screenshot block -->
             <div class="relative h-64 bg-gradient-to-br {project.gradient} overflow-hidden">
@@ -322,7 +315,6 @@
         <div
           class="group glass-card overflow-hidden reveal lift hover:shadow-xl transition-all duration-500"
           use:reveal={{ delay: i * 80 }}
-          use:tilt3d={{ max: 8, scale: 1.02 }}
         >
           <div class="relative h-40 bg-gradient-to-br {project.gradient} overflow-hidden">
             {#if project.image}
@@ -427,23 +419,10 @@
     </div>
 
     <!-- CTA -->
-    <div class="mt-16">
-      <div class="relative overflow-hidden glass-strong rounded-3xl p-10 sm:p-14 text-center">
-        <div class="absolute -top-20 -right-20 w-80 h-80 bg-blue-300/50 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-300/50 rounded-full blur-3xl"></div>
-        <div class="relative">
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-            {$t('projects.cta.title')}
-          </h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
-            {$t('projects.cta.subtitle')}
-          </p>
-          <a href="/contact" class="btn-primary-gradient mt-6 shine">
-            <i class="fa-solid fa-paper-plane"></i>
-            {$t('projects.cta.button')}
-          </a>
-        </div>
-      </div>
+    <div class="mt-16 rounded-2xl bg-blue-700 dark:bg-blue-800 p-8 sm:p-12 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">{$t('projects.cta.title')}</h2>
+      <p class="mt-3 text-blue-100 max-w-xl mx-auto">{$t('projects.cta.subtitle')}</p>
+      <a href="/contact" class="mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-white text-blue-700 hover:bg-blue-50 transition">{$t('projects.cta.button')}</a>
     </div>
   </div>
 </section>
