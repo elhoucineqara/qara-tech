@@ -26,7 +26,9 @@
     "services": "Services",
     "education": "Education",
     "contact": "Contact",
-    "blog": "Blog"
+    "blog": "Blog",
+    "learn": "Courses",
+    "shop": "Shop"
   },
   "header": {
     "tagline": "IT services & custom software"

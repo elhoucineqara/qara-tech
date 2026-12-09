@@ -26,7 +26,9 @@
     "services": "Services",
     "education": "Formation",
     "contact": "Contact",
-    "blog": "Blog"
+    "blog": "Blog",
+    "learn": "Formations",
+    "shop": "Boutique"
   },
   "header": {
     "tagline": "Services informatiques & logiciels sur mesure"

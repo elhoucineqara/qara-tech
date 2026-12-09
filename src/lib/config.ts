@@ -8,6 +8,9 @@ export const SITE_URL = 'https://elhoucineqara.com';
 /** The blog lives on its own site (separate repo, same backend). */
 export const BLOG_URL = 'https://blog.elhoucineqara.com';
 
+export const LEARN_URL = 'https://learn.elhoucineqara.com';
+export const SHOP_URL = 'https://shop.elhoucineqara.com';
+
 export const SITE_NAME = 'El Houcine QARA';
 
 /** Public, indexable pages (used by the sitemap and llms.txt). */
