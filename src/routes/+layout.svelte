@@ -6,7 +6,7 @@
   import ScrollToTop from '$lib/components/ScrollToTop.svelte';
   import { theme } from '$lib/stores/theme';
   import { currentLang, t } from '$lib/i18n/i18n';
-  import { SITE_URL } from '$lib/config';
+  import { SITE_URL, BLOG_URL } from '$lib/config';
   import { browser } from '$app/environment';
 
   // Une URL canonique par page, sur le domaine principal (évite le contenu
@@ -37,7 +37,7 @@
     { href: '/services', label: $t('nav.services') },
     { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
-    { href: '/blog', label: $t('nav.blog') },
+    { href: BLOG_URL, label: $t('nav.blog') },
     { href: '/contact', label: $t('nav.contact') }
   ];
 
