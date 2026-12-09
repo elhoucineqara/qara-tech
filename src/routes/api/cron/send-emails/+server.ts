@@ -1,3 +1,4 @@
+import { BLOG_URL } from '$lib/config';
 import { json } from '@sveltejs/kit';
 import { COLLECTIONS, getCollection } from '$lib/server/db-collections';
 import { env } from '$env/dynamic/private';
@@ -52,7 +53,7 @@ export const GET: RequestHandler = async ({ request }) => {
           continue;
         }
 
-        const articleUrl = `${job.origin}/blog/${post.slug}`;
+        const articleUrl = `${BLOG_URL}/${post.slug}`;
         const articleTitle = post.title?.fr || post.title?.en || 'Nouvel Article';
         const articleExcerpt = post.excerpt?.fr || post.excerpt?.en || '';
 

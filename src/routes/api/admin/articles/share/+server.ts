@@ -1,3 +1,4 @@
+import { BLOG_URL } from '$lib/config';
 import { json } from '@sveltejs/kit';
 import { ADMIN_COOKIE, verifyAdminToken } from '$lib/server/admin-auth';
 import { COLLECTIONS, getCollection } from '$lib/server/db-collections';
@@ -61,7 +62,7 @@ export const POST: RequestHandler = async ({ request, cookies, url }) => {
     });
 
     const origin = url.origin;
-    const articleUrl = `${origin}/blog/${post.slug}`;
+    const articleUrl = `${BLOG_URL}/${post.slug}`;
     const articleTitle = post.title?.fr || post.title?.en || 'Nouvel Article';
     const articleExcerpt = post.excerpt?.fr || post.excerpt?.en || '';
 

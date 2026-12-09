@@ -1,4 +1,4 @@
-import { SITE_URL } from '$lib/config';
+import { SITE_URL, BLOG_URL } from '$lib/config';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -36,7 +36,7 @@ export const GET: RequestHandler = () => {
 - [About](${SITE_URL}/about): about the developer: background, experience, skills and education
 - [Services](${SITE_URL}/services): what El Houcine QARA offers to clients
 - [Projects](${SITE_URL}/projects): case studies of delivered platforms
-- [Blog](${SITE_URL}/blog): articles on web development and AI
+- [Blog](${BLOG_URL}): articles on web development and AI
 - [Contact](${SITE_URL}/contact): how to hire or reach him
 
 ## Profiles
