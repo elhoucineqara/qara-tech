@@ -5,6 +5,9 @@
  */
 export const SITE_URL = 'https://elhoucineqara.com';
 
+/** The blog lives on its own site (separate repo, same backend). */
+export const BLOG_URL = 'https://blog.elhoucineqara.com';
+
 export const SITE_NAME = 'El Houcine QARA';
 
 /** Public, indexable pages (used by the sitemap and llms.txt). */
@@ -13,7 +16,6 @@ export const STATIC_PAGES: { path: string; priority: number; changefreq: string 
 	{ path: '/about', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/services', priority: 0.9, changefreq: 'monthly' },
 	{ path: '/projects', priority: 0.9, changefreq: 'monthly' },
-	{ path: '/blog', priority: 0.8, changefreq: 'weekly' },
 	{ path: '/contact', priority: 0.8, changefreq: 'yearly' },
 	{ path: '/privacy', priority: 0.3, changefreq: 'yearly' }
 ];

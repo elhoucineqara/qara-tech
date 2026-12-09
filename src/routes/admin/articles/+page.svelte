@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { BLOG_URL } from '$lib/config';
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import { adminPageTitle, adminPageSubtitle } from '$lib/stores/admin-ui';
@@ -94,7 +95,7 @@
 
   let copySuccessId = '';
   function copyLink(slug: string) {
-    const url = `${$page.url.origin}/blog/${slug}`;
+    const url = `${BLOG_URL}/${slug}`;
     navigator.clipboard.writeText(url);
     copySuccessId = slug;
     setTimeout(() => { copySuccessId = ''; }, 2000);
@@ -162,7 +163,7 @@
                   <i class="fa-solid fa-envelope group-hover:scale-110 transition-transform"></i>
                 </button>
                 <a
-                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent((post.title.fr || post.title.en) + ' ' + $page.url.origin + '/blog/' + post.slug)}`}
+                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent((post.title.fr || post.title.en) + ' ' + BLOG_URL + '/' + post.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="p-2 rounded-xl text-slate-400 hover:text-green-400 hover:bg-green-500/10 transition-all"
@@ -171,7 +172,7 @@
                   <i class="fa-brands fa-whatsapp"></i>
                 </a>
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent($page.url.origin + '/blog/' + post.slug)}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(BLOG_URL + '/' + post.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="p-2 rounded-xl text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
@@ -180,7 +181,7 @@
                   <i class="fa-brands fa-facebook-f"></i>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent($page.url.origin + '/blog/' + post.slug)}&text=${encodeURIComponent(post.title.fr || post.title.en)}`}
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(BLOG_URL + '/' + post.slug)}&text=${encodeURIComponent(post.title.fr || post.title.en)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="p-2 rounded-xl text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
@@ -205,7 +206,7 @@
                   <i class="fa-solid {copySuccessId === post.slug ? 'fa-check text-blue-400' : 'fa-link'}"></i>
                 </button>
                 <a
-                  href={`/blog/${post.slug}`}
+                  href={`${BLOG_URL}/${post.slug}`}
                   target="_blank"
                   class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent hover:border-slate-700"
                   title="Voir l'article"
