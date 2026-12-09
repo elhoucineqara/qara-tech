@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BLOG_URL } from '$lib/config';
+  import { BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
   import { page } from '$app/stores';
   import { onMount, onDestroy } from 'svelte';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -38,6 +38,8 @@
     { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
     { href: BLOG_URL, label: $t('nav.blog') },
+    { href: LEARN_URL, label: $t('nav.learn') },
+    { href: SHOP_URL, label: $t('nav.shop') },
     { href: '/contact', label: $t('nav.contact') }
   ];
 
@@ -69,22 +71,22 @@
           </div>
           
         </div>
-        <div class="hidden xs:block sm:block">
+        <div class="hidden sm:block">
           <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
             <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
           </div>
-          <div class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide">
+          <div class="hidden 2xl:block whitespace-nowrap text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide">
             {$t('header.tagline')}
           </div>
         </div>
       </a>
 
       <!-- Desktop nav -->
-      <div class="hidden lg:flex items-center gap-1">
+      <div class="hidden xl:flex items-center gap-1">
         {#each navItems as item}
           <a
             href={item.href}
-            class="relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-300
+            class="relative px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-300
                    {currentPath === item.href
               ? 'text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-500/15'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60'}"
@@ -116,7 +118,7 @@
         </a>
 
         <button
-          class="lg:hidden w-10 h-10 rounded-xl bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700/70
+          class="xl:hidden w-10 h-10 rounded-xl bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white/70 dark:border-slate-700/70
                  flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-800/80 transition"
           on:click={toggleMenu}
           aria-label="Toggle menu"
@@ -147,7 +149,7 @@
 <!-- Mobile menu overlay -->
 {#if isMenuOpen}
   <div
-    class="lg:hidden fixed inset-0 bg-slate-900/30 dark:bg-black/50 backdrop-blur-sm z-40 animate-fadeIn"
+    class="xl:hidden fixed inset-0 bg-slate-900/30 dark:bg-black/50 backdrop-blur-sm z-40 animate-fadeIn"
     on:click={closeMenu}
     role="button"
     tabindex="-1"
@@ -155,7 +157,7 @@
   ></div>
 
   <div
-    class="lg:hidden fixed top-20 left-4 right-4 z-50 glass-strong rounded-2xl p-2 animate-slideDown"
+    class="xl:hidden fixed top-20 left-4 right-4 z-50 glass-strong rounded-2xl p-2 animate-slideDown"
   >
     {#each navItems as item}
       <a
