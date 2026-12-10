@@ -29,7 +29,7 @@
         <p class="text-sm text-slate-500">Dernière mise à jour : 4 décembre 2026</p>
 
         <p>
-          Ce site, <strong>elhoucineqara.com</strong>, est le site personnel d'El Houcine QARA, développeur Full Stack
+          Ce site, <strong>elhoucineqara.com</strong>, est le site personnel d'El Houcine QARA, ingénieur logiciel
           basé au Maroc. Cette page explique quelles données sont collectées lorsque vous le visitez, pourquoi, et
           quels sont vos droits.
         </p>
@@ -106,8 +106,8 @@
         <p class="text-sm text-slate-500">Last updated: December 4, 2026</p>
 
         <p>
-          This website, <strong>elhoucineqara.com</strong>, is the personal website of El Houcine QARA, a Full Stack
-          Developer based in Morocco. This page explains what data is collected when you visit it, why, and what your
+          This website, <strong>elhoucineqara.com</strong>, is the personal website of El Houcine QARA, a software
+          engineer based in Morocco. This page explains what data is collected when you visit it, why, and what your
           rights are.
         </p>
 

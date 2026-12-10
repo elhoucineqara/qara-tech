@@ -76,7 +76,7 @@
 
 <SEO
   title="IT Services & Custom Software Development - El Houcine QARA"
-  description="Custom web applications, e-learning platforms, CRM integrations, e-commerce sites, mobile apps and AI automation. Full stack developer in Morocco working with clients worldwide."
+  description="Custom web applications, e-learning platforms, CRM integrations, e-commerce sites, mobile apps and AI automation. Software engineer in Morocco working with clients worldwide."
   keywords="IT services, custom software development, web application development, e-learning platform, LMS, CRM integration, e-commerce website, AI automation, Morocco"
 />
 

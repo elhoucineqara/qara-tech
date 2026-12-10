@@ -37,8 +37,8 @@
     "badge": "Disponible pour de nouveaux projets",
     "greeting": "Bonjour, je suis",
     "name": "El Houcine",
-    "titlePart1": "Développeur",
-    "titlePart2": "Full Stack",
+    "titlePart1": "Ingénierie",
+    "titlePart2": "Logicielle",
     "subtitle": "Je conçois des plateformes web modernes et évolutives - des",
     "subtitleHighlight1": "centres d'appels",
     "subtitleAnd": "aux",
@@ -70,7 +70,7 @@
   },
   "about": {
     "title": "À propos de moi",
-    "subtitle": "Développeur Full Stack & Ingénieur Logiciel",
+    "subtitle": "Ingénieur Logiciel",
     "company": "I-ETERIA",
     "email": "elhoucineqara114@gmail.com",
     "phone": "+212 637 446 431",
@@ -79,7 +79,7 @@
     "location": "Bouznika, Maroc",
     "downloadCV": "Télécharger le CV",
     "viewCV": "Voir le CV",
-    "description": "Développeur Full Stack passionné, actuellement en Master de Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
+    "description": "Ingénieur logiciel passionné, actuellement en Master de Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
     "learnMore": "En savoir plus",
     "page": {
       "badge": "À propos",
@@ -211,7 +211,7 @@
     "items": {
       "web": {
         "title": "Développement Web",
-        "description": "Création de sites et applications web sur mesure, modernes et responsives. Expertise sur les frameworks modernes (React, Vue, Svelte), full-stack et intégration d'API.",
+        "description": "Création de sites et applications web sur mesure, modernes et responsives. Expertise sur les frameworks modernes (React, Vue, Svelte), ingénierie logicielle et intégration d'API.",
         "feat1": "React / SvelteKit",
         "feat2": "UI responsive",
         "feat3": "Optimisé SEO"
@@ -299,7 +299,7 @@
     },
     "items": {
       "harx": {
-        "title": "Développeur Full Stack - HARX Contact Center",
+        "title": "Ingénieur logiciel - HARX Contact Center",
         "company": "I-ETERIA",
         "period": "Fév 2024 - Aujourd'hui",
         "location": "Télétravail",
@@ -326,7 +326,7 @@
         "a6": "Système de reporting pour le suivi des performances des apprenants"
       },
       "hr": {
-        "title": "Développeur Full Stack - Automatisation RH",
+        "title": "Ingénieur logiciel - Automatisation RH",
         "company": "Projet RH",
         "period": "Mars 2023 - Avril 2023",
         "location": "Télétravail",
