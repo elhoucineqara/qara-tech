@@ -5,7 +5,8 @@ export const COLLECTIONS = {
 	CONTACT_MESSAGES: 'contact_messages',
 	VISITS: 'visits',
 	BLOG_POSTS: 'blog_posts',
-	SCHEDULED_EMAILS: 'scheduled_emails'
+	SCHEDULED_EMAILS: 'scheduled_emails',
+	LEARN_EVENTS: 'learn_events'
 } as const;
 
 let initPromise: Promise<void> | null = null;
@@ -31,6 +32,11 @@ async function createIndexes(): Promise<void> {
 	await blogPosts.createIndex({ slug: 1 }, { unique: true });
 	await blogPosts.createIndex({ date: -1 });
 	await blogPosts.createIndex({ published: 1 });
+
+	const learnEvents = db.collection(COLLECTIONS.LEARN_EVENTS);
+	await learnEvents.createIndex({ createdAt: -1 });
+	await learnEvents.createIndex({ vid: 1, course: 1 });
+	await learnEvents.createIndex({ type: 1, course: 1 });
 
 	const scheduledEmails = db.collection(COLLECTIONS.SCHEDULED_EMAILS);
 	await scheduledEmails.createIndex({ status: 1, scheduledAt: 1 });

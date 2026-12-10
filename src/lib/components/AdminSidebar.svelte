@@ -17,6 +17,12 @@
       collection: 'visits'
     },
     {
+      href: '/admin/learning',
+      label: 'Formations',
+      icon: 'fa-graduation-cap',
+      collection: 'learn_events'
+    },
+    {
       href: '/admin/articles',
       label: 'Articles',
       icon: 'fa-file-lines',
