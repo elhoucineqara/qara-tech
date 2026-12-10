@@ -5,6 +5,7 @@
   import LivePreview from '$lib/components/LivePreview.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, why, process, work, about, brand } from '$lib/content/site';
+  import { BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
 
   const ui = {
     servicesBadge: { en: 'Services', fr: 'Services' },
@@ -24,6 +25,47 @@
     faqTitle: { en: 'Frequently asked questions', fr: 'Questions fréquentes' },
     quote: { en: 'Request a quote', fr: 'Demander un devis' },
     seeServices: { en: 'See all services', fr: 'Voir les services' },
+    sitesBadge: { en: 'My sites', fr: 'Mes sites' },
+    sitesTitle: { en: 'Blog, courses and shop', fr: 'Blog, formations et boutique' },
+    sitesSub: {
+      en: 'Each one has its own site, all built and maintained by me.',
+      fr: 'Chacun a son propre site, tous conçus et maintenus par moi.'
+    },
+    sites: [
+      {
+        href: BLOG_URL,
+        icon: 'fa-solid fa-pen-nib',
+        tile: 'bg-violet-600',
+        title: { en: 'Blog', fr: 'Blog' },
+        text: {
+          en: 'Practical articles on web development, e-learning and AI.',
+          fr: "Articles pratiques sur le développement web, l'e-learning et l'IA."
+        },
+        cta: { en: 'Read the blog', fr: 'Lire le blog' }
+      },
+      {
+        href: LEARN_URL,
+        icon: 'fa-solid fa-graduation-cap',
+        tile: 'bg-blue-600',
+        title: { en: 'Courses', fr: 'Formations' },
+        text: {
+          en: 'Free Python, JavaScript and Django courses with exercises and quizzes.',
+          fr: 'Cours gratuits de Python, JavaScript et Django avec exercices et quiz.'
+        },
+        cta: { en: 'See the courses', fr: 'Voir les formations' }
+      },
+      {
+        href: SHOP_URL,
+        icon: 'fa-solid fa-cart-shopping',
+        tile: 'bg-amber-600',
+        title: { en: 'Shop', fr: 'Boutique' },
+        text: {
+          en: 'Products you can order simply through WhatsApp.',
+          fr: 'Des produits à commander simplement par WhatsApp.'
+        },
+        cta: { en: 'Visit the shop', fr: 'Visiter la boutique' }
+      }
+    ],
     chips: {
       en: ['Remote worldwide', 'English · French · Arabic', 'Fixed-price quotes', 'You own the code'],
       fr: ['À distance', 'Français · Anglais · Arabe', 'Devis à prix fixe', 'Le code vous appartient']
@@ -182,6 +224,31 @@
   <div class="container max-w-3xl">
     <h2 class="section-title mb-8">{ui.faqTitle[$currentLang]}</h2>
     <FaqList limit={4} />
+  </div>
+</section>
+
+<!-- My sites -->
+<section class="section-alt">
+  <div class="container">
+    <div class="mb-10">
+      <p class="eyebrow">{ui.sitesBadge[$currentLang]}</p>
+      <h2 class="section-title mt-2">{ui.sitesTitle[$currentLang]}</h2>
+      <p class="section-sub">{ui.sitesSub[$currentLang]}</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {#each ui.sites as s}
+        <a href={s.href} class="group glass-card p-6 lift block hover:border-blue-300 dark:hover:border-blue-700">
+          <div class="w-11 h-11 rounded-lg {s.tile} flex items-center justify-center text-white mb-4">
+            <i class={s.icon}></i>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{s.title[$currentLang]}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{s.text[$currentLang]}</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+            {s.cta[$currentLang]} <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </a>
+      {/each}
+    </div>
   </div>
 </section>
 
