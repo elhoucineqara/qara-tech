@@ -194,7 +194,7 @@
                   <td class="px-4 py-3 text-slate-200">
                     {flag(visit.countryCode)} {visit.country}
                     {#if visit.city}
-                      <span class="text-slate-500 text-xs">· {visit.city}</span>
+                      <span class="text-slate-500 text-xs">· {(() => { try { return decodeURIComponent(visit.city); } catch { return visit.city; } })()}</span>
                     {/if}
                   </td>
                   <td class="px-4 py-3"><code class="text-blue-300">{visit.path}</code></td>
