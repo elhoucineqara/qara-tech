@@ -2,7 +2,6 @@
   // Decorative illustration for the hero: a code window with floating status cards.
   // Pure markup, no images to download. Hidden from screen readers.
   const chips = ['Laravel', 'SvelteKit', 'React', 'OpenAI'];
-  const bars = [38, 62, 46, 78, 58, 92];
 </script>
 
 <div class="relative mx-auto w-full max-w-xl h-[25rem] sm:h-[28rem]" aria-hidden="true">
@@ -26,19 +25,6 @@
 {'}'})
 
 <span class="text-violet-300">await</span> app.<span class="text-sky-300">deploy</span>()</code></pre>
-  </div>
-
-  <!-- Analytics card -->
-  <div class="hero-float absolute right-0 top-0 w-44 rounded-2xl bg-white dark:bg-slate-800 ring-1 ring-slate-200 dark:ring-white/10 shadow-xl p-4" style="animation-delay: 0.4s">
-    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-      <span>Analytics</span>
-      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-    </div>
-    <div class="mt-3 flex items-end gap-1.5 h-16">
-      {#each bars as h}
-        <div class="flex-1 rounded-t bg-gradient-to-t from-blue-600 to-cyan-400" style="height: {h}%"></div>
-      {/each}
-    </div>
   </div>
 
   <!-- Deploy card -->
