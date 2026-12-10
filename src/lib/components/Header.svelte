@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { LEARN_URL, SHOP_URL } from '$lib/config';
   import { page } from '$app/stores';
   import { onMount, onDestroy } from 'svelte';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -33,9 +34,9 @@
 
   $: navItems = [
     { href: '/', label: $t('nav.home') },
-    { href: '/services', label: $t('nav.services') },
-    { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
+    { href: LEARN_URL, label: $t('nav.learn') },
+    { href: SHOP_URL, label: $t('nav.shop') },
     { href: '/contact', label: $t('nav.contact') }
   ];
 
@@ -83,12 +84,12 @@
           <a
             href={item.href}
             class="relative px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-300
-                   {currentPath === item.href
+                   {(currentPath === item.href || currentPath === '/fr' + item.href)
               ? 'text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-500/15'
               : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60'}"
           >
             {item.label}
-            {#if currentPath === item.href}
+            {#if (currentPath === item.href || currentPath === '/fr' + item.href)}
               <span
                 class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-blue-600"
               ></span>
@@ -160,7 +161,7 @@
         href={item.href}
         on:click={closeMenu}
         class="block px-4 py-3 rounded-xl text-sm font-medium transition
-               {currentPath === item.href
+               {(currentPath === item.href || currentPath === '/fr' + item.href)
           ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
           : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800/60'}"
       >

@@ -34,9 +34,9 @@
 
   $: quickLinks = [
     { href: '/', label: $t('nav.home') },
-    { href: '/services', label: $t('nav.services') },
-    { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
+    { href: '/about#services', label: $t('nav.services') },
+    { href: '/about#projects', label: $t('nav.projects') },
     { href: '/contact', label: $t('nav.contact') }
   ];
 
