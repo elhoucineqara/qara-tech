@@ -1,13 +1,6 @@
 import { SITE_URL, STATIC_PAGES } from '$lib/config';
 import { localPaths } from '$lib/content/local';
-import { COLLECTIONS, getCollection } from '$lib/server/db-collections';
 import type { RequestHandler } from './$types';
-
-interface SitemapPost {
-	slug: string;
-	date?: string;
-	updatedAt?: Date | string;
-}
 
 function escapeXml(value: string): string {
 	return value
@@ -18,25 +11,7 @@ function escapeXml(value: string): string {
 		.replace(/'/g, '&apos;');
 }
 
-function isoDate(value: Date | string | undefined): string | null {
-	if (!value) return null;
-	const d = new Date(value);
-	return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
-}
-
 export const GET: RequestHandler = async () => {
-	let posts: SitemapPost[] = [];
-	try {
-		const collection = await getCollection<SitemapPost>(COLLECTIONS.BLOG_POSTS);
-		posts = await collection
-			.find({ published: true })
-			.project<SitemapPost>({ slug: 1, date: 1, updatedAt: 1, _id: 0 })
-			.toArray();
-	} catch (error) {
-		// The static pages are still worth serving if the database is unavailable.
-		console.error('Sitemap: unable to load blog posts', error);
-	}
-
 	const urls = [
 		...STATIC_PAGES.map(
 			(p) =>
