@@ -18,6 +18,7 @@
     learn: { en: 'Details', fr: 'Détails' },
     whyTitle: { en: 'Why work with me', fr: 'Pourquoi travailler avec moi' },
     processTitle: { en: 'How a project works', fr: 'Comment se déroule un projet' },
+    howTitle: { en: 'How I work', fr: 'Comment je travaille' },
     workTitle: { en: 'Recent work', fr: 'Réalisations récentes' },
     visit: { en: 'Visit site', fr: 'Voir le site' },
     allWork: { en: 'See all projects', fr: 'Voir tous les projets' },
@@ -139,38 +140,6 @@
   </div>
 </section>
 
-<!-- Why -->
-<section class="section">
-  <div class="container">
-    <h2 class="section-title mb-10">{ui.whyTitle[$currentLang]}</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
-      {#each why as w}
-        <div class="border-t-2 border-blue-600 pt-4">
-          <i class={`${w.icon} text-xl text-blue-600 dark:text-blue-400 mb-3`}></i>
-          <h3 class="font-semibold text-slate-900 dark:text-white">{w.title[$currentLang]}</h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{w.text[$currentLang]}</p>
-        </div>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<!-- Process -->
-<section class="section-alt">
-  <div class="container">
-    <h2 class="section-title mb-10">{ui.processTitle[$currentLang]}</h2>
-    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {#each process as step, i}
-        <li class="glass-card p-6">
-          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center">{i + 1}</div>
-          <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{step.text[$currentLang]}</p>
-        </li>
-      {/each}
-    </ol>
-  </div>
-</section>
-
 <!-- Work -->
 <section class="section">
   <div class="container">
@@ -200,8 +169,35 @@
   </div>
 </section>
 
-<!-- About (short) -->
+<!-- How I work (process + why) -->
 <section class="section-alt">
+  <div class="container">
+    <h2 class="section-title mb-10">{ui.howTitle[$currentLang]}</h2>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {#each process as step, i}
+        <li class="glass-card p-6">
+          <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center">{i + 1}</div>
+          <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{step.text[$currentLang]}</p>
+        </li>
+      {/each}
+    </ol>
+
+    <h3 class="mt-14 mb-6 text-lg font-semibold text-slate-900 dark:text-white">{ui.whyTitle[$currentLang]}</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+      {#each why as w}
+        <div class="border-t-2 border-blue-600 pt-4">
+          <i class={`${w.icon} text-xl text-blue-600 dark:text-blue-400 mb-3`}></i>
+          <h3 class="font-semibold text-slate-900 dark:text-white">{w.title[$currentLang]}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{w.text[$currentLang]}</p>
+        </div>
+      {/each}
+    </div>
+  </div>
+</section>
+
+<!-- About (short) + my sites -->
+<section class="section">
   <div class="container grid md:grid-cols-3 gap-10 items-center">
     <div class="flex justify-center">
       <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl object-cover" />
@@ -221,22 +217,10 @@
       </a>
     </div>
   </div>
-</section>
-
-<!-- FAQ -->
-<section class="section">
-  <div class="container max-w-3xl">
-    <h2 class="section-title mb-8">{ui.faqTitle[$currentLang]}</h2>
-    <FaqList limit={4} />
-  </div>
-</section>
-
-<!-- My sites -->
-<section class="section-alt">
-  <div class="container">
-    <div class="mb-10">
+  <div class="container mt-16">
+    <div class="mb-8">
       <p class="eyebrow">{ui.sitesBadge[$currentLang]}</p>
-      <h2 class="section-title mt-2">{ui.sitesTitle[$currentLang]}</h2>
+      <h2 class="section-title mt-2 !text-2xl sm:!text-3xl">{ui.sitesTitle[$currentLang]}</h2>
       <p class="section-sub">{ui.sitesSub[$currentLang]}</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
@@ -253,6 +237,14 @@
         </a>
       {/each}
     </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-alt">
+  <div class="container max-w-3xl">
+    <h2 class="section-title mb-8">{ui.faqTitle[$currentLang]}</h2>
+    <FaqList limit={4} />
   </div>
 </section>
 
