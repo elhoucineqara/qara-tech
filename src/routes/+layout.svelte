@@ -6,7 +6,7 @@
   import ScrollToTop from '$lib/components/ScrollToTop.svelte';
   import { theme } from '$lib/stores/theme';
   import { currentLang, t } from '$lib/i18n/i18n';
-  import { SITE_URL, BLOG_URL } from '$lib/config';
+  import { SITE_URL, BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
   import { browser } from '$app/environment';
 
   // Une URL canonique par page, sur le domaine principal (évite le contenu
@@ -37,8 +37,13 @@
     { href: '/services', label: $t('nav.services') },
     { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
-    { href: BLOG_URL, label: $t('nav.blog') },
     { href: '/contact', label: $t('nav.contact') }
+  ];
+
+  $: siteLinks = [
+    { href: BLOG_URL, label: $t('nav.blog') },
+    { href: LEARN_URL, label: $t('nav.learn') },
+    { href: SHOP_URL, label: $t('nav.shop') }
   ];
 
   const featuredLinks = [
@@ -139,6 +144,20 @@
             <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wider">{$t('footer.navigate')}</h3>
             <ul class="space-y-2.5">
               {#each quickLinks as link}
+                <li>
+                  <a
+                    href={link.href}
+                    class="group inline-flex items-center text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
+                  >
+                    <span class="w-0 group-hover:w-3 h-px bg-blue-500 transition-all duration-300 mr-0 group-hover:mr-2"></span>
+                    {link.label}
+                  </a>
+                </li>
+              {/each}
+            </ul>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-6 mb-4 text-sm uppercase tracking-wider">{$t('footer.mySites')}</h3>
+            <ul class="space-y-2.5">
+              {#each siteLinks as link}
                 <li>
                   <a
                     href={link.href}
