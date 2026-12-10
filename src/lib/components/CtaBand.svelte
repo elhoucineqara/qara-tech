@@ -13,8 +13,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-700 to-violet-700 dark:from-blue-800 dark:via-blue-900 dark:to-violet-900 p-8 sm:p-14 text-center shadow-xl shadow-blue-900/20">
-      <div class="absolute inset-0 bg-grid opacity-40 pointer-events-none" aria-hidden="true" style="filter: invert(1)"></div>
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-700 to-slate-700 dark:from-blue-800 dark:via-blue-900 dark:to-slate-900 p-8 sm:p-14 text-center shadow-xl shadow-blue-900/20">
       <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="relative">
       <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">{txt.title[$currentLang]}</h2>

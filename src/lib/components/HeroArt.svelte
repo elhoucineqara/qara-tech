@@ -7,7 +7,7 @@
 
 <div class="relative mx-auto w-full max-w-xl h-[25rem] sm:h-[28rem]" aria-hidden="true">
   <!-- Glow behind the window -->
-  <div class="absolute inset-6 rounded-[2rem] bg-gradient-to-br from-blue-500/30 via-violet-500/20 to-cyan-400/20 blur-3xl"></div>
+  <div class="absolute inset-6 rounded-[2rem] bg-gradient-to-br from-blue-500/30 via-blue-400/20 to-slate-400/20 blur-3xl"></div>
 
   <!-- Code window -->
   <div class="absolute left-0 top-8 w-[88%] rounded-2xl bg-slate-900 ring-1 ring-white/10 shadow-2xl shadow-blue-900/30 overflow-hidden">

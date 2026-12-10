@@ -87,7 +87,6 @@
 <!-- Hero -->
 <section class="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
   <div class="absolute inset-0 bg-mesh pointer-events-none" aria-hidden="true"></div>
-  <div class="absolute inset-0 bg-grid pointer-events-none" aria-hidden="true"></div>
   <div class="container relative grid lg:grid-cols-5 gap-10 items-center">
     <div class="lg:col-span-3">
       <p class="eyebrow fade-in-up">{brand.tagline[$currentLang]}</p>
