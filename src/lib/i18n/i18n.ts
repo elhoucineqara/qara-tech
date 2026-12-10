@@ -41,7 +41,11 @@ function getInitialLang(): Lang {
   if (fromCookie) return fromCookie;
   try {
     const stored = localStorage.getItem(STORAGE_KEY) as Lang | null;
-    if (stored === 'en' || stored === 'fr') return stored;
+    if (stored === 'en' || stored === 'fr') {
+      // Share a choice made before the cookie existed with the other sites.
+      writeLangCookie(stored);
+      return stored;
+    }
   } catch {
     /* ignore */
   }
