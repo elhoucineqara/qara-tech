@@ -32,7 +32,7 @@
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/fr/services` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/fr/about` },
           { '@type': 'ListItem', position: 3, name: title, item: `${SITE_URL}/fr/services/${service.slug}` },
           { '@type': 'ListItem', position: 4, name: city.name }
         ]
@@ -57,7 +57,7 @@
 <section class="relative pt-32 pb-10 sm:pt-40 overflow-hidden">
   <div class="container relative z-10 max-w-4xl">
     <nav class="fade-in-up text-sm text-slate-500 dark:text-slate-400 mb-5" aria-label="Fil d'Ariane">
-      <a href="/fr/services" class="hover:text-blue-600">Services</a> ·
+      <a href="/fr/about#services" class="hover:text-blue-600">Services</a> ·
       <a href={`/fr/services/${service.slug}`} class="hover:text-blue-600">{title}</a> · {city.name}
     </nav>
     <div class={`w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white text-2xl fade-in-up`}><i class={service.icon}></i></div>

@@ -140,38 +140,6 @@
     selectedCategory === 'all' ? projects : projects.filter((p) => p.category === selectedCategory);
 </script>
 
-<svelte:head>
-  <title>Projects · El Houcine QARA</title>
-  <meta
-    name="description"
-    content="Portfolio of web platforms - HARX contact center, Dar Al-Ilm LMS, HR automation, e-commerce and more."
-  />
-  <link
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    rel="stylesheet"
-  />
-</svelte:head>
-
-<!-- Header section -->
-<section class="relative pt-32 pb-12 sm:pt-40 sm:pb-16 overflow-hidden">
-
-  <div class="container relative z-10">
-      <p class="eyebrow fade-in-up">{$t('projects.badge')}</p>
-      <h1
-        style="animation-delay: 0.1s"
-        class="fade-in-up text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
-      >
-        {$t('projects.titlePart1')} <span class="text-gradient">{$t('projects.titleHighlight')}</span>
-      </h1>
-      <p
-        style="animation-delay: 0.2s"
-        class="fade-in-up mt-5 text-lg text-slate-600 dark:text-slate-300 max-w-2xl"
-      >
-        {$t('projects.subtitle')}
-      </p>
-  </div>
-</section>
-
 <!-- Featured projects (live URLs) -->
   <section class="relative pb-12">
     <div class="container">
@@ -315,7 +283,7 @@
 </section>
 
 <!-- All projects grid -->
-<section class="relative pb-24">
+<section class="relative pb-8">
   <div class="container">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {#each filteredProjects as project, i (project.id)}
@@ -427,12 +395,6 @@
       {/each}
     </div>
 
-    <!-- CTA -->
-    <div class="mt-16 rounded-2xl bg-blue-700 dark:bg-blue-800 p-8 sm:p-12 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">{$t('projects.cta.title')}</h2>
-      <p class="mt-3 text-blue-100 max-w-xl mx-auto">{$t('projects.cta.subtitle')}</p>
-      <a href="/contact" class="mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-white text-blue-700 hover:bg-blue-50 transition">{$t('projects.cta.button')}</a>
-    </div>
   </div>
 </section>
 

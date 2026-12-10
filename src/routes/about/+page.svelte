@@ -4,6 +4,10 @@
   import { currentLang } from '$lib/i18n/i18n';
   import { about } from '$lib/content/site';
   import CtaBand from '$lib/components/CtaBand.svelte';
+  import ServicesSection from '$lib/components/ServicesSection.svelte';
+  import ProjectsSection from '$lib/components/ProjectsSection.svelte';
+  import { services } from '$lib/content/site';
+  import { SITE_URL } from '$lib/config';
 
   const aboutUi = {
     bio: { en: 'Background', fr: 'Parcours' },
@@ -12,6 +16,33 @@
     skills: { en: 'Skills', fr: 'Compétences' },
     langs: { en: 'Languages', fr: 'Langues' }
   };
+  const secUi = {
+    nav: { en: 'On this page', fr: 'Sur cette page' },
+    about: { en: 'About', fr: 'À propos' },
+    services: { en: 'Services', fr: 'Services' },
+    projects: { en: 'Projects', fr: 'Projets' },
+    background: { en: 'Background and skills', fr: 'Parcours et compétences' },
+    contact: { en: 'Contact', fr: 'Contact' },
+    servicesTitle: { en: 'IT services and custom software', fr: 'Services informatiques et logiciels sur mesure' },
+    servicesSub: {
+      en: 'From a first prototype to a platform used every day: web applications, e-learning, CRM integrations, AI automation, online shops and mobile apps.',
+      fr: "D'un premier prototype à une plateforme utilisée tous les jours : applications web, e-learning, intégrations CRM, automatisation IA, boutiques en ligne et applications mobiles."
+    },
+    projectsTitle: { en: 'Projects and recent work', fr: 'Projets et réalisations récentes' },
+    projectsSub: {
+      en: 'Platforms I designed and built: contact centers, e-learning, HR automation and e-commerce.',
+      fr: "Des plateformes que j'ai conçues et réalisées : centres de contact, e-learning, automatisation RH et e-commerce."
+    },
+    quote: { en: 'Ask for a quote', fr: 'Demander un devis' },
+    seeServices: { en: 'See my services', fr: 'Voir mes services' }
+  };
+  $: sectionLinks = [
+    { id: 'about', label: secUi.about[$currentLang], icon: 'fa-solid fa-user' },
+    { id: 'services', label: secUi.services[$currentLang], icon: 'fa-solid fa-code' },
+    { id: 'projects', label: secUi.projects[$currentLang], icon: 'fa-solid fa-folder-open' },
+    { id: 'background', label: secUi.background[$currentLang], icon: 'fa-solid fa-graduation-cap' },
+    { id: 'contact', label: secUi.contact[$currentLang], icon: 'fa-solid fa-envelope' }
+  ];
   const experience = [
     {
       date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
@@ -99,19 +130,35 @@
 </script>
 
 <svelte:head>
-  <title>About - El Houcine QARA</title>
+  <title>{$currentLang === 'fr' ? 'À propos, services et projets | El Houcine QARA' : 'About, services and projects | El Houcine QARA'}</title>
   <meta
     name="description"
-    content="Web developer based in Morocco. Passionate about building modern web platforms with Laravel, React and SvelteKit."
+    content={$currentLang === 'fr'
+      ? "El Houcine QARA, développeur web full stack au Maroc : parcours, services (applications web, e-learning, CRM, IA, e-commerce), projets réalisés et contact."
+      : 'El Houcine QARA, full stack web developer in Morocco: background, services (web apps, e-learning, CRM, AI, e-commerce), delivered projects and contact.'}
   />
+  <link rel="alternate" hreflang="en" href={`${SITE_URL}/about`} />
+  <link rel="alternate" hreflang="fr" href={`${SITE_URL}/fr/about`} />
+  <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/about`} />
   <link
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     rel="stylesheet"
   />
+  {@html `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': services.map((s) => ({
+      '@type': 'Service',
+      name: s.title.en,
+      description: s.description.en,
+      url: `${SITE_URL}/about#services`,
+      provider: { '@type': 'Person', name: 'El Houcine QARA', url: SITE_URL },
+      areaServed: 'Worldwide'
+    }))
+  })}<\/script>`}
 </svelte:head>
 
 <!-- Hero -->
-<section class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden">
+<section id="about" class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden scroll-mt-24">
 
   <div class="container relative z-10">
     <div class="grid lg:grid-cols-5 gap-12 items-center">
@@ -167,7 +214,11 @@
               <i class="fa-solid fa-paper-plane"></i>
               {$t('common.getInTouch')}
             </a>
-            <a href="/projects" class="btn-secondary-light">
+            <a href="#services" class="btn-secondary-light">
+              <i class="fa-solid fa-code"></i>
+              {secUi.seeServices[$currentLang]}
+            </a>
+            <a href="#projects" class="btn-secondary-light">
               <i class="fa-solid fa-folder-open"></i>
               {$t('common.viewProjects')}
             </a>
@@ -195,8 +246,44 @@
   </div>
 </section>
 
+<!-- Section navigation -->
+<div class="sticky top-[4.5rem] z-30 border-y border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
+  <nav class="container flex gap-2 overflow-x-auto py-2.5" aria-label={secUi.nav[$currentLang]}>
+    {#each sectionLinks as l}
+      <a href={`#${l.id}`} class="shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition">
+        <i class="{l.icon} text-xs text-blue-500"></i>{l.label}
+      </a>
+    {/each}
+  </nav>
+</div>
+
+<!-- Services -->
+<section id="services" class="relative pt-16 scroll-mt-32">
+  <div class="container max-w-4xl mb-10">
+    <p class="eyebrow">{secUi.services[$currentLang]}</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">{secUi.servicesTitle[$currentLang]}</h2>
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">{secUi.servicesSub[$currentLang]}</p>
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Services">
+      {#each services as s}
+        <a href={`#${s.slug}`} class="badge-glass hover:shadow-md transition">{s.title[$currentLang]}</a>
+      {/each}
+    </nav>
+  </div>
+  <ServicesSection />
+</section>
+
+<!-- Projects -->
+<section id="projects" class="relative pt-8 scroll-mt-32">
+  <div class="container max-w-4xl mb-6">
+    <p class="eyebrow">{secUi.projects[$currentLang]}</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">{secUi.projectsTitle[$currentLang]}</h2>
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">{secUi.projectsSub[$currentLang]}</p>
+  </div>
+  <ProjectsSection />
+</section>
+
 <!-- Background, experience, skills, education (server-rendered) -->
-<section class="relative py-12">
+<section id="background" class="relative py-12 scroll-mt-32">
   <div class="container grid lg:grid-cols-2 gap-8">
     <div class="glass-card p-7">
       <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-3">{aboutUi.bio[$currentLang]}</h2>
@@ -246,7 +333,7 @@
 </section>
 
 <!-- Contact Methods -->
-<section class="relative py-16">
+<section id="contact" class="relative py-16 scroll-mt-32">
   <div class="container">
     <div class="text-center mb-10">
       <span class="badge-glass mb-4">

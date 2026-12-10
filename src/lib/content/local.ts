@@ -143,7 +143,7 @@ export const localServices = services;
 
 /** Every local URL, used by the sitemap and internal links. */
 export function localPaths(): string[] {
-	const out: string[] = ['/fr/services'];
+	const out: string[] = ['/fr/about'];
 	for (const s of services) {
 		out.push(`/services/${s.slug}`, `/fr/services/${s.slug}`);
 		for (const c of cities) out.push(`/fr/services/${s.slug}/${c.slug}`);

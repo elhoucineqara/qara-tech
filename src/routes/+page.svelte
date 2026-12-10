@@ -96,7 +96,7 @@
       </p>
       <div class="fade-in-up mt-8 flex flex-wrap gap-3" style="animation-delay: 0.3s">
         <a href="/contact" class="btn-primary-gradient">{ui.quote[$currentLang]}</a>
-        <a href="/services" class="btn-secondary-light">{ui.seeServices[$currentLang]}</a>
+        <a href="/about#services" class="btn-secondary-light">{ui.seeServices[$currentLang]}</a>
       </div>
     </div>
     <ul class="lg:col-span-2 glass-card p-6 space-y-3 fade-in-up" style="animation-delay: 0.4s">
@@ -120,7 +120,7 @@
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {#each services as s}
-        <a href={`/services#${s.slug}`} class="group glass-card p-6 lift block hover:border-blue-300 dark:hover:border-blue-700">
+        <a href={`/about#${s.slug}`} class="group glass-card p-6 lift block hover:border-blue-300 dark:hover:border-blue-700">
           <div class="w-11 h-11 rounded-lg bg-blue-600 flex items-center justify-center text-white mb-4">
             <i class={s.icon}></i>
           </div>
@@ -172,7 +172,7 @@
   <div class="container">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
       <h2 class="section-title">{ui.workTitle[$currentLang]}</h2>
-      <a href="/projects" class="btn-secondary-light">{ui.allWork[$currentLang]}</a>
+      <a href="/about#projects" class="btn-secondary-light">{ui.allWork[$currentLang]}</a>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
       {#each work as w}
