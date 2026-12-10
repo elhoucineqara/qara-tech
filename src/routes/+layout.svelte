@@ -113,7 +113,7 @@
             <a href="/" class="flex items-center gap-3 mb-4 group">
               <div class="relative">
                 <div
-                  class="w-14 h-14
+                  class="w-16 h-16 p-1 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70
                          group-hover:scale-105 transition-transform duration-300"
                 >
                   <img
@@ -126,10 +126,7 @@
                 </div>
               </div>
               <div>
-                <div class="text-xl font-extrabold tracking-tight leading-none">
-                  <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
-                </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">{$t('header.tagline')}</div>
+                <div class="text-sm text-slate-600 dark:text-slate-300 font-medium max-w-[11rem] leading-snug">{$t('header.tagline')}</div>
               </div>
             </a>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
