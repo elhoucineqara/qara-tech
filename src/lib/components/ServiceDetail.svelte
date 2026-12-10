@@ -63,7 +63,7 @@
 
 <section class="relative pt-32 pb-10 sm:pt-40 overflow-hidden">
   <div class="container relative z-10 max-w-4xl">
-    <a href={`${prefix}/services`} class="eyebrow inline-block mb-5 fade-in-up hover:underline">← {ui.all[$currentLang]}</a>
+    <a href={`${prefix}/about#services`} class="eyebrow inline-block mb-5 fade-in-up hover:underline">← {ui.all[$currentLang]}</a>
     <div class={`w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white text-2xl fade-in-up`}><i class={service.icon}></i></div>
     <h1 class="fade-in-up mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]" style="animation-delay: 0.1s">{service.title[$currentLang]}</h1>
     <p class="fade-in-up mt-4 text-lg text-blue-700 dark:text-blue-300 font-medium" style="animation-delay: 0.2s">{service.tagline[$currentLang]}</p>
