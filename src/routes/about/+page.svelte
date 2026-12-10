@@ -134,8 +134,8 @@
   <meta
     name="description"
     content={$currentLang === 'fr'
-      ? "El Houcine QARA, développeur web full stack au Maroc : parcours, services (applications web, e-learning, CRM, IA, e-commerce), projets réalisés et contact."
-      : 'El Houcine QARA, full stack web developer in Morocco: background, services (web apps, e-learning, CRM, AI, e-commerce), delivered projects and contact.'}
+      ? "El Houcine QARA, ingénieur logiciel au Maroc : parcours, services (applications web, e-learning, CRM, IA, e-commerce), projets réalisés et contact."
+      : 'El Houcine QARA, software engineer in Morocco: background, services (web apps, e-learning, CRM, AI, e-commerce), delivered projects and contact.'}
   />
   <link rel="alternate" hreflang="en" href={`${SITE_URL}/about`} />
   <link rel="alternate" hreflang="fr" href={`${SITE_URL}/fr/about`} />

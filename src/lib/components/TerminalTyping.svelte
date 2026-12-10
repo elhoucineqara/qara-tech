@@ -7,7 +7,7 @@
 
   export let lines: string[] = [
     '$ whoami',
-    '> el-houcine-qara :: full-stack-dev',
+    '> el-houcine-qara :: software-engineer',
     '$ ssh ai-cluster.qaranetwork.com',
     '> connection established ✓',
     '$ npm run deploy --prod',
