@@ -59,7 +59,7 @@
                    group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
           >
             <img
-              src="/images/logo-emblem.png"
+              src="/images/logo-header.png"
               alt="El Houcine QARA"
               width="48"
               height="48"
