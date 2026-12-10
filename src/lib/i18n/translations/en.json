@@ -37,8 +37,8 @@
     "badge": "Available for new projects",
     "greeting": "Hi, I'm",
     "name": "El Houcine",
-    "titlePart1": "Full Stack",
-    "titlePart2": "Developer",
+    "titlePart1": "Software",
+    "titlePart2": "Engineering",
     "subtitle": "I build modern, scalable web platforms - from",
     "subtitleHighlight1": "contact centers",
     "subtitleAnd": "and",
@@ -70,7 +70,7 @@
   },
   "about": {
     "title": "About Me",
-    "subtitle": "Full Stack Developer & Software Engineer",
+    "subtitle": "Software Engineer",
     "company": "I-ETERIA",
     "email": "elhoucineqara114@gmail.com",
     "phone": "+212 637 446 431",
@@ -79,7 +79,7 @@
     "location": "Bouznika, Morocco",
     "downloadCV": "Download CV",
     "viewCV": "View CV",
-    "description": "Passionate Full Stack Developer, currently pursuing a Master's in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
+    "description": "Passionate Software Engineer, currently pursuing a Master's in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
     "learnMore": "Learn more",
     "page": {
       "badge": "About Me",
@@ -211,7 +211,7 @@
     "items": {
       "web": {
         "title": "Web Development",
-        "description": "Creation of custom, responsive, and modern websites and web applications. Expertise in modern frameworks (React, Vue, Svelte), full-stack development, and API integration.",
+        "description": "Creation of custom, responsive, and modern websites and web applications. Expertise in modern frameworks (React, Vue, Svelte), software engineering, and API integration.",
         "feat1": "React / SvelteKit",
         "feat2": "Responsive UI",
         "feat3": "SEO optimized"
@@ -299,7 +299,7 @@
     },
     "items": {
       "harx": {
-        "title": "Full Stack Developer - HARX Contact Center",
+        "title": "Software Engineer - HARX Contact Center",
         "company": "I-ETERIA",
         "period": "Feb 2024 - Present",
         "location": "Remote",
@@ -326,7 +326,7 @@
         "a6": "Implemented reporting system for tracking learner performance"
       },
       "hr": {
-        "title": "Full Stack Developer - HR Automation",
+        "title": "Software Engineer - HR Automation",
         "company": "HR Automation Project",
         "period": "March 2023 - April 2023",
         "location": "Remote",
