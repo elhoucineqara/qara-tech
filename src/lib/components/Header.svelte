@@ -55,7 +55,7 @@
       <a href="/" class="group flex items-center gap-3" on:click={closeMenu}>
         <div class="relative">
           <div
-            class="w-12 h-12 sm:w-14 sm:h-14
+            class="w-12 h-12 sm:w-16 sm:h-16 p-1 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70
                    group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
           >
             <img
@@ -67,14 +67,6 @@
             />
           </div>
           
-        </div>
-        <div class="hidden sm:block">
-          <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
-            <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
-          </div>
-          <div class="hidden 2xl:block whitespace-nowrap text-xs text-slate-500 dark:text-slate-400 font-medium tracking-wide">
-            {$t('header.tagline')}
-          </div>
         </div>
       </a>
 
