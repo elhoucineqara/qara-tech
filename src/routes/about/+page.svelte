@@ -159,6 +159,8 @@
 
 <!-- Hero -->
 <section id="about" class="relative pt-32 pb-16 sm:pt-40 sm:pb-20 overflow-hidden scroll-mt-24">
+  <div class="absolute inset-0 bg-mesh pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-grid pointer-events-none" aria-hidden="true"></div>
 
   <div class="container relative z-10">
     <div class="grid lg:grid-cols-5 gap-12 items-center">

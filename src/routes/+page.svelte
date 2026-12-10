@@ -4,6 +4,7 @@
   import FaqList from '$lib/components/FaqList.svelte';
   import LivePreview from '$lib/components/LivePreview.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
+  import HeroArt from '$lib/components/HeroArt.svelte';
   import { services, why, process, work, about, brand } from '$lib/content/site';
   import { BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
 
@@ -84,8 +85,10 @@
 </svelte:head>
 
 <!-- Hero -->
-<section class="pt-32 pb-16 sm:pt-40 sm:pb-20">
-  <div class="container grid lg:grid-cols-5 gap-10 items-center">
+<section class="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+  <div class="absolute inset-0 bg-mesh pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-grid pointer-events-none" aria-hidden="true"></div>
+  <div class="container relative grid lg:grid-cols-5 gap-10 items-center">
     <div class="lg:col-span-3">
       <p class="eyebrow fade-in-up">{brand.tagline[$currentLang]}</p>
       <h1 class="fade-in-up mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]" style="animation-delay: 0.1s">
@@ -98,15 +101,17 @@
         <a href="/contact" class="btn-primary-gradient">{ui.quote[$currentLang]}</a>
         <a href="/about#services" class="btn-secondary-light">{ui.seeServices[$currentLang]}</a>
       </div>
+      <ul class="fade-in-up mt-8 flex flex-wrap gap-2" style="animation-delay: 0.4s">
+        {#each ui.chips[$currentLang] as chip}
+          <li class="inline-flex items-center gap-2 rounded-full bg-white/80 dark:bg-slate-800/70 ring-1 ring-slate-200 dark:ring-slate-700 px-3.5 py-1.5 text-sm text-slate-700 dark:text-slate-200 backdrop-blur">
+            <i class="fa-solid fa-circle-check text-blue-600 dark:text-blue-400 text-xs"></i>{chip}
+          </li>
+        {/each}
+      </ul>
     </div>
-    <ul class="lg:col-span-2 glass-card p-6 space-y-3 fade-in-up" style="animation-delay: 0.4s">
-      {#each ui.chips[$currentLang] as chip}
-        <li class="flex items-center gap-3 text-slate-700 dark:text-slate-200">
-          <i class="fa-solid fa-circle-check text-blue-600 dark:text-blue-400"></i>
-          <span>{chip}</span>
-        </li>
-      {/each}
-    </ul>
+    <div class="lg:col-span-2 fade-in-up" style="animation-delay: 0.3s">
+      <HeroArt />
+    </div>
   </div>
 </section>
 
