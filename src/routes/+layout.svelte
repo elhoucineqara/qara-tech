@@ -77,6 +77,7 @@
       color: 'hover:text-slate-900 dark:text-white'
     }
   ];
+  import ParticlesBackground from '$lib/components/ParticlesBackground.svelte';
 </script>
 
 <svelte:head>
@@ -93,6 +94,7 @@
   <Header />
   {/if}
 
+  <ParticlesBackground />
   <main class="flex-1">
     <slot />
   </main>

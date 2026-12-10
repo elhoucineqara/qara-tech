@@ -26,15 +26,15 @@
   /* ---------- Decorative backgrounds ---------- */
   .bg-mesh {
     background:
-      radial-gradient(42rem 30rem at 10% 0%, rgba(37, 99, 235, 0.16), transparent 62%),
-      radial-gradient(36rem 28rem at 92% 8%, rgba(139, 92, 246, 0.14), transparent 62%),
-      radial-gradient(32rem 26rem at 72% 100%, rgba(6, 182, 212, 0.12), transparent 62%);
+      radial-gradient(42rem 30rem at 10% 0%, rgba(29, 78, 216, 0.16), transparent 62%),
+      radial-gradient(36rem 28rem at 92% 8%, rgba(59, 130, 246, 0.14), transparent 62%),
+      radial-gradient(32rem 26rem at 72% 100%, rgba(100, 116, 139, 0.12), transparent 62%);
   }
   :is(.dark) .bg-mesh {
     background:
-      radial-gradient(42rem 30rem at 10% 0%, rgba(37, 99, 235, 0.30), transparent 62%),
-      radial-gradient(36rem 28rem at 92% 8%, rgba(139, 92, 246, 0.24), transparent 62%),
-      radial-gradient(32rem 26rem at 72% 100%, rgba(6, 182, 212, 0.18), transparent 62%);
+      radial-gradient(42rem 30rem at 10% 0%, rgba(29, 78, 216, 0.30), transparent 62%),
+      radial-gradient(36rem 28rem at 92% 8%, rgba(59, 130, 246, 0.24), transparent 62%),
+      radial-gradient(32rem 26rem at 72% 100%, rgba(100, 116, 139, 0.18), transparent 62%);
   }
 
   /* ---------- Glass surfaces ---------- */
@@ -100,7 +100,7 @@
   .eyebrow + h1 { @apply mt-3; }
   .section { @apply py-16 sm:py-20; }
   .section-alt {
-    @apply py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900/70 dark:to-slate-950
+    @apply py-16 sm:py-20 bg-gradient-to-b from-white/70 to-slate-50/60 dark:from-slate-900/50 dark:to-slate-950/30
            border-y border-slate-200 dark:border-slate-800;
   }
   .section-title {
@@ -217,7 +217,7 @@
 .dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
 /* ---------- Selection ---------- */
-::selection { background: rgba(37, 99, 235, 0.25); color: inherit; }
+::selection { background: rgba(29, 78, 216, 0.25); color: inherit; }
 
 /* =========================================
    Extended animations (3D + reveal + ambient)
@@ -366,7 +366,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(37, 99, 235, 0.3);
+  border: 1px solid rgba(29, 78, 216, 0.3);
 }
 
 /* Decorative motion removed for a professional look */
