@@ -72,6 +72,16 @@ export function getOrCreateVisitorId(event: RequestEvent): string {
 	return id;
 }
 
+/** Vercel sends geo headers URL-encoded (Los%20Angeles). */
+function decodeHeader(value: string | null): string {
+	if (!value) return '';
+	try {
+		return decodeURIComponent(value);
+	} catch {
+		return value;
+	}
+}
+
 export function extractVisitMeta(event: RequestEvent): VisitMeta {
 	const { request, url } = event;
 	const ua = request.headers.get('user-agent') ?? '';
@@ -83,7 +93,7 @@ export function extractVisitMeta(event: RequestEvent): VisitMeta {
 		path: url.pathname,
 		countryCode,
 		country: countryName(countryCode),
-		city: request.headers.get('x-vercel-ip-city') ?? '',
+		city: decodeHeader(request.headers.get('x-vercel-ip-city')),
 		region: request.headers.get('x-vercel-ip-country-region') ?? '',
 		browser,
 		os,
@@ -111,7 +121,7 @@ export function shouldTrackVisit(event: RequestEvent): boolean {
 	if (/prefetch|preview/i.test(purpose)) return false;
 
 	const ua = event.request.headers.get('user-agent') ?? '';
-	if (/bot|crawl|spider|slurp|facebookexternalhit/i.test(ua)) return false;
+	if (!ua.trim() || /bot|crawl|spider|slurp|facebookexternalhit|curl|wget|python-requests|python-urllib|go-http-client|java\/|okhttp|libwww|scrapy|httpclient|headless|axios|node-fetch/i.test(ua)) return false;
 
 	return true;
 }

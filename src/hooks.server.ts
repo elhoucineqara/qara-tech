@@ -31,16 +31,20 @@ export const handle: Handle = async ({ event, resolve }) => {
 		});
 	}
 
-	if (shouldTrackVisit(event)) {
-		const meta = extractVisitMeta(event);
+	// Meta (and the visitor cookie) are prepared before resolving; the visit is stored only
+	// if the page really exists, so scanners probing /graphql, /swagger-ui... do not pollute the stats.
+	const meta = shouldTrackVisit(event) ? extractVisitMeta(event) : null;
+
+	// French URLs get lang="fr" in the initial HTML.
+	const isFr = event.url.pathname === '/fr' || event.url.pathname.startsWith('/fr/');
+	const response = await resolve(event, {
+		transformPageChunk: ({ html }) => (isFr ? html.replace('<html lang="en">', '<html lang="fr">') : html)
+	});
+
+	if (meta && response.status < 400) {
 		recordVisit(meta).catch((error) => {
 			console.error('Visitor tracking error:', error);
 		});
 	}
-
-	// French URLs get lang="fr" in the initial HTML.
-	const isFr = event.url.pathname === '/fr' || event.url.pathname.startsWith('/fr/');
-	return resolve(event, {
-		transformPageChunk: ({ html }) => (isFr ? html.replace('<html lang="en">', '<html lang="fr">') : html)
-	});
+	return response;
 };
