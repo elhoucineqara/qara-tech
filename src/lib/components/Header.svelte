@@ -4,7 +4,8 @@
   import { onMount, onDestroy } from 'svelte';
   import ThemeToggle from './ThemeToggle.svelte';
   import LanguageToggle from './LanguageToggle.svelte';
-  import { t } from '$lib/i18n/i18n';
+  import { t, currentLang } from '$lib/i18n/i18n';
+  import Search from './Search.svelte';
 
   let isScrolled = false;
   let isMenuOpen = false;
@@ -99,6 +100,7 @@
 
       <!-- CTA + mobile button -->
       <div class="flex items-center gap-2">
+        <Search site="main" lang={$currentLang} />
         <LanguageToggle />
         <ThemeToggle />
 
