@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
   import { page } from '$app/stores';
   import { onMount, onDestroy } from 'svelte';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -37,9 +36,6 @@
     { href: '/services', label: $t('nav.services') },
     { href: '/projects', label: $t('nav.projects') },
     { href: '/about', label: $t('nav.about') },
-    { href: BLOG_URL, label: $t('nav.blog') },
-    { href: LEARN_URL, label: $t('nav.learn') },
-    { href: SHOP_URL, label: $t('nav.shop') },
     { href: '/contact', label: $t('nav.contact') }
   ];
 
