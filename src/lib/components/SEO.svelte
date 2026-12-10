@@ -39,7 +39,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={title} />
-  <meta property="og:site_name" content="El Houcine QARA Portfolio" />
+  <meta property="og:site_name" content="El Houcine QARA" />
   <meta property="og:locale" content={locale} />
   
   <!-- Twitter Card -->
@@ -59,6 +59,17 @@
   <meta property="telegram:channel" content={twitterHandle} />
   
   
+  <!-- Site name for Google (shown instead of the bare domain), home page only -->
+  {#if $page.url.pathname === '/'}
+    {@html `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'El Houcine QARA',
+      alternateName: ['El Houcine QARA Portfolio', 'QARA'],
+      url: `${SITE_URL}/`
+    })}</script>`}
+  {/if}
+
   <!-- Structured Data (JSON-LD) -->
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
