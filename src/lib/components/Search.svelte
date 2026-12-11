@@ -67,8 +67,9 @@
 
 	$: t = dict[lang];
 	$: hits = search(items, q, filter);
-	$: groups = SITE_ORDER.map((s) => ({ site: s, rows: hits.filter((h) => h.item.site === s) })).filter((g) => g.rows.length);
-	$: flat = groups.flatMap((g) => g.rows.map((r) => r.item));
+	// One flat list: by relevance when typing, by site when the box is empty.
+	$: rows = q.trim() ? hits : SITE_ORDER.flatMap((s) => hits.filter((h) => h.item.site === s));
+	$: flat = rows.map((r) => r.item);
 	$: if (active >= flat.length) active = Math.max(0, flat.length - 1);
 	$: if (open && typeof window !== 'undefined') load(lang);
 
@@ -203,25 +204,21 @@
 					</div>
 				{:else}
 					{#if !q.trim()}<p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{t.suggest}</p>{/if}
-					{#each groups as g}
-						<p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{t.sites[g.site]}</p>
-						{#each g.rows as r}
-							{@const n = flat.indexOf(r.item)}
-							<a
-								href={href(r.item.href)}
-								data-active={n === active}
-								on:click={hide}
-								on:mousemove={() => (active = n)}
-								class="flex items-center gap-3 rounded-xl px-3 py-2.5 {n === active ? 'bg-blue-50 dark:bg-blue-500/15' : ''}"
-							>
-								<span class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-sm {tone[r.item.site]}"><i class="fa-solid {icons[r.item.kind] ?? 'fa-file-lines'}"></i></span>
-								<span class="min-w-0 flex-1">
-									<span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{#each highlight(r.item.title, q) as [s, m]}{#if m}<mark class="bg-yellow-200/80 dark:bg-yellow-400/30 text-inherit rounded-sm">{s}</mark>{:else}{s}{/if}{/each}</span>
-									{#if r.item.sub}<span class="block truncate text-xs text-slate-500 dark:text-slate-400">{r.item.sub}</span>{/if}
-								</span>
-								<span class="hidden sm:inline shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold {tone[r.item.site]}">{t.kinds[r.item.kind]}</span>
-							</a>
-						{/each}
+					{#each rows as r, n}
+						<a
+							href={href(r.item.href)}
+							data-active={n === active}
+							on:click={hide}
+							on:mousemove={() => (active = n)}
+							class="flex items-center gap-3 rounded-xl px-3 py-2.5 {n === active ? 'bg-blue-50 dark:bg-blue-500/15' : ''}"
+						>
+							<span class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-sm {tone[r.item.site]}"><i class="fa-solid {icons[r.item.kind] ?? 'fa-file-lines'}"></i></span>
+							<span class="min-w-0 flex-1">
+								<span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{#each highlight(r.item.title, q) as [s, m]}{#if m}<mark class="bg-yellow-200/80 dark:bg-yellow-400/30 text-inherit rounded-sm">{s}</mark>{:else}{s}{/if}{/each}</span>
+								{#if r.item.sub}<span class="block truncate text-xs text-slate-500 dark:text-slate-400">{r.item.sub}</span>{/if}
+							</span>
+							<span class="hidden sm:inline shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold {tone[r.item.site]}">{t.sites[r.item.site]} · {t.kinds[r.item.kind]}</span>
+						</a>
 					{/each}
 				{/if}
 			</div>
