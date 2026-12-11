@@ -11,7 +11,7 @@
 	const dict = {
 		fr: {
 			btn: 'Rechercher',
-			bar: 'Rechercher une formation, un article, un service, un produit…',
+			bar: 'Rechercher',
 			ph: 'Rechercher sur tous mes sites : cours, articles, services, produits…',
 			all: 'Tout',
 			sites: { main: 'Site principal', learn: 'Formations', blog: 'Blog', shop: 'Boutique' },
@@ -27,7 +27,7 @@
 		},
 		en: {
 			btn: 'Search',
-			bar: 'Search a course, an article, a service, a product…',
+			bar: 'Search',
 			ph: 'Search all my sites: courses, articles, services, products…',
 			all: 'All',
 			sites: { main: 'Main site', learn: 'Courses', blog: 'Blog', shop: 'Shop' },
