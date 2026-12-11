@@ -5,10 +5,13 @@
 	/** Site that renders the box (its own index is read from the same origin). */
 	export let site: Site;
 	export let lang: 'fr' | 'en' = 'fr';
+	/** 'bar' is the wide box shown under the header, 'button' the compact one. */
+	export let variant: 'button' | 'bar' = 'bar';
 
 	const dict = {
 		fr: {
 			btn: 'Rechercher',
+			bar: 'Rechercher une formation, un article, un service, un produit…',
 			ph: 'Rechercher sur tous mes sites : cours, articles, services, produits…',
 			all: 'Tout',
 			sites: { main: 'Site principal', learn: 'Formations', blog: 'Blog', shop: 'Boutique' },
@@ -24,6 +27,7 @@
 		},
 		en: {
 			btn: 'Search',
+			bar: 'Search a course, an article, a service, a product…',
 			ph: 'Search all my sites: courses, articles, services, products…',
 			all: 'All',
 			sites: { main: 'Main site', learn: 'Courses', blog: 'Blog', shop: 'Shop' },
@@ -152,6 +156,20 @@
 
 <svelte:window on:keydown={onKey} />
 
+{#if variant === 'bar'}
+	<div class="relative z-30 mx-auto w-full max-w-2xl px-4">
+		<button
+			type="button"
+			on:click={show}
+			aria-label={t.btn}
+			class="group w-full h-10 sm:h-11 px-4 rounded-xl flex items-center gap-3 text-left bg-white/80 dark:bg-slate-800/70 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 shadow-sm hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-300 text-sm"
+		>
+			<i class="fa-solid fa-magnifying-glass text-slate-400 group-hover:text-blue-500 transition-colors"></i>
+			<span class="flex-1 truncate">{t.bar}</span>
+			<kbd class="hidden sm:inline-block shrink-0 rounded-md border border-slate-300 dark:border-slate-600 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">{mac ? '⌘' : 'Ctrl'} K</kbd>
+		</button>
+	</div>
+{:else}
 <button
 	type="button"
 	on:click={show}
@@ -162,6 +180,7 @@
 	<span class="hidden md:inline">{t.btn}</span>
 	<kbd class="hidden md:inline-block rounded-md border border-slate-300 dark:border-slate-600 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">{mac ? '⌘' : 'Ctrl'} K</kbd>
 </button>
+{/if}
 
 {#if open}
 	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
