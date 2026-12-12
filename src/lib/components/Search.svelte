@@ -5,7 +5,7 @@
 		return { destroy() { node.remove(); } };
 	}
 	import { onMount, tick } from 'svelte';
-	import { loadAll, search, highlight, SITE_ORDER, type Item, type Site } from '$lib/search';
+	import { loadAll, search, highlight, type Item, type Site } from '$lib/search';
 
 	/** Site that renders the box (its own index is read from the same origin). */
 	export let site: Site;
@@ -17,33 +17,35 @@
 		fr: {
 			btn: 'Rechercher',
 			bar: 'Rechercher',
-			ph: 'Rechercher sur tous mes sites : cours, articles, services, produits…',
+			ph: 'Rechercher : cours, articles, services, produits…',
 			all: 'Tout',
 			sites: { main: 'Site principal', learn: 'Formations', blog: 'Blog', shop: 'Boutique' },
 			kinds: { page: 'Page', service: 'Service', project: 'Projet', course: 'Cours', lesson: 'Leçon', quiz: 'Quiz', post: 'Article', product: 'Produit' },
-			suggest: 'Suggestions',
+			recent: 'Recherches récentes',
+			clear: 'Effacer',
+			hint: 'Tapez pour rechercher.',
 			none: 'Aucun résultat pour',
 			noneHint: 'Essayez un autre mot, ou une partie du mot.',
 			loading: 'Chargement…',
 			nav: 'naviguer',
 			open: 'ouvrir',
-			filter: 'filtrer',
 			close: 'fermer'
 		},
 		en: {
 			btn: 'Search',
 			bar: 'Search',
-			ph: 'Search all my sites: courses, articles, services, products…',
+			ph: 'Search: courses, articles, services, products…',
 			all: 'All',
 			sites: { main: 'Main site', learn: 'Courses', blog: 'Blog', shop: 'Shop' },
 			kinds: { page: 'Page', service: 'Service', project: 'Project', course: 'Course', lesson: 'Lesson', quiz: 'Quiz', post: 'Article', product: 'Product' },
-			suggest: 'Suggestions',
+			recent: 'Recent searches',
+			clear: 'Clear',
+			hint: 'Type to search.',
 			none: 'No results for',
 			noneHint: 'Try another word, or part of the word.',
 			loading: 'Loading…',
 			nav: 'navigate',
 			open: 'open',
-			filter: 'filter',
 			close: 'close'
 		}
 	};
@@ -66,7 +68,8 @@
 
 	let open = false;
 	let q = '';
-	let filter: Site | 'all' = 'all';
+	const HISTORY_KEY = 'qara_search_history';
+	let history: string[] = [];
 	let items: Item[] = [];
 	let loading = false;
 	let active = 0;
@@ -75,11 +78,10 @@
 	let mac = false;
 
 	$: t = dict[lang];
-	$: hits = search(items, q, filter);
-	// One flat list: by relevance when typing, by site when the box is empty.
-	$: rows = q.trim() ? hits : SITE_ORDER.flatMap((s) => hits.filter((h) => h.item.site === s));
-	$: flat = rows.map((r) => r.item);
-	$: if (active >= flat.length) active = Math.max(0, flat.length - 1);
+	$: rows = q.trim() ? search(items, q, 'all') : [];
+	// Keyboard list: results when typing, recent searches when the box is empty.
+	$: count = q.trim() ? rows.length : history.length;
+	$: if (active >= count) active = Math.max(0, count - 1);
 	$: if (open && typeof window !== 'undefined') load(lang);
 
 	function load(l: string) {
@@ -90,10 +92,49 @@
 		});
 	}
 
+	function readHistory() {
+		try {
+			const v = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+			history = Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, 8) : [];
+		} catch {
+			history = [];
+		}
+	}
+	function writeHistory() {
+		try {
+			localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+		} catch {}
+	}
+	/** Remembers what was searched, once a result was opened. */
+	function remember() {
+		const v = q.trim();
+		if (v.length < 2) return;
+		history = [v, ...history.filter((h) => h.toLowerCase() !== v.toLowerCase())].slice(0, 8);
+		writeHistory();
+	}
+	function forget(h: string) {
+		history = history.filter((x) => x !== h);
+		writeHistory();
+	}
+	function clearHistory() {
+		history = [];
+		writeHistory();
+		input?.focus();
+	}
+	function useHistory(h: string) {
+		q = h;
+		active = 0;
+		input?.focus();
+	}
+	function go() {
+		remember();
+		hide();
+	}
+
 	async function show() {
 		open = true;
 		q = '';
-		filter = 'all';
+		readHistory();
 		active = 0;
 		document.body.style.overflow = 'hidden';
 		await tick();
@@ -105,14 +146,6 @@
 	}
 	/** Same-site results go through the router, others are normal links. */
 	const href = (h: string) => (typeof location !== 'undefined' && h.startsWith(location.origin) ? h.slice(location.origin.length) || '/' : h);
-
-	const filters: (Site | 'all')[] = ['all', ...SITE_ORDER];
-	function pickFilter(f: Site | 'all') {
-		filter = f;
-		active = 0;
-		input?.focus();
-	}
-	const filterLabel = (f: Site | 'all', d: (typeof dict)['fr']) => (f === 'all' ? d.all : d.sites[f]);
 
 	function scrollActive() {
 		tick().then(() => list?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' }));
@@ -137,21 +170,15 @@
 			hide();
 		} else if (e.key === 'ArrowDown') {
 			e.preventDefault();
-			active = flat.length ? (active + 1) % flat.length : 0;
+			active = count ? (active + 1) % count : 0;
 			scrollActive();
 		} else if (e.key === 'ArrowUp') {
 			e.preventDefault();
-			active = flat.length ? (active - 1 + flat.length) % flat.length : 0;
+			active = count ? (active - 1 + count) % count : 0;
 			scrollActive();
 		} else if (e.key === 'Enter') {
 			e.preventDefault();
 			(list?.querySelector('[data-active="true"]') as HTMLElement | null)?.click();
-		} else if (e.key === 'Tab') {
-			e.preventDefault();
-			const order: (Site | 'all')[] = ['all', ...SITE_ORDER];
-			const i = order.indexOf(filter);
-			filter = order[(i + (e.shiftKey ? -1 : 1) + order.length) % order.length];
-			active = 0;
 		}
 	}
 	onMount(() => {
@@ -206,33 +233,42 @@
 				<button type="button" on:click={hide} class="shrink-0 rounded-md border border-slate-300 dark:border-slate-600 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">Esc</button>
 			</div>
 
-			<div class="flex shrink-0 gap-1.5 px-4 py-2.5 overflow-x-auto overflow-y-hidden border-b border-slate-200 dark:border-slate-800">
-				{#each filters as f}
-					<button
-						type="button"
-						on:click={() => {
-							pickFilter(f);
-						}}
-						class="shrink-0 h-7 inline-flex items-center rounded-full px-3 text-xs leading-none font-semibold transition-colors {filter === f ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}"
-					>{filterLabel(f, t)}</button>
-				{/each}
-			</div>
-
 			<div bind:this={list} class="overflow-y-auto overscroll-contain p-2">
-				{#if loading && !items.length}
+				{#if !q.trim()}
+					{#if history.length}
+						<div class="flex items-center justify-between px-3 pt-2 pb-1">
+							<p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">{t.recent}</p>
+							<button type="button" on:click={clearHistory} class="text-[11px] font-semibold text-slate-500 hover:text-blue-600 dark:hover:text-blue-400">{t.clear}</button>
+						</div>
+						{#each history as h, n}
+							<div
+								role="presentation"
+								on:mousemove={() => (active = n)}
+								class="flex items-center gap-1 rounded-xl pr-2 {n === active ? 'bg-blue-50 dark:bg-blue-500/15' : ''}"
+							>
+								<button type="button" data-active={n === active} on:click={() => useHistory(h)} class="flex-1 min-w-0 flex items-center gap-3 px-3 py-2.5 text-left">
+									<span class="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center text-sm bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"><i class="fa-solid fa-clock-rotate-left"></i></span>
+									<span class="truncate text-sm font-semibold text-slate-900 dark:text-white">{h}</span>
+								</button>
+								<button type="button" on:click={() => forget(h)} aria-label="Remove" class="shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60"><i class="fa-solid fa-xmark text-xs"></i></button>
+							</div>
+						{/each}
+					{:else}
+						<p class="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">{t.hint}</p>
+					{/if}
+				{:else if loading && !items.length}
 					<p class="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">{t.loading}</p>
-				{:else if !flat.length}
+				{:else if !rows.length}
 					<div class="px-3 py-10 text-center">
 						<p class="text-sm font-semibold text-slate-700 dark:text-slate-200">{t.none} « {q} »</p>
 						<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.noneHint}</p>
 					</div>
 				{:else}
-					{#if !q.trim()}<p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{t.suggest}</p>{/if}
 					{#each rows as r, n}
 						<a
 							href={href(r.item.href)}
 							data-active={n === active}
-							on:click={hide}
+							on:click={go}
 							on:mousemove={() => (active = n)}
 							class="flex items-center gap-3 rounded-xl px-3 py-2.5 {n === active ? 'bg-blue-50 dark:bg-blue-500/15' : ''}"
 						>
@@ -241,7 +277,7 @@
 								<span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{#each highlight(r.item.title, q) as [s, m]}{#if m}<mark class="bg-yellow-200/80 dark:bg-yellow-400/30 text-inherit rounded-sm">{s}</mark>{:else}{s}{/if}{/each}</span>
 								{#if r.item.sub}<span class="block truncate text-xs text-slate-500 dark:text-slate-400">{r.item.sub}</span>{/if}
 							</span>
-							<span class="hidden sm:inline shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold {tone[r.item.site]}">{t.sites[r.item.site]} · {t.kinds[r.item.kind]}</span>
+							<span class="hidden sm:inline shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold {tone[r.item.site]}">{t.kinds[r.item.kind]}</span>
 						</a>
 					{/each}
 				{/if}
@@ -250,7 +286,6 @@
 			<div class="hidden sm:flex items-center gap-4 px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
 				<span><kbd class="font-semibold">↑↓</kbd> {t.nav}</span>
 				<span><kbd class="font-semibold">↵</kbd> {t.open}</span>
-				<span><kbd class="font-semibold">Tab</kbd> {t.filter}</span>
 				<span class="ml-auto"><kbd class="font-semibold">Esc</kbd> {t.close}</span>
 			</div>
 		</div>
