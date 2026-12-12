@@ -3,7 +3,6 @@
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import Header from '$lib/components/Header.svelte';
-  import Search from '$lib/components/Search.svelte';
   import ScrollToTop from '$lib/components/ScrollToTop.svelte';
   import { theme } from '$lib/stores/theme';
   import { currentLang, t } from '$lib/i18n/i18n';
@@ -97,10 +96,6 @@
 
   <ParticlesBackground />
   <main class="flex-1 relative">
-    {#if !isAdminRoute}
-      <!-- Sits in the free space under the fixed header, above the page hero. -->
-      <div class="absolute inset-x-0 top-[4.5rem] sm:top-[5.75rem] z-30"><Search site="main" lang={$currentLang} /></div>
-    {/if}
     <slot />
   </main>
 

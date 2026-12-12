@@ -4,6 +4,7 @@
   import { onMount, onDestroy } from 'svelte';
   import ThemeToggle from './ThemeToggle.svelte';
   import LanguageToggle from './LanguageToggle.svelte';
+  import Search from './Search.svelte';
   import { t, currentLang } from '$lib/i18n/i18n';
 
   let isScrolled = false;
@@ -50,9 +51,9 @@
     : 'bg-white/30 dark:bg-slate-900/30 backdrop-blur-xl border-b border-white/30 dark:border-slate-800/30'}"
 >
   <nav class="container">
-    <div class="flex justify-between items-center py-3 sm:py-4">
+    <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 py-3 sm:py-4">
       <!-- Logo -->
-      <a href="/" class="group flex items-center gap-3" on:click={closeMenu}>
+      <a href="/" class="group flex items-center gap-3 shrink-0 mr-auto lg:mr-0" on:click={closeMenu}>
         <div class="relative">
           <div
             class="w-12 h-12 sm:w-14 sm:h-14
@@ -77,8 +78,13 @@
         </div>
       </a>
 
-      <!-- Desktop nav -->
-      <div class="hidden xl:flex items-center gap-1">
+      <!-- Search: centered on desktop, full width on its own row on mobile -->
+      <div class="order-last w-full lg:order-none lg:w-auto lg:flex-1 min-w-0 lg:max-w-xl -mx-4 lg:mx-auto">
+        <Search site="main" lang={$currentLang} />
+      </div>
+
+      <!-- Desktop nav (right side) -->
+      <div class="hidden xl:flex items-center gap-1 shrink-0">
         {#each navItems as item}
           <a
             href={item.href}
@@ -98,7 +104,7 @@
       </div>
 
       <!-- CTA + mobile button -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <LanguageToggle />
         <ThemeToggle />
 
