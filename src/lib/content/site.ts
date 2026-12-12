@@ -447,8 +447,8 @@ export const brand = {
 		fr: 'Services web, logiciels et IA pour votre entreprise'
 	} as L,
 	heroText: {
-		en: 'I design, build and maintain custom web applications, e-learning platforms, CRM integrations, online shops and AI automations. Clear scope, fixed price, and the source code is yours.',
-		fr: "Je conçois, développe et maintiens des applications web sur mesure, des plateformes e-learning, des intégrations CRM, des boutiques en ligne et des automatisations IA. Périmètre clair, prix fixe, et le code source vous appartient."
+		en: 'Digital solutions that help businesses, schools and organisations modernise how they work, teach and serve their customers. From digital transformation to e-learning, CRM, online shops and AI automation: a clear scope, and the source code is yours.',
+		fr: "Des solutions digitales qui aident les entreprises, les écoles et les organisations à moderniser leur façon de travailler, d'enseigner et de servir leurs clients. De la transformation digitale à l'éducation en ligne, au CRM, à la vente en ligne et à l'automatisation par l'IA : un périmètre clair, et le code source vous appartient."
 	} as L
 };
 
