@@ -447,8 +447,8 @@ export const brand = {
 		fr: 'Services web, logiciels et IA pour votre entreprise'
 	} as L,
 	heroText: {
-		en: 'Digital solutions that help businesses, schools and organisations modernise how they work, teach and serve their customers. From digital transformation to e-learning, CRM, online shops and AI automation: a clear scope, a fixed price, and the source code is yours.',
-		fr: "Des solutions digitales qui aident les entreprises, les écoles et les organisations à moderniser leur façon de travailler, d'enseigner et de servir leurs clients. De la transformation digitale à l'éducation en ligne, au CRM, à la vente en ligne et à l'automatisation par l'IA : un périmètre clair, un prix fixe, et le code source vous appartient."
+		en: 'Digital solutions that help businesses, schools and organisations modernise how they work, teach and serve their customers. From digital transformation to e-learning, CRM, online shops and AI automation: a clear scope, and the source code is yours.',
+		fr: "Des solutions digitales qui aident les entreprises, les écoles et les organisations à moderniser leur façon de travailler, d'enseigner et de servir leurs clients. De la transformation digitale à l'éducation en ligne, au CRM, à la vente en ligne et à l'automatisation par l'IA : un périmètre clair, et le code source vous appartient."
 	} as L
 };
 
