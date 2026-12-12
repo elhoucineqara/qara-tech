@@ -42,7 +42,8 @@
 		// Anti-FOUC: apply theme before first paint (dark by default)
 		(function () {
 			try {
-				var stored = localStorage.getItem('theme');
+				var c = document.cookie.match(/(?:^|; )qara_theme=(dark|light)/);
+				var stored = c ? c[1] : localStorage.getItem('theme');
 				var isDark = stored ? stored === 'dark' : true;
 				if (isDark) document.documentElement.classList.add('dark');
 			} catch (e) {
