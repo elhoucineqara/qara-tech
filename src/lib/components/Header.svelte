@@ -50,7 +50,7 @@
     ? 'bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border-b border-white/60 dark:border-slate-800/60 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)] dark:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.6)]'
     : 'bg-white/30 dark:bg-slate-900/30 backdrop-blur-xl border-b border-white/30 dark:border-slate-800/30'}"
 >
-  <nav class="container">
+  <nav class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10">
     <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-2 py-3 sm:py-4">
       <!-- Logo -->
       <a href="/" class="group flex items-center gap-3 shrink-0 mr-auto lg:mr-0" on:click={closeMenu}>
