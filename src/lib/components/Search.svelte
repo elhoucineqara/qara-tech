@@ -1,4 +1,9 @@
 <script lang="ts">
+	/** Moves the dialog to <body>: the header's backdrop blur would otherwise trap a fixed overlay inside it. */
+	function portal(node: HTMLElement) {
+		document.body.appendChild(node);
+		return { destroy() { node.remove(); } };
+	}
 	import { onMount, tick } from 'svelte';
 	import { loadAll, search, highlight, SITE_ORDER, type Item, type Site } from '$lib/search';
 
@@ -184,7 +189,7 @@
 
 {#if open}
 	<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-	<div class="fixed inset-0 z-[100] flex items-start justify-center px-3 pt-[8vh] sm:pt-[12vh] bg-slate-900/50 backdrop-blur-sm" on:click|self={hide}>
+	<div use:portal class="fixed inset-0 z-[100] flex items-start justify-center px-3 pt-[8vh] sm:pt-[12vh] bg-slate-900/50 backdrop-blur-sm" on:click|self={hide}>
 		<div role="dialog" aria-modal="true" aria-label={t.btn} class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[78vh]">
 			<div class="flex items-center gap-3 px-4 border-b border-slate-200 dark:border-slate-800">
 				<i class="fa-solid fa-magnifying-glass text-slate-400"></i>
@@ -201,7 +206,7 @@
 				<button type="button" on:click={hide} class="shrink-0 rounded-md border border-slate-300 dark:border-slate-600 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">Esc</button>
 			</div>
 
-			<div class="flex gap-1.5 px-4 py-2.5 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+			<div class="flex shrink-0 gap-1.5 px-4 py-2.5 overflow-x-auto overflow-y-hidden border-b border-slate-200 dark:border-slate-800">
 				{#each filters as f}
 					<button
 						type="button"
