@@ -400,3 +400,8 @@
     transform: none !important;
   }
 }
+
+/* Elements that slide in from the side must not widen the page on phones. */
+html, body {
+  overflow-x: clip;
+}
