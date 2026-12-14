@@ -206,10 +206,6 @@
                   +212 637 446 431
                 </a>
               </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-location-dot mt-1 text-blue-500"></i>
-                <span>Bouznika</span>
-              </li>
             </ul>
 
             <div class="mt-5 flex items-center gap-2">

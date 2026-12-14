@@ -75,7 +75,7 @@
     "phone": "+212 637 446 431",
     "whatsapp": "+212637446431",
     "linkedin": "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
-    "location": "Bouznika",
+    "location": "Remote",
     "downloadCV": "Download CV",
     "viewCV": "View CV",
     "description": "Passionate Software Engineer, currently pursuing a Master's in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
@@ -340,7 +340,7 @@
         "title": "Electronics Repair Technician",
         "company": "C2EZ",
         "period": "Feb 2020 - Mar 2020",
-        "location": "Casablanca",
+        "location": "On site",
         "description": "Specialized in electronics card conception and repair, Arduino programming and machine software troubleshooting.",
         "a1": "Electronics card design and repair",
         "a2": "Arduino programming and prototyping",
@@ -370,7 +370,7 @@
       },
       "bachelor": {
         "degree": "Professional Bachelor's in Computer Systems Engineering & Web Technologies",
-        "school": "EST Sidi Bennour Chouaib Doukkali, El Jadida",
+        "school": "EST Sidi Bennour Chouaib Doukkali",
         "description": "Comprehensive software engineering program covering advanced programming, software architecture, project management and modern development methodologies."
       },
       "tech": {
@@ -380,12 +380,12 @@
       },
       "physics": {
         "degree": "Fundamental Bachelor's in Physical Sciences",
-        "school": "Faculty of Sciences Aïn Chock Hassan II, Casablanca",
+        "school": "Faculty of Sciences Aïn Chock Hassan II",
         "description": "Strong foundation in mathematics, physics and scientific methodology that supports analytical problem-solving in software development."
       },
       "bac": {
         "degree": "Baccalaureate in Physical Sciences",
-        "school": "Ibn Khaldoun High School, Bouznika",
+        "school": "Ibn Khaldoun High School",
         "description": "High school diploma with specialization in Physical Sciences."
       }
     },
@@ -431,7 +431,7 @@
       "responseTime": "Response within 24 hours",
       "availability": "Available for remote work",
       "spoken": "English · French · Arabic",
-      "location": "Bouznika",
+      "location": "Remote",
       "availableTitle": "Available for new projects",
       "availableSubtitle": "Open to full-time, contract and freelance opportunities."
     }
