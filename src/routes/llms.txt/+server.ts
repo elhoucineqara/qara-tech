@@ -34,8 +34,8 @@ export const GET: RequestHandler = () => {
 
 - [Home](${SITE_URL}/): IT services overview, process, recent work and FAQ
 - [About](${SITE_URL}/about): the developer, services offered to clients, delivered projects, experience, skills and education
-- [Courses](${LEARN_URL}): free programming courses with quizzes
-- [Shop](${SHOP_URL}): online shop
+- [Courses](${LEARN_URL}): free programming courses with quizzes, and PowerPoint courses to download
+- [Shop](${SHOP_URL}): digital services at fixed prices (logo, website, mobile app, UI/UX, systems, automation, hosting)
 - [Blog](${BLOG_URL}): articles on web development and AI
 - [Contact](${SITE_URL}/contact): how to hire or reach him
 
