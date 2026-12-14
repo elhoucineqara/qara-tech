@@ -2,7 +2,6 @@
   "common": {
     "available": "Disponible pour de nouveaux projets",
     "live": "En ligne",
-    "morocco": "Maroc",
     "remote": "Télétravail",
     "completed": "Terminé",
     "inProgress": "En cours",
@@ -43,7 +42,7 @@
     "subtitleHighlight1": "centres d'appels",
     "subtitleAnd": "aux",
     "subtitleHighlight2": "plateformes d'apprentissage",
-    "subtitleEnd": "et logiciels d'entreprise. Basé au Maroc.",
+    "subtitleEnd": "et logiciels d'entreprise.",
     "viewMyWork": "Voir mes réalisations",
     "stats": {
       "projects": "Projets",
@@ -76,7 +75,7 @@
     "phone": "+212 637 446 431",
     "whatsapp": "+212637446431",
     "linkedin": "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
-    "location": "Bouznika, Maroc",
+    "location": "Bouznika",
     "downloadCV": "Télécharger le CV",
     "viewCV": "Voir le CV",
     "description": "Ingénieur logiciel passionné, actuellement en Master de Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
@@ -341,7 +340,7 @@
         "title": "Technicien de réparation électronique",
         "company": "C2EZ",
         "period": "Fév 2020 - Mar 2020",
-        "location": "Casablanca, Maroc",
+        "location": "Casablanca",
         "description": "Spécialisation dans la conception et réparation de cartes électroniques, programmation Arduino et dépannage logiciel de machines.",
         "a1": "Conception et réparation de cartes électroniques",
         "a2": "Programmation Arduino et prototypage",
@@ -366,7 +365,7 @@
     "items": {
       "master": {
         "degree": "Master en Transformation Digitale des Processus Éducatifs",
-        "school": "ENSET Mohammedia, Maroc · 2ème année",
+        "school": "ENSET Mohammedia · 2ème année",
         "description": "Formation avancée en transformation digitale de l'éducation, couvrant les technologies éducatives modernes, la digitalisation de l'apprentissage et l'innovation pédagogique."
       },
       "bachelor": {
@@ -376,7 +375,7 @@
       },
       "tech": {
         "degree": "Diplôme de Technicien Spécialisé - Développement Digital, Web Full Stack",
-        "school": "ISTA TAOURIRT, Maroc",
+        "school": "ISTA TAOURIRT",
         "description": "Programme intensif axé sur le développement web full-stack, couvrant les technologies frontend et backend avec une expérience pratique sur projets."
       },
       "physics": {
@@ -386,7 +385,7 @@
       },
       "bac": {
         "degree": "Baccalauréat Sciences Physiques",
-        "school": "Lycée Ibn Khaldoun, Bouznika, Maroc",
+        "school": "Lycée Ibn Khaldoun, Bouznika",
         "description": "Baccalauréat avec spécialité Sciences Physiques."
       }
     },
@@ -432,7 +431,7 @@
       "responseTime": "Réponse sous 24h",
       "availability": "Disponible en télétravail",
       "spoken": "Français · Anglais · Arabe",
-      "location": "Bouznika, Maroc",
+      "location": "Bouznika",
       "availableTitle": "Disponible pour de nouveaux projets",
       "availableSubtitle": "Ouvert aux missions CDI, CDD et freelance."
     }

@@ -326,8 +326,8 @@ export const why: { icon: string; title: L; text: L }[] = [
 		icon: 'fa-solid fa-earth-africa',
 		title: { en: 'Competitive rates', fr: 'Tarifs compétitifs' },
 		text: {
-			en: 'Based in Morocco, working remotely with clients in Europe, the Middle East and Africa.',
-			fr: 'Basé au Maroc, je travaille à distance avec des clients en Europe, au Moyen-Orient et en Afrique.'
+			en: 'Working remotely with clients in Europe, the Middle East and Africa.',
+			fr: 'Je travaille à distance avec des clients en Europe, au Moyen-Orient et en Afrique.'
 		}
 	}
 ];
@@ -357,8 +357,8 @@ export const faq: { q: L; a: L }[] = [
 	{
 		q: { en: 'Do you work with international clients?', fr: 'Travaillez-vous avec des clients internationaux ?' },
 		a: {
-			en: 'Yes. I work remotely in English, French and Arabic, with clients in Morocco, Europe and the Middle East. Communication happens by video call, email or WhatsApp, whichever you prefer.',
-			fr: "Oui. Je travaille à distance en français, anglais et arabe, avec des clients au Maroc, en Europe et au Moyen-Orient. Les échanges se font par visio, e-mail ou WhatsApp, selon votre préférence."
+			en: 'Yes. I work remotely in English, French and Arabic, with clients in Europe, the Middle East and Africa. Communication happens by video call, email or WhatsApp, whichever you prefer.',
+			fr: "Oui. Je travaille à distance en français, anglais et arabe, avec des clients en Europe, au Moyen-Orient et en Afrique. Les échanges se font par visio, e-mail ou WhatsApp, selon votre préférence."
 		}
 	},
 	{
@@ -380,8 +380,8 @@ export const faq: { q: L; a: L }[] = [
 export const about = {
 	title: { en: 'About the developer', fr: 'À propos du développeur' } as L,
 	intro: {
-		en: 'I am El Houcine QARA, a web developer based in Bouznika, Morocco. I hold a professional bachelor’s degree in computer systems engineering and web technologies (EST Sidi Bennour) and a specialised technician diploma in digital development, option Web Full Stack (ISTA / OFPPT).',
-		fr: "Je suis El Houcine QARA, développeur web basé à Bouznika, au Maroc. Je suis titulaire d'une licence professionnelle en ingénierie des systèmes informatiques et technologies web (EST Sidi Bennour) et d'un diplôme de technicien spécialisé en développement digital, option Web Full Stack (ISTA / OFPPT)."
+		en: 'I am El Houcine QARA, a web developer based in Bouznika. I hold a professional bachelor’s degree in computer systems engineering and web technologies (EST Sidi Bennour) and a specialised technician diploma in digital development, option Web Full Stack (ISTA / OFPPT).',
+		fr: "Je suis El Houcine QARA, développeur web basé à Bouznika. Je suis titulaire d'une licence professionnelle en ingénierie des systèmes informatiques et technologies web (EST Sidi Bennour) et d'un diplôme de technicien spécialisé en développement digital, option Web Full Stack (ISTA / OFPPT)."
 	} as L,
 	current: {
 		en: 'Since February 2024 I have been working as a web developer, building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation.',

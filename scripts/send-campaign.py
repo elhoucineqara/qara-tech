@@ -92,7 +92,7 @@ def load_emails(file_path):
     return list(set(emails))  # Élimine les doublons éventuels
 
 def send_emails():
-    emails_file = "tous_les_emails_marocains.txt"
+    emails_file = "emails.txt"
     destinations = load_emails(emails_file)
     
     print(f"Chargé {len(destinations)} e-mails uniques depuis {emails_file}.")

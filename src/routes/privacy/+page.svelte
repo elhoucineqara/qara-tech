@@ -29,8 +29,7 @@
         <p class="text-sm text-slate-500">Dernière mise à jour : 4 décembre 2026</p>
 
         <p>
-          Ce site, <strong>elhoucineqara.com</strong>, est le site personnel d'El Houcine QARA, ingénieur logiciel
-          basé au Maroc. Cette page explique quelles données sont collectées lorsque vous le visitez, pourquoi, et
+          Ce site, <strong>elhoucineqara.com</strong>, est le site personnel d'El Houcine QARA, ingénieur logiciel. Cette page explique quelles données sont collectées lorsque vous le visitez, pourquoi, et
           quels sont vos droits.
         </p>
 
@@ -91,7 +90,7 @@
 
         <h2>5. Vos droits</h2>
         <p>
-          Conformément à la loi marocaine n° 09-08 et, le cas échéant, au RGPD, vous pouvez demander l'accès, la
+          Conformément à la réglementation applicable en matière de protection des données (notamment le RGPD), vous pouvez demander l'accès, la
           rectification ou la suppression de vos données, ou vous opposer à leur traitement, en écrivant à
           <a href="mailto:{EMAIL}">{EMAIL}</a>.
         </p>
@@ -107,7 +106,7 @@
 
         <p>
           This website, <strong>elhoucineqara.com</strong>, is the personal website of El Houcine QARA, a software
-          engineer based in Morocco. This page explains what data is collected when you visit it, why, and what your
+          engineer. This page explains what data is collected when you visit it, why, and what your
           rights are.
         </p>
 
@@ -164,7 +163,7 @@
 
         <h2>5. Your rights</h2>
         <p>
-          Under Moroccan law 09-08 and, where applicable, the GDPR, you may request access to, correction or deletion
+          Under applicable data protection law (including the GDPR), you may request access to, correction or deletion
           of your data, or object to its processing, by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>.
         </p>
 

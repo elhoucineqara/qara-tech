@@ -81,16 +81,16 @@ export interface City {
 }
 
 export const cities: City[] = [
-	{ slug: 'casablanca', name: 'Casablanca', in: 'à Casablanca', blurb: "Casablanca, capitale économique du Maroc, concentre une grande partie des sièges d'entreprises, du commerce et de la logistique portuaire du pays.", sectors: ['commerce', 'entreprises', 'logistique'] },
-	{ slug: 'rabat', name: 'Rabat', in: 'à Rabat', blurb: "Rabat, capitale administrative du Maroc, réunit les institutions publiques, de nombreuses universités et écoles, ainsi qu'un pôle de services aux entreprises.", sectors: ['formation', 'entreprises', 'relation-client'] },
-	{ slug: 'marrakech', name: 'Marrakech', in: 'à Marrakech', blurb: "Marrakech est l'une des premières destinations touristiques du Maroc : hôtellerie, riads, restauration et commerce y occupent une place centrale.", sectors: ['tourisme', 'commerce', 'immobilier'] },
-	{ slug: 'tanger', name: 'Tanger', in: 'à Tanger', blurb: "Tanger, au nord du Maroc, s'appuie sur le port de Tanger Med et ses zones industrielles, avec une forte activité de logistique et d'industrie.", sectors: ['logistique', 'industrie', 'relation-client'] },
+	{ slug: 'casablanca', name: 'Casablanca', in: 'à Casablanca', blurb: "Casablanca, capitale économique, concentre une grande partie des sièges d'entreprises, du commerce et de la logistique portuaire du pays.", sectors: ['commerce', 'entreprises', 'logistique'] },
+	{ slug: 'rabat', name: 'Rabat', in: 'à Rabat', blurb: "Rabat, capitale administrative, réunit les institutions publiques, de nombreuses universités et écoles, ainsi qu'un pôle de services aux entreprises.", sectors: ['formation', 'entreprises', 'relation-client'] },
+	{ slug: 'marrakech', name: 'Marrakech', in: 'à Marrakech', blurb: "Marrakech est l'une des premières destinations touristiques du pays : hôtellerie, riads, restauration et commerce y occupent une place centrale.", sectors: ['tourisme', 'commerce', 'immobilier'] },
+	{ slug: 'tanger', name: 'Tanger', in: 'à Tanger', blurb: "Tanger, au nord, s'appuie sur le port de Tanger Med et ses zones industrielles, avec une forte activité de logistique et d'industrie.", sectors: ['logistique', 'industrie', 'relation-client'] },
 	{ slug: 'fes', name: 'Fès', in: 'à Fès', blurb: "Fès, ville historique et universitaire, allie enseignement supérieur, artisanat et tourisme culturel.", sectors: ['formation', 'commerce', 'tourisme'] },
 	{ slug: 'agadir', name: 'Agadir', in: 'à Agadir', blurb: "Agadir, sur la côte atlantique, vit du tourisme balnéaire, de l'agriculture et de la pêche.", sectors: ['tourisme', 'agro', 'commerce'] },
 	{ slug: 'kenitra', name: 'Kénitra', in: 'à Kénitra', blurb: "Kénitra, dans la région Rabat-Salé-Kénitra, est connue pour son tissu industriel, notamment dans l'automobile, et pour son agriculture.", sectors: ['industrie', 'agro', 'logistique'] },
 	{ slug: 'mohammedia', name: 'Mohammedia', in: 'à Mohammedia', blurb: "Mohammedia, entre Casablanca et Rabat, est une ville industrielle et portuaire.", sectors: ['industrie', 'logistique', 'commerce'] },
 	{ slug: 'el-jadida', name: 'El Jadida', in: 'à El Jadida', blurb: "El Jadida accueille le complexe industriel de Jorf Lasfar, une université et une activité touristique et agricole.", sectors: ['industrie', 'formation', 'agro'] },
-	{ slug: 'tetouan', name: 'Tétouan', in: 'à Tétouan', blurb: "Tétouan, au nord du Maroc, combine commerce, tourisme et activité industrielle.", sectors: ['commerce', 'tourisme', 'industrie'] },
+	{ slug: 'tetouan', name: 'Tétouan', in: 'à Tétouan', blurb: "Tétouan, au nord, combine commerce, tourisme et activité industrielle.", sectors: ['commerce', 'tourisme', 'industrie'] },
 	{ slug: 'bouznika', name: 'Bouznika', in: 'à Bouznika', blurb: "Bouznika, ville côtière entre Casablanca et Rabat, est ma ville de base : j'y travaille au quotidien avec des clients à distance.", sectors: ['tourisme', 'immobilier', 'commerce'] }
 ];
 

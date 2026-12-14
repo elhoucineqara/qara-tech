@@ -8,7 +8,7 @@ export const prerender = true;
 export const GET: RequestHandler = () => {
 	const body = `# El Houcine QARA - IT services and custom software
 
-> El Houcine QARA offers IT services from Morocco: custom web applications, e-learning (LMS)
+> El Houcine QARA offers IT services: custom web applications, e-learning (LMS)
 > platforms, CRM and call-center integrations, AI automation, e-commerce websites, mobile apps
 > and software maintenance. Work is done remotely in English, French and Arabic, with fixed-price quotes.
 
@@ -24,7 +24,7 @@ export const GET: RequestHandler = () => {
 
 ## About the developer
 
-- Name: El Houcine QARA, web developer, Bouznika, Morocco (remote work)
+- Name: El Houcine QARA, web developer, Bouznika (remote work)
 - Current role: web developer since February 2024
 - Education: professional bachelor's in computer systems engineering and web technologies (EST Sidi Bennour); specialised technician diploma, Web Full Stack (ISTA / OFPPT); Master's in Digital Transformation in progress
 - Languages: Arabic, French, English
