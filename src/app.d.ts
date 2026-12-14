@@ -8,12 +8,16 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
-}
 
-declare namespace svelteHTML {
-    interface HTMLAttributes<T> {
-        'on:click_outside'?: (event: CustomEvent) => void;
-    }
+	interface Window {
+		adsbygoogle?: unknown[];
+	}
+
+	namespace svelteHTML {
+		interface HTMLAttributes<T> {
+			'on:click_outside'?: (event: CustomEvent) => void;
+		}
+	}
 }
 
 export {};
