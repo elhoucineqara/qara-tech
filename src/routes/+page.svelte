@@ -51,8 +51,8 @@
         tile: 'bg-blue-600',
         title: { en: 'Courses', fr: 'Formations' },
         text: {
-          en: 'Free Python, JavaScript and Django courses with exercises and quizzes.',
-          fr: 'Cours gratuits de Python, JavaScript et Django avec exercices et quiz.'
+          en: 'Free Python, JavaScript, Django and IPv4 courses with exercises and quizzes, plus PowerPoint courses to download.',
+          fr: 'Cours gratuits de Python, JavaScript, Django et IPv4 avec exercices et quiz, et formations PowerPoint à télécharger.'
         },
         cta: { en: 'See the courses', fr: 'Voir les formations' }
       },
@@ -62,8 +62,8 @@
         tile: 'bg-amber-600',
         title: { en: 'Shop', fr: 'Boutique' },
         text: {
-          en: 'Products you can order simply through WhatsApp.',
-          fr: 'Des produits à commander simplement par WhatsApp.'
+          en: 'Digital services at clear prices: logo, website, mobile app, systems and automation. Order online or on WhatsApp.',
+          fr: 'Des services numériques à prix clair : logo, site web, application mobile, systèmes et automatisation. Commande en ligne ou par WhatsApp.'
         },
         cta: { en: 'Visit the shop', fr: 'Visiter la boutique' }
       }
