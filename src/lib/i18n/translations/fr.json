@@ -75,7 +75,7 @@
     "phone": "+212 637 446 431",
     "whatsapp": "+212637446431",
     "linkedin": "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
-    "location": "Bouznika",
+    "location": "À distance",
     "downloadCV": "Télécharger le CV",
     "viewCV": "Voir le CV",
     "description": "Ingénieur logiciel passionné, actuellement en Master de Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
@@ -340,7 +340,7 @@
         "title": "Technicien de réparation électronique",
         "company": "C2EZ",
         "period": "Fév 2020 - Mar 2020",
-        "location": "Casablanca",
+        "location": "Sur site",
         "description": "Spécialisation dans la conception et réparation de cartes électroniques, programmation Arduino et dépannage logiciel de machines.",
         "a1": "Conception et réparation de cartes électroniques",
         "a2": "Programmation Arduino et prototypage",
@@ -370,7 +370,7 @@
       },
       "bachelor": {
         "degree": "Licence Professionnelle en Génie des Systèmes Informatiques & Technologies Web",
-        "school": "EST Sidi Bennour Chouaïb Doukkali, El Jadida",
+        "school": "EST Sidi Bennour Chouaïb Doukkali",
         "description": "Programme complet en génie logiciel couvrant la programmation avancée, l'architecture logicielle, la gestion de projet et les méthodologies modernes."
       },
       "tech": {
@@ -380,12 +380,12 @@
       },
       "physics": {
         "degree": "Licence Fondamentale en Sciences Physiques",
-        "school": "Faculté des Sciences Aïn Chock Hassan II, Casablanca",
+        "school": "Faculté des Sciences Aïn Chock Hassan II",
         "description": "Solide formation en mathématiques, physique et méthodologie scientifique, base d'une résolution de problèmes analytique en développement logiciel."
       },
       "bac": {
         "degree": "Baccalauréat Sciences Physiques",
-        "school": "Lycée Ibn Khaldoun, Bouznika",
+        "school": "Lycée Ibn Khaldoun",
         "description": "Baccalauréat avec spécialité Sciences Physiques."
       }
     },
@@ -431,7 +431,7 @@
       "responseTime": "Réponse sous 24h",
       "availability": "Disponible en télétravail",
       "spoken": "Français · Anglais · Arabe",
-      "location": "Bouznika",
+      "location": "À distance",
       "availableTitle": "Disponible pour de nouveaux projets",
       "availableSubtitle": "Ouvert aux missions CDI, CDD et freelance."
     }

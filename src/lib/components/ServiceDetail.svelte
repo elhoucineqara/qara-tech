@@ -4,7 +4,6 @@
   import FaqList from '$lib/components/FaqList.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
   import { services, process, faq, type Service } from '$lib/content/site';
-  import { cities } from '$lib/content/local';
   import { SITE_URL } from '$lib/config';
 
   export let service: Service;
@@ -17,11 +16,6 @@
     stack: { en: 'Technologies', fr: 'Technologies' },
     process: { en: 'How we work together', fr: 'Comment nous travaillons ensemble' },
     faq: { en: 'Frequently asked questions', fr: 'Questions fréquentes' },
-    cities: { en: 'Available remotely', fr: 'Disponible à distance' },
-    citiesText: {
-      en: 'Local pages (in French) for companies in these cities:',
-      fr: 'Pages dédiées aux entreprises de ces villes :'
-    },
     others: { en: 'Other services', fr: 'Autres services' },
     quote: { en: 'Ask for a quote', fr: 'Demander un devis' },
     all: { en: 'All services', fr: 'Tous les services' }
@@ -101,18 +95,6 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {#each process as step, i}
         <div class="glass-card p-6"><div class="text-5xl font-extrabold text-gradient opacity-60">0{i + 1}</div><h3 class="mt-2 font-bold text-slate-900 dark:text-white">{step.title[$currentLang]}</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{step.text[$currentLang]}</p></div>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<section class="relative py-8">
-  <div class="container max-w-4xl">
-    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">{ui.cities[$currentLang]}</h2>
-    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">{ui.citiesText[$currentLang]}</p>
-    <div class="flex flex-wrap gap-2">
-      {#each cities as c}
-        <a href={`/fr/services/${service.slug}/${c.slug}`} class="badge-glass hover:shadow-md transition">{c.name}</a>
       {/each}
     </div>
   </div>

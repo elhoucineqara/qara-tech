@@ -67,7 +67,7 @@
     {
       date: '2023 - 2024',
       title: { en: 'Professional bachelor’s - computer systems engineering and web technologies', fr: 'Licence professionnelle - ingénierie des systèmes informatiques et technologies web' },
-      text: { en: 'EST Sidi Bennour, Chouaib Doukkali University, El Jadida.', fr: 'EST Sidi Bennour, Université Chouaib Doukkali, El Jadida.' }
+      text: { en: 'EST Sidi Bennour, Chouaib Doukkali University.', fr: 'EST Sidi Bennour, Université Chouaib Doukkali.' }
     },
     {
       date: '2022 - 2023',
@@ -115,7 +115,7 @@
     {
       icon: 'fa-solid fa-location-dot',
       label: $t('about.page.labels.location'),
-      value: 'Bouznika',
+      value: $t('about.page.remote'),
       href: '#',
       color: 'from-blue-400 to-blue-500'
     }
