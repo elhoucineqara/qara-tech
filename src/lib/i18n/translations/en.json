@@ -2,7 +2,6 @@
   "common": {
     "available": "Available for new projects",
     "live": "Live",
-    "morocco": "Morocco",
     "remote": "Remote",
     "completed": "Completed",
     "inProgress": "In Progress",
@@ -43,7 +42,7 @@
     "subtitleHighlight1": "contact centers",
     "subtitleAnd": "and",
     "subtitleHighlight2": "learning platforms",
-    "subtitleEnd": "to enterprise software. Based in Morocco.",
+    "subtitleEnd": "to enterprise software.",
     "viewMyWork": "View My Work",
     "stats": {
       "projects": "Projects",
@@ -76,7 +75,7 @@
     "phone": "+212 637 446 431",
     "whatsapp": "+212637446431",
     "linkedin": "https://www.linkedin.com/in/el-houcine-qara-927b07302/",
-    "location": "Bouznika, Morocco",
+    "location": "Bouznika",
     "downloadCV": "Download CV",
     "viewCV": "View CV",
     "description": "Passionate Software Engineer, currently pursuing a Master's in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
@@ -341,7 +340,7 @@
         "title": "Electronics Repair Technician",
         "company": "C2EZ",
         "period": "Feb 2020 - Mar 2020",
-        "location": "Casablanca, Morocco",
+        "location": "Casablanca",
         "description": "Specialized in electronics card conception and repair, Arduino programming and machine software troubleshooting.",
         "a1": "Electronics card design and repair",
         "a2": "Arduino programming and prototyping",
@@ -366,7 +365,7 @@
     "items": {
       "master": {
         "degree": "Master's in Digital Transformation of Educational Processes",
-        "school": "ENSET Mohammedia, Morocco · 2nd Year",
+        "school": "ENSET Mohammedia · 2nd Year",
         "description": "Advanced training in digital transformation of education, covering modern educational technologies, digitalization of learning and pedagogical innovation."
       },
       "bachelor": {
@@ -376,7 +375,7 @@
       },
       "tech": {
         "degree": "Specialized Technician Diploma - Digital Development, Web Full Stack",
-        "school": "ISTA TAOURIRT, Morocco",
+        "school": "ISTA TAOURIRT",
         "description": "Intensive program focused on full-stack web development, covering frontend & backend technologies with hands-on project experience."
       },
       "physics": {
@@ -386,7 +385,7 @@
       },
       "bac": {
         "degree": "Baccalaureate in Physical Sciences",
-        "school": "Ibn Khaldoun High School, Bouznika, Morocco",
+        "school": "Ibn Khaldoun High School, Bouznika",
         "description": "High school diploma with specialization in Physical Sciences."
       }
     },
@@ -432,7 +431,7 @@
       "responseTime": "Response within 24 hours",
       "availability": "Available for remote work",
       "spoken": "English · French · Arabic",
-      "location": "Bouznika, Morocco",
+      "location": "Bouznika",
       "availableTitle": "Available for new projects",
       "availableSubtitle": "Open to full-time, contract and freelance opportunities."
     }

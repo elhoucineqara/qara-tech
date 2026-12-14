@@ -17,7 +17,7 @@
     stack: { en: 'Technologies', fr: 'Technologies' },
     process: { en: 'How we work together', fr: 'Comment nous travaillons ensemble' },
     faq: { en: 'Frequently asked questions', fr: 'Questions fréquentes' },
-    cities: { en: 'Available remotely in Morocco', fr: 'Disponible à distance dans tout le Maroc' },
+    cities: { en: 'Available remotely', fr: 'Disponible à distance' },
     citiesText: {
       en: 'Local pages (in French) for companies in these cities:',
       fr: 'Pages dédiées aux entreprises de ces villes :'

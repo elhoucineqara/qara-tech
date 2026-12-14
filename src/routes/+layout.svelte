@@ -208,7 +208,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-location-dot mt-1 text-blue-500"></i>
-                <span>Bouznika, {$t('common.morocco')}</span>
+                <span>Bouznika</span>
               </li>
             </ul>
 

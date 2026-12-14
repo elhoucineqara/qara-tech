@@ -424,7 +424,7 @@ D'autres outils intermédiaires permettent de relier des services sans code, uti
 
 ## Les données personnelles
 
-Un formulaire collecte des informations sur des personnes. Collectez le minimum utile, expliquez l'usage et la durée de conservation, et prévoyez comment supprimer les données à la demande. Selon votre pays, la loi 09-08 au Maroc ou le RGPD en Europe s'applique.
+Un formulaire collecte des informations sur des personnes. Collectez le minimum utile, expliquez l'usage et la durée de conservation, et prévoyez comment supprimer les données à la demande. Selon votre pays, le RGPD en Europe ou la loi nationale applicable s'applique.
 
 ## Par où commencer
 

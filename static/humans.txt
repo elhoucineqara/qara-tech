@@ -1,7 +1,6 @@
 /* TEAM */
 Developer: El Houcine QARA
 Site: https://elhoucineqara.com
-Location: Morocco
 
 /* SITE */
 Built with: SvelteKit, Vercel

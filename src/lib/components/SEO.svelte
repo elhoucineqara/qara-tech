@@ -5,7 +5,7 @@
   // Props avec valeurs par défaut
   export let title = 'El Houcine QARA - Software Engineer';
   export let description = 'Software Engineer specializing in Laravel, React, Svelte, Node.js. Building scalable web applications with modern technologies. 2+ years experience in enterprise solutions.';
-  export let keywords = 'Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Morocco Developer, Software Engineer, Web Applications';
+  export let keywords = 'Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Software Engineer, Web Applications';
   export let author = 'El Houcine QARA';
   export let image = '/images/og-image.jpg'; // 1200x630, réseaux sociaux
   export let type = 'website';
@@ -80,11 +80,6 @@
     "jobTitle": "Software Engineer",
     "description": description,
     "alumniOf": "ENSET Mohammedia",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "MA",
-      "addressLocality": "Morocco"
-    },
     "knowsAbout": [
       "Laravel",
       "React",

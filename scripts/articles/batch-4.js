@@ -265,12 +265,12 @@ Déléguez la partie carte à un prestataire fiable, confirmez par notification 
 		tags: ['Best Practices', 'Business', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-07T08:40:00.000Z',
-		title: { fr: 'Données personnelles sur un site web : les bases de la loi 09-08 et du RGPD' },
-		excerpt: { fr: "Formulaires, cookies, durée de conservation, droits des personnes : les réflexes de conformité pour un site au Maroc ou visant l'Europe." },
+		title: { fr: 'Données personnelles sur un site web : les bases de la protection et du RGPD' },
+		excerpt: { fr: "Formulaires, cookies, durée de conservation, droits des personnes : les réflexes de conformité pour un site visant l'Europe ou l'international." },
 		content: {
 			fr: `## Un sujet qui concerne presque tous les sites
 
-Dès qu'un site collecte un nom, un courriel ou un numéro de téléphone, il traite des **données personnelles**. Au Maroc, la **loi 09-08** encadre cette protection ; pour les personnes situées dans l'Union européenne, c'est le **RGPD**. Ces textes ont des points communs. (Cet article donne des repères généraux, pas un avis juridique : pour votre situation précise, consultez un juriste ou l'autorité compétente, la CNDP au Maroc.)
+Dès qu'un site collecte un nom, un courriel ou un numéro de téléphone, il traite des **données personnelles**. Selon les pays, des lois nationales encadrent cette protection ; pour les personnes situées dans l'Union européenne, c'est le **RGPD**. Ces textes ont des points communs. (Cet article donne des repères généraux, pas un avis juridique : pour votre situation précise, consultez un juriste ou l'autorité compétente de votre pays.)
 
 ## Les principes communs
 

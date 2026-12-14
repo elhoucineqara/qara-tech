@@ -9,7 +9,7 @@ Objectif : attirer des visiteurs qualifiés (clients potentiels) depuis Google e
 | Nom de marque | **El Houcine QARA** (plus de « QARATECH ») |
 | Domaine | elhoucineqara.com |
 | Logo | Logo « Q » avec toque et balise </> (`static/images/logo-full.webp`, emblème : `logo-emblem.png`) |
-| Accroche | « Développeur Full Stack au Maroc — plateformes web, e-learning et centres d'appels » |
+| Accroche | « Développeur Full Stack — plateformes web, e-learning et centres d'appels » |
 | Image de partage | `static/images/og-image.jpg` (1200×630) |
 
 Utiliser exactement le même nom, la même photo et la même accroche sur LinkedIn, GitHub, Malt, Upwork et Google Business Profile : c'est ce qui permet à Google et aux IA de relier tous ces profils à une seule personne.
@@ -35,12 +35,12 @@ Publiés en FR et EN par `node scripts/seed-seo-articles.js` :
 
 | Mois | Article | Requête visée |
 |---|---|---|
-| Janvier | Combien coûte une application web sur mesure ? (fourchettes et facteurs de prix) | prix création application web Maroc |
+| Janvier | Combien coûte une application web sur mesure ? (fourchettes et facteurs de prix) | prix création application web |
 | Janvier | Étude de cas : comment j'ai conçu la plateforme Dar Al-Ilm | étude de cas LMS |
 | Février | L'IA dans un centre d'appels : cas d'usage concrets | ia centre d'appel |
 | Février | Site vitrine, e-commerce ou application : que choisir pour son activité ? | quel site web pour mon entreprise |
 | Mars | SvelteKit vs Next.js en 2027 | sveltekit vs nextjs |
-| Mars | Checklist sécurité pour une application web (RGPD / loi 09-08) | sécurité application web checklist |
+| Mars | Checklist sécurité pour une application web (RGPD) | sécurité application web checklist |
 
 Règles pour chaque article :
 - au moins 800 mots, sur un sujet que vous maîtrisez vraiment ;

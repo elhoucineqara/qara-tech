@@ -257,7 +257,7 @@ Même bien protégé, un système peut tomber en panne ou être attaqué. Faites
 
 ## Un mot sur les données personnelles
 
-Si votre application collecte des données de personnes, des obligations légales s'appliquent (au Maroc la loi 09-08, en Europe le RGPD). Collectez le minimum nécessaire, informez les utilisateurs et gardez les données le moins longtemps possible. Une politique de confidentialité claire est un minimum.
+Si votre application collecte des données de personnes, des obligations légales s'appliquent (selon les pays : RGPD en Europe, lois nationales ailleurs). Collectez le minimum nécessaire, informez les utilisateurs et gardez les données le moins longtemps possible. Une politique de confidentialité claire est un minimum.
 
 ## Checklist avant la mise en ligne
 
