@@ -1,0 +1,7 @@
+# ai.txt: how AI systems may use this site
+# Public pages may be read and cited with a link back to the source.
+# A plain-language summary is available at https://elhoucineqara.com/llms.txt
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
