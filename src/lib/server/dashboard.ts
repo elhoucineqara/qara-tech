@@ -8,6 +8,8 @@ export interface DashboardData {
 	articles: { published: number; draft: number };
 	emails: { total: number };
 	shop: { users: number | null };
+	online: number;
+	alerts: Array<{ level: 'warn' | 'info'; text: string; href: string }>;
 	sites: Array<{ key: string; visits7: number; unique7: number }>;
 }
 
@@ -32,7 +34,7 @@ export async function getDashboard(): Promise<DashboardData> {
 	const today = daysAgo(1);
 	const week = daysAgo(7);
 
-	const [visits, messages, learning, articles, emails, shopUsers, sites] = await Promise.all([
+	const [visits, messages, learning, articles, emails, shopUsers, sites, online, noImage, failedEmails] = await Promise.all([
 		safe({ today: 0, last7: 0, unique7: 0 }, async () => {
 			const col = await getCollection(COLLECTIONS.VISITS);
 			const [t, w, u] = await Promise.all([
@@ -90,8 +92,23 @@ export async function getDashboard(): Promise<DashboardData> {
 				visits7: byKey.get(key)?.visits ?? 0,
 				unique7: byKey.get(key)?.ids.length ?? 0
 			}));
-		})
+		}),
+		safe(0, async () => {
+			const since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+			const ids = await (await getCollection(COLLECTIONS.VISITS))
+				.aggregate<{ n: number }>([{ $match: { createdAt: { $gte: since } } }, { $group: { _id: '$visitorId' } }, { $count: 'n' }])
+				.toArray();
+			return ids[0]?.n ?? 0;
+		}),
+		safe(0, async () => (await getCollection(COLLECTIONS.BLOG_POSTS)).countDocuments({ published: true, $or: [{ image: { $exists: false } }, { image: '' }, { image: null }] })),
+		safe(0, async () => (await getCollection(COLLECTIONS.SCHEDULED_EMAILS)).countDocuments({ status: 'failed' }))
 	]);
 
-	return { visits, messages, learning, articles, emails, shop: { users: shopUsers }, sites };
+	const alerts: DashboardData['alerts'] = [];
+	if (messages.unread > 0) alerts.push({ level: 'warn', text: `${messages.unread} message${messages.unread > 1 ? 's' : ''} non lu${messages.unread > 1 ? 's' : ''}`, href: '/admin/messages' });
+	if (noImage > 0) alerts.push({ level: 'info', text: `${noImage} article${noImage > 1 ? 's' : ''} publié${noImage > 1 ? 's' : ''} sans image de couverture`, href: '/admin/articles' });
+	if (articles.draft > 0) alerts.push({ level: 'info', text: `${articles.draft} article${articles.draft > 1 ? 's' : ''} non publié${articles.draft > 1 ? 's' : ''}`, href: '/admin/articles' });
+	if (failedEmails > 0) alerts.push({ level: 'info', text: `${failedEmails} email${failedEmails > 1 ? 's' : ''} en échec d'envoi`, href: '/admin/emails' });
+
+	return { visits, messages, learning, articles, emails, shop: { users: shopUsers }, sites, online, alerts };
 }

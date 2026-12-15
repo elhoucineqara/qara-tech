@@ -2,6 +2,17 @@
   import { adminPageTitle, adminPageSubtitle, adminRefresh } from '$lib/stores/admin-ui';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
+  import { onDestroy } from 'svelte';
+
+  let auto = false;
+  let timer: ReturnType<typeof setInterval> | undefined;
+  function toggleAuto() {
+    auto = !auto;
+    clearInterval(timer);
+    if (auto) timer = setInterval(() => document.visibilityState === 'visible' && $adminRefresh?.(), 60000);
+  }
+  onDestroy(() => clearInterval(timer));
+
   export let mobileOpen = false;
   export let onLogout: () => void;
 </script>
@@ -33,6 +44,15 @@
 
   <div class="flex items-center gap-2 flex-shrink-0">
     {#if $adminRefresh}
+      <button
+        type="button"
+        on:click={toggleAuto}
+        class="hidden sm:flex h-10 px-3 rounded-xl items-center gap-2 text-xs font-semibold transition {auto ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}"
+        title="Actualiser automatiquement toutes les 60 secondes"
+        aria-pressed={auto}
+      >
+        <i class="fa-solid fa-clock-rotate-left"></i>Auto {auto ? 'activé' : ''}
+      </button>
       <button
         type="button"
         on:click={() => $adminRefresh?.()}

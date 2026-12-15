@@ -136,7 +136,7 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 mb-8">
-    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Dernières commandes</h2>
+    <div class="flex items-center justify-between gap-3 mb-4"><h2 class="text-lg font-bold text-slate-900 dark:text-white">Dernières commandes</h2><a href="/api/admin/shop/export" class="text-sm px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-download text-xs mr-1"></i>Toutes les commandes (CSV)</a></div>
     {#if stats.recentOrders.length === 0}
       <p class="text-sm text-slate-500">Aucune commande pour le moment.</p>
     {:else}
