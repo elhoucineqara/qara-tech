@@ -25,9 +25,26 @@ function getDbName(): string {
 	return getDbNameFromUri(getMongoUri()) ?? 'qaratech';
 }
 
-function createClient(): Promise<MongoClient> {
-	const client = new MongoClient(getMongoUri());
-	return client.connect();
+// Fail fast instead of the 30 s driver default: a visitor should not wait half a minute when the
+// primary of the free Atlas cluster is briefly unreachable. One more attempt covers short outages.
+const CONNECT_OPTIONS = {
+	serverSelectionTimeoutMS: 6000,
+	connectTimeoutMS: 6000,
+	maxPoolSize: 5
+};
+
+async function createClient(): Promise<MongoClient> {
+	let lastError: unknown;
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const client = new MongoClient(getMongoUri(), CONNECT_OPTIONS);
+		try {
+			return await client.connect();
+		} catch (error) {
+			lastError = error;
+			await client.close().catch(() => {});
+		}
+	}
+	throw lastError;
 }
 
 function getClientPromise(): Promise<MongoClient> {
