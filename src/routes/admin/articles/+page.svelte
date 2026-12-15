@@ -160,7 +160,7 @@
       <i class="fa-solid fa-cloud-arrow-up"></i>
       {publishing ? 'Mise à jour...' : 'Mettre à jour les articles longs'}
     </button>
-    {#if publishMsg}<span class="text-sm text-slate-300">{publishMsg}</span>{/if}
+    {#if publishMsg}<span class="text-sm text-slate-600 dark:text-slate-300">{publishMsg}</span>{/if}
   </div>
 
   <div class="flex flex-wrap items-center gap-3">
@@ -170,23 +170,23 @@
         type="search"
         bind:value={query}
         placeholder="Rechercher un titre, un thème..."
-        class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+        class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
       />
     </div>
-    <div class="inline-flex rounded-xl border border-slate-800 bg-slate-900/60 p-1 text-sm">
+    <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-1 text-sm">
       {#each tabs as tab}
         <button
           type="button"
-          class="px-3 py-1.5 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}"
+          class="px-3 py-1.5 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
           on:click={() => (filter = tab.key)}>{tab.label} <span class="opacity-70">{counts[tab.key]}</span></button>
       {/each}
     </div>
-    {#if toggleError}<span class="text-sm text-blue-300">{toggleError}</span>{/if}
+    {#if toggleError}<span class="text-sm text-blue-700 dark:text-blue-300">{toggleError}</span>{/if}
   </div>
-  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-xl">
+  <div class="bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-xl">
     <div class="overflow-x-auto">
-      <table class="w-full text-left text-sm text-slate-300">
-        <thead class="bg-slate-950/50 text-xs uppercase text-slate-400 font-semibold">
+      <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+        <thead class="bg-slate-50 dark:bg-slate-950/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
           <tr>
             <th scope="col" class="px-6 py-4">Titre (FR)</th>
             <th scope="col" class="px-6 py-4">Auteur</th>
@@ -196,36 +196,36 @@
             <th scope="col" class="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-800">
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
           {#each shown as post}
-            <tr class="hover:bg-slate-800/30 transition-colors">
-              <td class="px-6 py-4 font-medium text-white truncate max-w-[200px]" title={post.title.fr}>
+            <tr class="hover:bg-slate-100 dark:hover:bg-slate-800/30 transition-colors">
+              <td class="px-6 py-4 font-medium text-slate-900 dark:text-white truncate max-w-[200px]" title={post.title.fr}>
                 {post.title.fr || post.title.en}
               </td>
               <td class="px-6 py-4">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/80 text-xs">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 text-xs">
                   <i class="fa-solid fa-user text-slate-500"></i> {post.author}
                 </span>
               </td>
-              <td class="px-6 py-4 whitespace-nowrap text-slate-400">
+              <td class="px-6 py-4 whitespace-nowrap text-slate-500 dark:text-slate-400">
                 {formatDate(post.date)}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-xs">
-                <span class={post.hasImage ? 'text-emerald-400' : 'text-amber-400'} title={post.hasImage ? 'Image de couverture' : 'Pas d\'image de couverture'}>
+                <span class={post.hasImage ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'} title={post.hasImage ? 'Image de couverture' : 'Pas d\'image de couverture'}>
                   <i class="fa-solid {post.hasImage ? 'fa-image' : 'fa-image'}"></i>{post.hasImage ? '' : ' manquante'}
                 </span>
-                <span class="text-slate-400 ml-2" title="Nombre de mots">{post.words} mots</span>
-                {#if post.hasEnglish}<span class="ml-2 px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">EN</span>{/if}
-                {#if post.words < 600}<span class="ml-2 text-amber-400" title="Article court : à enrichir"><i class="fa-solid fa-triangle-exclamation"></i></span>{/if}
+                <span class="text-slate-500 dark:text-slate-400 ml-2" title="Nombre de mots">{post.words} mots</span>
+                {#if post.hasEnglish}<span class="ml-2 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">EN</span>{/if}
+                {#if post.words < 600}<span class="ml-2 text-amber-600 dark:text-amber-400" title="Article court : à enrichir"><i class="fa-solid fa-triangle-exclamation"></i></span>{/if}
               </td>
               <td class="px-6 py-4">
                 {#if post.published}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium border border-blue-500/20">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-medium border border-blue-500/20">
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     Publié
                   </span>
                 {:else}
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-400 text-xs font-medium border border-slate-500/20">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-500 dark:text-slate-400 text-xs font-medium border border-slate-500/20">
                     <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                     Brouillon
                   </span>
@@ -235,14 +235,14 @@
                 <button
                   on:click={() => togglePublish(post)}
                   disabled={togglingSlug === post.slug}
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition disabled:opacity-50 {post.published ? 'border-slate-700 text-slate-300 hover:bg-slate-800' : 'border-blue-500/40 text-blue-300 hover:bg-blue-500/10'}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition disabled:opacity-50 {post.published ? 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' : 'border-blue-500/40 text-blue-700 dark:text-blue-300 hover:bg-blue-500/10'}"
                   title={post.published ? 'Dépublier (sans supprimer)' : 'Publier'}
                 >
                   {togglingSlug === post.slug ? '...' : post.published ? 'Dépublier' : 'Publier'}
                 </button>
                 <button
                   on:click={() => openShareModal(post)}
-                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-blue-500/20 transition-all border border-transparent hover:border-blue-500/30 group relative"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-blue-500/20 transition-all border border-transparent hover:border-blue-500/30 group relative"
                   title="Partager via Brevo (Email)"
                 >
                   <i class="fa-solid fa-envelope group-hover:scale-110 transition-transform"></i>
@@ -251,7 +251,7 @@
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent((post.title.fr || post.title.en) + ' ' + BLOG_URL + '/' + post.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-2 rounded-xl text-slate-400 hover:text-green-400 hover:bg-green-500/10 transition-all"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-400 hover:bg-green-500/10 transition-all"
                   title="WhatsApp"
                 >
                   <i class="fa-brands fa-whatsapp"></i>
@@ -260,7 +260,7 @@
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(BLOG_URL + '/' + post.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-2 rounded-xl text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
                   title="Facebook"
                 >
                   <i class="fa-brands fa-facebook-f"></i>
@@ -269,7 +269,7 @@
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(BLOG_URL + '/' + post.slug)}&text=${encodeURIComponent(post.title.fr || post.title.en)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-2 rounded-xl text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"
                   title="Twitter"
                 >
                   <i class="fa-brands fa-twitter"></i>
@@ -278,22 +278,22 @@
                   href="https://dev.to/new"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                   title="Dev.to"
                 >
                   <i class="fa-brands fa-dev"></i>
                 </a>
                 <button
                   on:click={() => copyLink(post.slug)}
-                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all"
                   title={copySuccessId === post.slug ? 'Copié !' : 'Copier le lien'}
                 >
-                  <i class="fa-solid {copySuccessId === post.slug ? 'fa-check text-blue-400' : 'fa-link'}"></i>
+                  <i class="fa-solid {copySuccessId === post.slug ? 'fa-check text-blue-600 dark:text-blue-400' : 'fa-link'}"></i>
                 </button>
                 <a
                   href={`${BLOG_URL}/${post.slug}`}
                   target="_blank"
-                  class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all border border-transparent hover:border-slate-700"
+                  class="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-transparent hover:border-slate-300 dark:hover:border-slate-700"
                   title="Voir l'article"
                 >
                   <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -303,7 +303,7 @@
           {:else}
             <tr>
               <td colspan="6" class="px-6 py-12 text-center text-slate-500">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-800/50 mb-3">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800/50 mb-3">
                   <i class="fa-solid fa-file-lines text-xl"></i>
                 </div>
                 <p>Aucun article ne correspond.</p>
@@ -318,50 +318,50 @@
 
 <!-- Modal Partage Brevo -->
 {#if shareModalOpen}
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 relative">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 dark:bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-2xl p-6 relative">
       <button 
         on:click={closeShareModal}
-        class="absolute top-4 right-4 text-slate-400 hover:text-white transition"
+        class="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
       >
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <h3 class="text-xl font-bold text-white mb-2">Partager par Email</h3>
-      <p class="text-sm text-slate-400 mb-6">
-        Envoyer l'article <strong class="text-blue-400">"{selectedPost?.title.fr}"</strong> via Brevo.
+      <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Partager par Email</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+        Envoyer l'article <strong class="text-blue-600 dark:text-blue-400">"{selectedPost?.title.fr}"</strong> via Brevo.
       </p>
 
       <form on:submit|preventDefault={handleShare} class="space-y-4">
         <div>
-          <label for="email" class="block text-sm font-medium text-slate-300 mb-1">Emails des destinataires (séparés par des virgules)</label>
+          <label for="email" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1">Emails des destinataires (séparés par des virgules)</label>
           <textarea
             id="email"
             bind:value={targetEmail}
             required
             rows="3"
             placeholder="exemple1@domaine.com, exemple2@domaine.com..."
-            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+            class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
           ></textarea>
         </div>
 
         <div>
-          <label for="scheduledAt" class="block text-sm font-medium text-slate-300 mb-1">Planifier l'envoi (Optionnel)</label>
+          <label for="scheduledAt" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1">Planifier l'envoi (Optionnel)</label>
           <input
             type="datetime-local"
             id="scheduledAt"
             bind:value={scheduledAt}
-            class="w-full px-4 py-2 bg-slate-800 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           <p class="text-xs text-slate-500 mt-1">Laissez vide pour envoyer immédiatement.</p>
         </div>
 
         {#if shareStatus === 'success'}
-          <div class="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg text-sm flex items-center gap-2">
+          <div class="p-3 bg-blue-50 dark:bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg text-sm flex items-center gap-2">
             <i class="fa-solid fa-check-circle"></i> {scheduledAt ? 'Email planifié avec succès !' : 'Email envoyé avec succès !'}
           </div>
         {:else if shareStatus.startsWith('error')}
-          <div class="p-3 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg text-sm flex items-center gap-2">
+          <div class="p-3 bg-blue-50 dark:bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg text-sm flex items-center gap-2">
             <i class="fa-solid fa-triangle-exclamation"></i> {shareStatus.replace('error: ', '')}
           </div>
         {/if}
@@ -370,7 +370,7 @@
           <button
             type="button"
             on:click={closeShareModal}
-            class="px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+            class="px-4 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             Annuler
           </button>

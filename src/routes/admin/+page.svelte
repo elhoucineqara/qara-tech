@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
   let password = '';
   let error = '';
@@ -38,23 +39,23 @@
   />
 </svelte:head>
 
-<div class="min-h-screen flex items-center justify-center p-4">
+<div class="min-h-screen relative flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950">
+  <div class="absolute inset-0 bg-mesh pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute top-4 right-4 z-10"><ThemeToggle /></div>
   <div
-    class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 backdrop-blur-xl p-8 shadow-2xl shadow-blue-500/10"
+    class="relative w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-xl shadow-blue-500/10"
   >
     <div class="text-center mb-8">
-      <div
-        class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center"
-      >
-        <i class="fa-solid fa-shield-halved text-white text-xl"></i>
-      </div>
-      <h1 class="text-2xl font-bold text-white">Admin</h1>
-      <p class="text-sm text-slate-400 mt-2">Accès réservé - messages de contact</p>
+      <img src="/images/logo-header.png" alt="El Houcine QARA" width="64" height="64" class="mx-auto mb-4 w-16 h-16 object-contain" />
+      <h1 class="text-2xl font-extrabold tracking-tight">
+        <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Administration, accès réservé</p>
     </div>
 
     <form class="space-y-4" on:submit|preventDefault={handleLogin}>
       <div>
-        <label for="password" class="block text-sm font-medium text-slate-300 mb-2">
+        <label for="password" class="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">
           Mot de passe
         </label>
         <input
@@ -63,13 +64,13 @@
           bind:value={password}
           autocomplete="current-password"
           placeholder="••••••••"
-          class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white
-                 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white
+                 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
         />
       </div>
 
       {#if error}
-        <p class="text-sm text-blue-400 flex items-center gap-2">
+        <p class="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-2">
           <i class="fa-solid fa-circle-exclamation"></i>
           {error}
         </p>
@@ -78,9 +79,9 @@
       <button
         type="submit"
         disabled={loading || !password}
-        class="w-full py-3 rounded-xl font-semibold text-white
-               bg-blue-600
-               hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition"
+        class="w-full py-3 rounded-xl font-semibold text-white bg-blue-600
+               shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5
+               disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 transition-all duration-300"
       >
         {#if loading}
           Connexion...
@@ -92,7 +93,7 @@
     </form>
 
     <p class="text-center mt-6 text-xs text-slate-500">
-      <a href="/" class="hover:text-blue-400 transition">← Retour au site</a>
+      <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">← Retour au site</a>
     </p>
   </div>
 </div>

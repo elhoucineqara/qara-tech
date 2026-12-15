@@ -1,56 +1,43 @@
 <script lang="ts">
   import { page } from '$app/stores';
+  import { SITE_URL, BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
 
   export let mobileOpen = false;
 
-  const links = [
+  const groups = [
     {
-      href: '/admin/dashboard',
-      label: 'Tableau de bord',
-      icon: 'fa-gauge-high',
-      collection: 'tous les blocs'
+      title: 'Pilotage',
+      links: [
+        { href: '/admin/dashboard', label: 'Tableau de bord', icon: 'fa-gauge-high' },
+        { href: '/admin/visitors', label: 'Visiteurs', icon: 'fa-chart-line' },
+        { href: '/admin/learning', label: 'Formations', icon: 'fa-graduation-cap' }
+      ]
     },
     {
-      href: '/admin/messages',
-      label: 'Messages',
-      icon: 'fa-inbox',
-      collection: 'contact_messages'
-    },
-    {
-      href: '/admin/visitors',
-      label: 'Visiteurs',
-      icon: 'fa-chart-line',
-      collection: 'visits'
-    },
-    {
-      href: '/admin/learning',
-      label: 'Formations',
-      icon: 'fa-graduation-cap',
-      collection: 'learn_events'
-    },
-    {
-      href: '/admin/articles',
-      label: 'Articles',
-      icon: 'fa-file-lines',
-      collection: 'blog_posts'
-    },
-    {
-      href: '/admin/emails',
-      label: 'Historique des Emails',
-      icon: 'fa-envelope-open-text',
-      collection: 'scheduled_emails'
+      title: 'Contenu',
+      links: [
+        { href: '/admin/articles', label: 'Articles', icon: 'fa-file-lines' },
+        { href: '/admin/messages', label: 'Messages', icon: 'fa-inbox' },
+        { href: '/admin/emails', label: 'Historique des emails', icon: 'fa-envelope-open-text' }
+      ]
     }
+  ];
+
+  const sites = [
+    { href: SITE_URL, label: 'Site principal', icon: 'fa-house' },
+    { href: BLOG_URL, label: 'Blog', icon: 'fa-newspaper' },
+    { href: LEARN_URL, label: 'Formations', icon: 'fa-book-open' },
+    { href: SHOP_URL, label: 'Boutique', icon: 'fa-store' }
   ];
 
   $: pathname = $page.url.pathname;
   const isActive = (path: string, href: string) => path.startsWith(href);
 </script>
 
-<!-- Mobile overlay -->
 {#if mobileOpen}
   <button
     type="button"
-    class="fixed inset-0 z-40 bg-black/60 lg:hidden"
+    class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"
     aria-label="Fermer le menu"
     on:click={() => (mobileOpen = false)}
   ></button>
@@ -58,68 +45,69 @@
 
 <aside
   class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 flex-shrink-0
-         border-r border-slate-800 bg-slate-950 flex flex-col
+         border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col
          transition-transform duration-300 lg:translate-x-0
          {mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}"
 >
-  <!-- Brand -->
-  <div class="px-5 py-5 border-b border-slate-800">
-    <a href="/admin/dashboard" class="flex items-center gap-3 group">
-      <div
-        class="w-10 h-10 rounded-xl bg-blue-600
-               flex items-center justify-center shadow-lg shadow-blue-500/20"
-      >
-        <i class="fa-solid fa-shield-halved text-white"></i>
+  <a href="/admin/dashboard" class="group flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+    <img
+      src="/images/logo-header.png"
+      alt="El Houcine QARA"
+      width="40"
+      height="40"
+      class="w-10 h-10 object-contain group-hover:scale-110 group-hover:rotate-3 transition-all duration-300"
+    />
+    <div>
+      <div class="text-base font-extrabold tracking-tight leading-none">
+        <span class="text-slate-800 dark:text-slate-100">El Houcine </span><span class="text-gradient">QARA</span>
       </div>
-      <div>
-        <div class="font-bold text-white leading-tight">El Houcine QARA</div>
-        <div class="text-[10px] uppercase tracking-widest text-slate-500">Administration</div>
-      </div>
-    </a>
-  </div>
+      <div class="mt-1 text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">Administration</div>
+    </div>
+  </a>
 
-  <!-- Navigation -->
-  <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-    <p class="px-3 mb-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold">Menu</p>
-    {#each links as link}
-      <a
-        href={link.href}
-        on:click={() => (mobileOpen = false)}
-        class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition
-               {isActive(pathname, link.href)
-          ? 'bg-blue-500/15 text-blue-300 border border-blue-500/20'
-          : 'text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent'}"
-      >
-        <i class="fa-solid {link.icon} w-4 text-center"></i>
-        <span class="flex-1">{link.label}</span>
-      </a>
+  <nav class="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
+    {#each groups as group}
+      <div>
+        <p class="px-3 mb-2 text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold">{group.title}</p>
+        <div class="space-y-1">
+          {#each group.links as link}
+            <a
+              href={link.href}
+              on:click={() => (mobileOpen = false)}
+              class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-300
+                     {isActive(pathname, link.href)
+                ? 'text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-500/15'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'}"
+            >
+              <i class="fa-solid {link.icon} w-4 text-center"></i>
+              <span class="flex-1">{link.label}</span>
+              {#if isActive(pathname, link.href)}<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>{/if}
+            </a>
+          {/each}
+        </div>
+      </div>
     {/each}
+
+    <div>
+      <p class="px-3 mb-2 text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold">Mes sites</p>
+      <div class="space-y-1">
+        {#each sites as s}
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
+          >
+            <i class="fa-solid {s.icon} w-4 text-center text-xs"></i>
+            <span class="flex-1">{s.label}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+          </a>
+        {/each}
+      </div>
+    </div>
   </nav>
 
-  <!-- MongoDB collections -->
-  <div class="px-4 py-4 border-t border-slate-800">
-    <p class="px-1 mb-2 text-[10px] uppercase tracking-widest text-slate-600 font-semibold">
-      Collections MongoDB
-    </p>
-    <div class="space-y-1.5">
-      {#each links.filter((l) => l.href !== '/admin/dashboard') as link}
-        <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-900/80">
-          <i class="fa-solid fa-database text-[10px] text-blue-500"></i>
-          <code class="text-[11px] text-slate-400 truncate">{link.collection}</code>
-        </div>
-      {/each}
-    </div>
-    <p class="mt-3 px-1 text-[10px] text-slate-600">Base : <code class="text-slate-500">qaratech</code></p>
-  </div>
-
-  <!-- Footer link -->
-  <div class="px-4 py-4 border-t border-slate-800">
-    <a
-      href="/"
-      class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-white hover:bg-slate-800 transition"
-    >
-      <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-      Voir le site
-    </a>
+  <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 dark:text-slate-500">
+    Base de données : <code class="text-slate-500 dark:text-slate-400">qaratech</code>
   </div>
 </aside>

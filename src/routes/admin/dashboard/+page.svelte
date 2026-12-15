@@ -45,9 +45,9 @@
 </svelte:head>
 
 {#if loading}
-  <div class="flex justify-center py-20 text-slate-400">Chargement…</div>
+  <div class="flex justify-center py-20 text-slate-500 dark:text-slate-400">Chargement…</div>
 {:else if error}
-  <div class="text-center py-16 text-blue-400">{error}</div>
+  <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
 {:else if data}
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {#each [
@@ -57,34 +57,34 @@
       { label: 'Apprenants actifs (7 j)', value: data.learning.learners7, sub: `${fmt(data.learning.events7)} événements`, icon: 'fa-graduation-cap', href: '/admin/learning' },
       { label: 'Articles publiés', value: data.articles.published, sub: `${fmt(data.articles.draft)} non publiés`, icon: 'fa-file-lines', href: '/admin/articles' },
       { label: 'Emails programmés', value: data.emails.total, sub: 'historique complet', icon: 'fa-envelope-open-text', href: '/admin/emails' },
-      ...(data.shop.users !== null ? [{ label: 'Comptes boutique', value: data.shop.users, sub: 'shop.elhoucineqara.com', icon: 'fa-store', href: '/admin/dashboard' }] : [])
+      ...(data.shop.users !== null ? [{ label: 'Comptes boutique', value: data.shop.users, sub: 'shop.elhoucineqara.com', icon: 'fa-store', href: 'https://shop.elhoucineqara.com' }] : [])
     ] as k}
-      <a href={k.href} class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-blue-500/40 transition block">
+      <a href={k.href} class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 hover:border-blue-500/40 transition block">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs uppercase tracking-wider text-slate-500">{k.label}</span>
           <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center"><i class="fa-solid {k.icon} text-white text-xs"></i></div>
         </div>
-        <p class="text-3xl font-bold text-white">{fmt(k.value)}</p>
+        <p class="text-3xl font-bold text-slate-900 dark:text-white">{fmt(k.value)}</p>
         <p class="text-xs text-slate-500 mt-1">{k.sub}</p>
       </a>
     {/each}
   </div>
 
-  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6">
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-inbox text-blue-400"></i>Derniers messages</h2>
-      <a href="/admin/messages" class="text-sm text-blue-300 hover:text-blue-200">Tout voir</a>
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-inbox text-blue-600 dark:text-blue-400"></i>Derniers messages</h2>
+      <a href="/admin/messages" class="text-sm text-blue-700 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-200">Tout voir</a>
     </div>
     {#if data.messages.latest.length === 0}
       <p class="text-slate-500 text-sm">Aucun message pour le moment</p>
     {:else}
-      <ul class="divide-y divide-slate-800/80">
+      <ul class="divide-y divide-slate-200 dark:divide-slate-800/80">
         {#each data.messages.latest as m}
           <li class="py-3 flex items-start gap-3">
-            <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0 {m.read ? 'bg-slate-700' : 'bg-blue-500'}"></span>
+            <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0 {m.read ? 'bg-slate-300 dark:bg-slate-700' : 'bg-blue-500'}"></span>
             <div class="min-w-0 flex-1">
-              <p class="text-sm font-semibold text-white">{m.name || 'Sans nom'}</p>
-              <p class="text-sm text-slate-400 truncate">{m.message}</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">{m.name || 'Sans nom'}</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 truncate">{m.message}</p>
             </div>
             <span class="text-xs text-slate-500 whitespace-nowrap">{date(m.createdAt)}</span>
           </li>
