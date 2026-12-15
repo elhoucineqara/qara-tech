@@ -380,8 +380,8 @@ export const faq: { q: L; a: L }[] = [
 export const about = {
 	title: { en: 'About me', fr: 'À propos de moi' } as L,
 	intro: {
-		en: 'I am El Houcine QARA, a creator of websites and web applications.',
-		fr: "Je suis El Houcine QARA, créateur de sites et d'applications web."
+		en: 'I am El Houcine QARA. I build systems, AI solutions and web applications, I maintain them, and much more.',
+		fr: "Je suis El Houcine QARA. Je conçois des systèmes, des solutions d'IA et des applications web, j'assure leur maintenance, et bien plus."
 	} as L,
 	current: {
 		en: 'Since February 2024 I have been building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I hold a Master’s degree (2026) in Digital Transformation of Educational Processes and Skills Engineering from ENSET Mohammedia.',
