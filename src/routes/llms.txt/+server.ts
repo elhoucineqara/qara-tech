@@ -26,7 +26,7 @@ export const GET: RequestHandler = () => {
 
 - Name: El Houcine QARA, web developer (remote work)
 - Current role: web developer since February 2024
-- Education: Master's in Digital Transformation of Educational Processes and Skills Engineering, ENSET Mohammedia (graduate)
+- Education: Master's in Digital Transformation of Educational Processes and Skills Engineering, ENSET Mohammedia (graduated 2026)
 - Languages: Arabic, French, English
 - Notable projects: HARX (AI contact-center platform, https://harx.ai), Dar Al-Ilm (LMS, https://learn.qaranetwork.com)
 
