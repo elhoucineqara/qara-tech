@@ -78,14 +78,14 @@
     "location": "Remote",
     "downloadCV": "Download CV",
     "viewCV": "View CV",
-    "description": "Passionate Software Engineer, currently pursuing a Master's in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
+    "description": "Passionate Software Engineer, a Master's graduate in Digital Transformation, after a Professional Bachelor's degree in Computer Systems Engineering. With 2+ years of real-world experience, my goal is to highlight my skills and enthusiasm in service of the development industry.",
     "learnMore": "Learn more",
     "page": {
       "badge": "About Me",
       "titlePart1": "Web",
       "titlePart2": "Developer",
       "introPart1": "Currently at",
-      "introPart2": "Building enterprise platforms with passion. Pursuing a Master's in Digital Transformation with 2+ years of hands-on experience, I turn ideas into production-grade software.",
+      "introPart2": "Building enterprise platforms with passion. A Master's graduate in Digital Transformation with 2+ years of hands-on experience, I turn ideas into production-grade software.",
       "openToWork": "Open to work",
       "languages": "EN · FR · AR",
       "remote": "Remote",
@@ -97,7 +97,7 @@
         "teamWork": "Team Work",
         "teamWorkValue": "Cross-functional teams",
         "learning": "Always learning",
-        "learningValue": "Master's in progress"
+        "learningValue": "Master's graduate"
       },
       "contactBadge": "Contact Info",
       "contactTitle": "Let's",
@@ -365,7 +365,7 @@
     "items": {
       "master": {
         "degree": "Master's in Digital Transformation of Educational Processes and Skills Engineering",
-        "school": "ENSET Mohammedia · 2nd Year",
+        "school": "ENSET Mohammedia",
         "description": "Advanced training in digital transformation of education, covering modern educational technologies, digitalization of learning and pedagogical innovation."
       },
       "bachelor": {

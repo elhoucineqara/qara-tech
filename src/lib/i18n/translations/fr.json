@@ -78,14 +78,14 @@
     "location": "À distance",
     "downloadCV": "Télécharger le CV",
     "viewCV": "Voir le CV",
-    "description": "Ingénieur logiciel passionné, actuellement en Master de Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
+    "description": "Ingénieur logiciel passionné, lauréat d'un Master en Transformation Numérique, après une Licence Professionnelle en Génie des Systèmes Informatiques. Fort de plus de 2 ans d'expérience, mon objectif est de mettre en valeur mes compétences et mon enthousiasme au service de l'industrie du développement.",
     "learnMore": "En savoir plus",
     "page": {
       "badge": "À propos",
       "titlePart1": "Développeur",
       "titlePart2": "Web",
       "introPart1": "Actuellement chez",
-      "introPart2": "Je construis des plateformes d'entreprise avec passion. En Master de Transformation Numérique et fort de 2+ ans d'expérience, je transforme les idées en logiciels prêts pour la production.",
+      "introPart2": "Je construis des plateformes d'entreprise avec passion. Lauréat d'un Master en Transformation Numérique et fort de 2+ ans d'expérience, je transforme les idées en logiciels prêts pour la production.",
       "openToWork": "Ouvert aux offres",
       "languages": "FR · EN · AR",
       "remote": "Télétravail",
@@ -97,7 +97,7 @@
         "teamWork": "Travail d'équipe",
         "teamWorkValue": "Équipes transverses",
         "learning": "Apprendre toujours",
-        "learningValue": "Master en cours"
+        "learningValue": "Master obtenu"
       },
       "contactBadge": "Coordonnées",
       "contactTitle": "Restons",
@@ -365,7 +365,7 @@
     "items": {
       "master": {
         "degree": "Master en Transformation Numérique des Processus Éducatifs et Ingénierie des Compétences",
-        "school": "ENSET Mohammedia (École Normale Supérieure de l'Enseignement Technique) · 2ème année",
+        "school": "ENSET Mohammedia (École Normale Supérieure de l'Enseignement Technique)",
         "description": "Formation avancée en transformation digitale de l'éducation, couvrant les technologies éducatives modernes, la digitalisation de l'apprentissage et l'innovation pédagogique."
       },
       "bachelor": {

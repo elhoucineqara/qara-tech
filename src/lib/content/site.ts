@@ -384,8 +384,8 @@ export const about = {
 		fr: "Je suis El Houcine QARA, créateur de sites et d'applications web."
 	} as L,
 	current: {
-		en: 'Since February 2024 I have been building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation of Educational Processes and Skills Engineering at ENSET Mohammedia.',
-		fr: "Depuis février 2024, je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je prépare actuellement un Master en Transformation Numérique des Processus Éducatifs et Ingénierie des Compétences à l'ENSET Mohammedia."
+		en: 'Since February 2024 I have been building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I hold a Master’s degree in Digital Transformation of Educational Processes and Skills Engineering from ENSET Mohammedia.',
+		fr: "Depuis février 2024, je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je suis lauréat d'un Master en Transformation Numérique des Processus Éducatifs et Ingénierie des Compétences à l'ENSET Mohammedia."
 	} as L,
 	languages: { en: 'Arabic · French · English', fr: 'Arabe · Français · Anglais' } as L,
 	skills: [
