@@ -26,7 +26,7 @@ function countryName(code: string): string {
 	}
 }
 
-function parseUserAgent(ua: string): Pick<VisitMeta, 'browser' | 'os' | 'device'> {
+export function parseUserAgent(ua: string): Pick<VisitMeta, 'browser' | 'os' | 'device'> {
 	const device = /iPad|Tablet/i.test(ua)
 		? 'tablet'
 		: /Mobile|Android|iPhone/i.test(ua)
@@ -124,4 +124,22 @@ export function shouldTrackVisit(event: RequestEvent): boolean {
 	if (!ua.trim() || /bot|crawl|spider|slurp|facebookexternalhit|curl|wget|python-requests|python-urllib|go-http-client|java\/|okhttp|libwww|scrapy|httpclient|headless|axios|node-fetch/i.test(ua)) return false;
 
 	return true;
+}
+
+/** Place and device details of a request, for events sent from another site (the learning site). */
+export function requestPlaceAndDevice(request: Request): {
+	city: string;
+	region: string;
+	browser: string;
+	os: string;
+	device: VisitMeta['device'];
+} {
+	const { browser, os, device } = parseUserAgent(request.headers.get('user-agent') ?? '');
+	return {
+		city: decodeHeader(request.headers.get('x-vercel-ip-city')),
+		region: request.headers.get('x-vercel-ip-country-region') ?? '',
+		browser,
+		os,
+		device
+	};
 }

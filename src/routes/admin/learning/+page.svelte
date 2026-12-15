@@ -2,11 +2,49 @@
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
   import { adminPageTitle, adminPageSubtitle, adminRefresh } from '$lib/stores/admin-ui';
-  import type { LearnStats } from '$lib/server/learn-stats';
+  import type { LearnStats, LearnerDetail } from '$lib/server/learn-stats';
 
   let stats: LearnStats | null = null;
   let loading = true;
   let error = '';
+  let openId = '';
+  let detail: LearnerDetail | null = null;
+  let detailLoading = false;
+
+  const typeLabels: Record<string, string> = {
+    course_view: 'A ouvert la formation',
+    lesson_view: 'A lu la leçon',
+    step_done: 'A terminé l\'étape',
+    share: 'A partagé'
+  };
+  const typeIcons: Record<string, string> = {
+    course_view: 'fa-book-open',
+    lesson_view: 'fa-eye',
+    step_done: 'fa-circle-check',
+    share: 'fa-share-nodes'
+  };
+  const deviceNames: Record<string, string> = { mobile: 'Mobile', tablet: 'Tablette', desktop: 'Ordinateur' };
+  const top = (o: Record<string, number>) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+
+  async function toggle(vid: string) {
+    if (openId === vid) {
+      openId = '';
+      return;
+    }
+    openId = vid;
+    detail = null;
+    detailLoading = true;
+    try {
+      const res = await fetch(`/api/admin/learning/${vid}`);
+      if (res.status === 401) {
+        await goto('/admin');
+        return;
+      }
+      if (res.ok && openId === vid) detail = (await res.json()).detail;
+    } finally {
+      detailLoading = false;
+    }
+  }
 
   const names: Record<string, string> = { python: 'Python', javascript: 'JavaScript', django: 'Django' };
   const nets: Record<string, string> = { whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', copy: 'Lien copié' };
@@ -104,9 +142,53 @@
     {/if}
   </div>
 
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    {#each [
+      { label: 'Actifs aujourd\'hui', value: stats.breakdown.activeToday },
+      { label: 'Actifs 7 jours', value: stats.breakdown.active7d },
+      { label: 'Revenus (2 jours ou plus)', value: stats.breakdown.returning },
+      { label: 'Leçons vues en moyenne', value: stats.breakdown.avgLessons }
+    ] as k}
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <span class="text-xs uppercase tracking-wider text-slate-500">{k.label}</span>
+        <p class="text-3xl font-bold text-white mt-2">{k.value.toLocaleString('fr-FR')}</p>
+      </div>
+    {/each}
+  </div>
+
+  <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-earth-europe text-blue-400 mr-2"></i>Pays</h3>
+      <ul class="space-y-1.5 text-sm text-slate-300">
+        {#each stats.breakdown.countries.slice(0, 8) as c}<li class="flex justify-between"><span>{flag(c.code)} {c.code}</span><span class="font-semibold">{c.n}</span></li>{/each}
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-mobile-screen text-blue-400 mr-2"></i>Appareils</h3>
+      <ul class="space-y-1.5 text-sm text-slate-300">
+        {#each top(stats.breakdown.devices) as [k, v]}<li class="flex justify-between"><span>{deviceNames[k] ?? 'Inconnu'}</span><span class="font-semibold">{v}</span></li>{/each}
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-globe text-blue-400 mr-2"></i>Navigateurs et systèmes</h3>
+      <ul class="space-y-1.5 text-sm text-slate-300">
+        {#each top(stats.breakdown.browsers).slice(0, 4) as [k, v]}<li class="flex justify-between"><span>{k}</span><span class="font-semibold">{v}</span></li>{/each}
+        <li class="border-t border-slate-800 my-1"></li>
+        {#each top(stats.breakdown.systems).slice(0, 4) as [k, v]}<li class="flex justify-between"><span>{k}</span><span class="font-semibold">{v}</span></li>{/each}
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-language text-blue-400 mr-2"></i>Langue du site</h3>
+      <ul class="space-y-1.5 text-sm text-slate-300">
+        {#each top(stats.breakdown.langs) as [k, v]}<li class="flex justify-between"><span>{k === 'en' ? 'Anglais' : k === 'fr' ? 'Français' : 'Inconnu'}</span><span class="font-semibold">{v}</span></li>{/each}
+      </ul>
+      <p class="text-[11px] text-slate-500 mt-4">Appareil, navigateur et ville sont enregistrés depuis la mise à jour : les anciens apprenants n'ont pas ces informations.</p>
+    </div>
+  </div>
+
   <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
     <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-users text-blue-400"></i>Utilisateurs et formations suivies</h2>
-    <p class="text-xs text-slate-500 mb-4">Apprenants anonymes : un identifiant par navigateur, aucun nom ni email.</p>
+    <p class="text-xs text-slate-500 mb-4">Apprenants anonymes : un identifiant par navigateur, aucun nom ni email. Cliquez sur une ligne pour voir tout son parcours.</p>
     {#if stats.learners.length === 0}
       <p class="text-slate-500 text-sm">Aucune donnée pour le moment</p>
     {:else}
@@ -114,23 +196,56 @@
         <table class="w-full text-sm">
           <thead>
             <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-800">
-              <th class="py-2 pr-4">Apprenant</th><th class="py-2 pr-4">Pays</th><th class="py-2 pr-4">Formations suivies</th><th class="py-2 pr-4">Étapes</th><th class="py-2 pr-4">Première visite</th><th class="py-2">Dernière activité</th>
+              <th class="py-2 pr-4">Apprenant</th><th class="py-2 pr-4">Lieu</th><th class="py-2 pr-4">Appareil</th><th class="py-2 pr-4">Formations suivies</th><th class="py-2 pr-4">Leçons</th><th class="py-2 pr-4">Étapes</th><th class="py-2 pr-4">Partages</th><th class="py-2 pr-4">Jours</th><th class="py-2 pr-4">Première visite</th><th class="py-2">Dernière activité</th>
             </tr>
           </thead>
           <tbody>
             {#each stats.learners as l}
-              <tr class="border-b border-slate-800/80 last:border-0 text-slate-200">
-                <td class="py-3 pr-4"><code class="text-blue-300">#{l.id}</code></td>
-                <td class="py-3 pr-4">{flag(l.countryCode)} <span class="text-xs text-slate-500">{l.countryCode}</span></td>
+              <tr class="border-b border-slate-800/80 text-slate-200 cursor-pointer hover:bg-slate-800/40 {openId === l.vid ? 'bg-slate-800/40' : ''}" on:click={() => toggle(l.vid)}>
+                <td class="py-3 pr-4 whitespace-nowrap"><i class="fa-solid fa-chevron-{openId === l.vid ? 'down' : 'right'} text-[10px] text-slate-500 mr-1.5"></i><code class="text-blue-300">#{l.id}</code></td>
+                <td class="py-3 pr-4 whitespace-nowrap">{flag(l.countryCode)} <span class="text-xs text-slate-500">{l.countryCode}</span>{#if l.city}<span class="text-xs text-slate-400"> · {l.city}</span>{/if}</td>
+                <td class="py-3 pr-4 text-xs text-slate-400 whitespace-nowrap">{#if l.device || l.browser}{deviceNames[l.device] ?? ''} {l.browser} {l.os}{:else}-{/if}</td>
                 <td class="py-3 pr-4">
                   <div class="flex flex-wrap gap-1.5">
-                    {#each l.courses as c}<span class="px-2 py-0.5 rounded-full bg-blue-600/20 text-blue-300 text-xs">{name(c.course)} · {c.stepsDone}</span>{/each}
+                    {#each l.courses as c}<span class="px-2 py-0.5 rounded-full bg-blue-600/20 text-blue-300 text-xs">{name(c.course)} · {c.lessonsViewed} leçons · {c.stepsDone} étapes</span>{/each}
                   </div>
                 </td>
+                <td class="py-3 pr-4 font-semibold">{l.lessonsViewed}</td>
                 <td class="py-3 pr-4 font-semibold">{l.stepsDone}</td>
-                <td class="py-3 pr-4 text-slate-400">{date(l.firstSeen)}</td>
-                <td class="py-3 text-slate-400">{date(l.lastSeen)}</td>
+                <td class="py-3 pr-4">{l.shares}</td>
+                <td class="py-3 pr-4">{l.activeDays}</td>
+                <td class="py-3 pr-4 text-slate-400 whitespace-nowrap">{date(l.firstSeen)}</td>
+                <td class="py-3 text-slate-400 whitespace-nowrap">{date(l.lastSeen)}</td>
               </tr>
+              {#if openId === l.vid}
+                <tr class="border-b border-slate-800/80 bg-slate-950/50">
+                  <td colspan="10" class="px-4 py-4">
+                    <div class="grid md:grid-cols-3 gap-4 text-xs text-slate-400 mb-4">
+                      <div>Langue : <span class="text-slate-200">{l.lang === 'en' ? 'Anglais' : l.lang === 'fr' ? 'Français' : 'Inconnue'}</span></div>
+                      <div>Événements enregistrés : <span class="text-slate-200">{l.events}</span></div>
+                      <div>Identifiant complet : <code class="text-slate-300">{l.vid}</code></div>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-2">Parcours récent</h4>
+                    {#if detailLoading}
+                      <p class="text-slate-500 text-sm">Chargement…</p>
+                    {:else if detail && detail.vid === l.vid}
+                      <ul class="space-y-1.5 max-h-80 overflow-y-auto pr-2">
+                        {#each detail.events as e}
+                          <li class="flex items-start gap-3 text-sm">
+                            <i class="fa-solid {typeIcons[e.type] ?? 'fa-circle'} text-blue-400 w-4 mt-0.5"></i>
+                            <span class="text-slate-200">{typeLabels[e.type] ?? e.type}
+                              <b class="text-white">{name(e.course)}</b>{#if e.step} <span class="text-slate-400">/ {e.step}</span>{/if}{#if e.network} <span class="text-slate-400">via {nets[e.network] ?? e.network}</span>{/if}</span>
+                            <span class="ml-auto text-xs text-slate-500 whitespace-nowrap">{date(e.createdAt)}</span>
+                          </li>
+                        {/each}
+                      </ul>
+                      {#if detail.total > detail.events.length}<p class="text-xs text-slate-500 mt-2">{detail.events.length} derniers événements sur {detail.total}</p>{/if}
+                    {:else}
+                      <p class="text-slate-500 text-sm">Détail indisponible</p>
+                    {/if}
+                  </td>
+                </tr>
+              {/if}
             {/each}
           </tbody>
         </table>

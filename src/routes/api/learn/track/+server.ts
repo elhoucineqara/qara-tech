@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { LEARN_TYPES, SHARE_NETWORKS, recordLearnEvent, type LearnEventType } from '$lib/server/learn-stats';
+import { requestPlaceAndDevice } from '$lib/server/visitor-meta';
 import type { RequestHandler } from './$types';
 
 const ORIGINS = ['https://learn.elhoucineqara.com', 'http://localhost:4173', 'http://localhost:5173'];
@@ -39,6 +40,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			step,
 			network,
 			lang: b.lang === 'en' ? 'en' : 'fr',
+			...requestPlaceAndDevice(request),
 			countryCode: (request.headers.get('x-vercel-ip-country') || 'XX').toUpperCase(),
 			createdAt: new Date().toISOString()
 		});
