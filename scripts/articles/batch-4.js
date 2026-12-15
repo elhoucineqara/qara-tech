@@ -2,6 +2,7 @@
 export const articles = [
 	{
 		slug: 'checklist-seo-de-base-site-web',
+		image: '/images/blog/checklist-seo-de-base-site-web.jpg',
 		tags: ['Web Development', 'Best Practices', 'Business'],
 		readTime: 6,
 		date: '2026-12-07T08:00:00.000Z',
@@ -60,6 +61,26 @@ Branchez la **Google Search Console** (requêtes, pages, erreurs) et un outil de
 
 Le SEO donne des résultats sur des semaines ou des mois. Un site neuf doit d'abord être exploré et évalué. Publier régulièrement du contenu utile et améliorer l'existant est plus efficace que chercher un raccourci.
 
+## Un exemple de balises bien rédigées
+
+Les deux balises qui apparaissent dans les résultats de Google sont le titre et la description. Voici un avant et un après pour une page de service.
+
+Avant :
+
+\`\`\`html
+<title>Accueil</title>
+<meta name="description" content="Bienvenue sur notre site." />
+\`\`\`
+
+Après :
+
+\`\`\`html
+<title>Création de site vitrine pour artisans | Devis gratuit</title>
+<meta name="description" content="Un site clair, rapide et lisible sur mobile pour présenter votre activité. Découvrez la démarche, les délais et demandez un devis." />
+\`\`\`
+
+Le titre contient le sujet réel de la page et reste sous 60 caractères environ. La description donne envie de cliquer, sans mots clés répétés, en 150 caractères environ. Chaque page doit avoir ses propres balises : des titres identiques sur tout le site sont un signal faible pour Google. Vérifiez enfin que la page a **un seul titre principal H1** et que les titres suivants se hiérarchisent sans sauter de niveau.
+
 ## En résumé
 
 Technique propre, contenu utile, signaux de confiance, puis mesure. Si vous voulez un audit de ces bases sur votre site, écrivez-moi depuis la page Contact.`
@@ -67,6 +88,7 @@ Technique propre, contenu utile, signaux de confiance, puis mesure. Si vous voul
 	},
 	{
 		slug: 'application-mobile-ou-pwa-quel-choix',
+		image: '/images/blog/application-mobile-ou-pwa-quel-choix.jpg',
 		tags: ['Web Development', 'Technology', 'Architecture'],
 		readTime: 6,
 		date: '2026-12-07T08:10:00.000Z',
@@ -123,6 +145,17 @@ Beaucoup de projets démarrent avec un site adapté au mobile ou une PWA pour va
 
 Publier sur les boutiques d'applications implique des comptes développeur, des règles de validation, des mises à jour à soumettre et parfois une commission sur les paiements. Ce n'est pas rédhibitoire, mais il faut le prévoir.
 
+## Un arbre de décision en quatre questions
+
+Pour trancher rapidement, répondez à ces questions dans l'ordre :
+
+1. **Avez-vous besoin de fonctions très liées au téléphone** (Bluetooth avancé, traitement de l'image en temps réel, intégration poussée au système) ? Si oui, partez sur du natif ou de l'hybride.
+2. **Voulez-vous apparaître dans les boutiques d'applications** pour la visibilité ou la confiance ? Si oui, natif ou hybride, car une PWA n'offre pas la même présence.
+3. **Votre budget est-il limité et votre besoin simple** (consulter, réserver, commander) ? La PWA ou une application hybride réduisent fortement les coûts.
+4. **Vos utilisateurs sont-ils souvent hors connexion ?** Une PWA bien conçue gère le mode hors ligne pour la consultation, une application native va plus loin.
+
+Dans le doute, commencez par une PWA ou une version web mobile soignée : vous testez l'usage réel à faible coût, puis vous investissez dans le natif seulement si les chiffres le justifient. Passer de l'un à l'autre est plus simple quand l'API et les données sont bien séparées de l'interface.
+
 ## En résumé
 
 Commencez par le besoin réel, pas par la technologie. Si vous hésitez entre ces options pour votre idée, décrivez-la depuis la page Contact et je vous dirai laquelle me paraît la plus adaptée.`
@@ -130,6 +163,7 @@ Commencez par le besoin réel, pas par la technologie. Si vous hésitez entre ce
 	},
 	{
 		slug: 'choisir-hebergement-site-web-vps-cloud-mutualise',
+		image: '/images/blog/choisir-hebergement-site-web-vps-cloud-mutualise.jpg',
 		tags: ['Backend', 'Architecture', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-07T08:20:00.000Z',
@@ -188,6 +222,17 @@ Elles déploient votre projet directement depuis le dépôt de code et gèrent l
 - un **plan de sauvegarde** testé ;
 - une **surveillance** de disponibilité avec alerte.
 
+## Quel hébergement pour quel site
+
+Voici des repères simples. Les budgets restent très variables selon les fournisseurs : vérifiez les offres actuelles avant de décider.
+
+- **Site vitrine de quelques pages, peu de visites** : un mutualisé ou une plateforme moderne gratuite ou à bas coût suffit largement.
+- **Blog ou site avec visites en croissance** : une plateforme moderne avec réseau de diffusion (CDN) gère bien les pics sans intervention.
+- **Application avec base de données et tâches planifiées** : un VPS ou un service géré, avec sauvegardes automatiques.
+- **Forte charge, plusieurs serveurs, exigences de disponibilité** : le cloud avec répartition de charge, mais seulement si l'équipe sait l'exploiter.
+
+Quelle que soit l'option, posez trois questions au fournisseur : où sont les serveurs, quelles sauvegardes sont incluses, et combien de temps faut-il pour restaurer en cas de panne ? Le prix mensuel compte moins que la réponse à cette dernière question le jour où le site tombe.
+
 ## En résumé
 
 Le moins cher n'est pas toujours le plus économique si vous perdez du temps à le gérer. Pour choisir un hébergement adapté à votre projet, parlez-m'en depuis la page Contact.`
@@ -195,6 +240,7 @@ Le moins cher n'est pas toujours le plus économique si vous perdez du temps à 
 	},
 	{
 		slug: 'paiement-en-ligne-site-web-integration',
+		image: '/images/blog/paiement-en-ligne-site-web-integration.jpg',
 		tags: ['Backend', 'Business', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-07T08:30:00.000Z',
@@ -255,6 +301,18 @@ La confirmation par webhook est essentielle : ne vous fiez pas uniquement au ret
 - ne pas rapprocher les commandes et les versements ;
 - ne pas tester sur mobile, où se font beaucoup d'achats.
 
+## Le déroulé d'un paiement, vu par le code
+
+Le principe de sécurité à retenir : **les données de carte ne passent jamais par votre serveur**. C'est la passerelle de paiement qui les reçoit. Voici l'enchaînement :
+
+1. Le client valide son panier. Votre serveur crée une **commande** avec le statut « en attente ».
+2. Votre serveur demande à la passerelle de créer un paiement pour ce montant et reçoit une adresse de paiement.
+3. Le client est redirigé vers la page de paiement de la passerelle et y règle.
+4. La passerelle revient vers votre site, **et** envoie aussi une confirmation serveur à serveur (webhook).
+5. À réception de la confirmation, et seulement là, votre serveur passe la commande à « payée ».
+
+Le point 5 est essentiel : ne marquez jamais une commande payée parce que le client est revenu sur la page « merci », cette page peut être ouverte à la main. Seule la confirmation signée de la passerelle fait foi. Prévoyez enfin le cas de l'échec ou de l'abandon : la commande en attente expire au bout d'un délai et le stock est libéré.
+
 ## En résumé
 
 Déléguez la partie carte à un prestataire fiable, confirmez par notification serveur et testez tous les cas d'échec. Pour mettre en place un paiement sur votre site, écrivez-moi depuis la page Contact.`
@@ -262,6 +320,7 @@ Déléguez la partie carte à un prestataire fiable, confirmez par notification 
 	},
 	{
 		slug: 'protection-donnees-personnelles-loi-09-08-rgpd',
+		image: '/images/blog/protection-donnees-personnelles-loi-09-08-rgpd.jpg',
 		tags: ['Best Practices', 'Business', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-07T08:40:00.000Z',
@@ -319,6 +378,22 @@ Les personnes peuvent demander l'accès à leurs données, leur correction, leur
 4. Mettre en place le consentement pour les traceurs concernés.
 5. Prévoir la procédure de demande de droits.
 
+## Un registre des traitements, version simple
+
+Vous n'avez pas besoin d'un outil complexe pour commencer : un tableau tenu à jour suffit. Pour chaque usage de données, notez les mêmes informations.
+
+\`\`\`text
+Traitement : formulaire de contact
+Données : nom, e-mail, message
+Finalité : répondre aux demandes
+Base légale : intérêt légitime (réponse à une demande)
+Destinataires : moi seul, hébergeur du site
+Durée de conservation : 12 mois après le dernier échange
+Sécurité : accès par mot de passe, HTTPS, sauvegarde chiffrée
+\`\`\`
+
+Faites la même fiche pour la newsletter, le suivi statistique, les comptes clients et les paiements. En remplissant ce tableau, vous découvrez souvent des données collectées sans raison, des durées de conservation jamais fixées ou des prestataires jamais listés. C'est précisément l'intérêt : on ne protège bien que ce que l'on a recensé. Cette fiche sert aussi à répondre vite à une personne qui demande l'accès à ses données ou leur suppression. Pour un cas particulier ou sensible, faites-vous conseiller par un juriste.
+
 ## En résumé
 
 La conformité commence par savoir ce que l'on collecte et pourquoi. Pour intégrer ces réflexes à votre site dès sa conception, écrivez-moi depuis la page Contact.`
@@ -326,6 +401,7 @@ La conformité commence par savoir ce que l'on collecte et pourquoi. Pour intég
 	},
 	{
 		slug: 'automatiser-taches-entreprise-avec-ia',
+		image: '/images/blog/automatiser-taches-entreprise-avec-ia.jpg',
 		tags: ['AI', 'Technology', 'Business'],
 		readTime: 6,
 		date: '2026-12-07T08:50:00.000Z',
@@ -377,6 +453,17 @@ Un courriel de demande de devis arrive. Le système en extrait le nom, le besoin
 
 L'IA n'est pas parfaite : elle se trompe parfois avec assurance. Le bon objectif est d'économiser du temps sur les étapes mécaniques, pas de supprimer toute vérification.
 
+## Un exemple concret : trier les demandes entrantes
+
+Une petite entreprise reçoit 40 e-mails par jour sur une adresse de contact : devis, questions, réclamations, démarchage. Le tri prend une heure chaque matin. Voici une automatisation raisonnable :
+
+1. Chaque e-mail entrant est lu par un modèle d'IA avec une consigne claire : le classer en « devis », « question », « réclamation » ou « autre ».
+2. Les e-mails « devis » créent une fiche dans le CRM et envoient un accusé de réception standard.
+3. Les « réclamations » sont signalées au responsable immédiatement, sans réponse automatique.
+4. Les « autres » restent dans la boîte pour un tri humain.
+
+Les garde-fous comptent plus que la technique : on **ne répond jamais seul** aux cas sensibles, on garde une trace de chaque décision pour la vérifier, et on relit un échantillon chaque semaine pour corriger les erreurs. Mesurez le gain sur un mois : minutes économisées, erreurs détectées. Si le tri n'est pas fiable à 90 % ou plus, revoyez la consigne avant d'étendre.
+
 ## En résumé
 
 Commencez petit, mesurez, gardez un contrôle humain et protégez vos données. Pour identifier les tâches qui valent la peine d'être automatisées dans votre activité, écrivez-moi depuis la page Contact.`
@@ -384,6 +471,7 @@ Commencez petit, mesurez, gardez un contrôle humain et protégez vos données. 
 	},
 	{
 		slug: 'maintenance-site-web-pourquoi-et-quoi-faire',
+		image: '/images/blog/maintenance-site-web-pourquoi-et-quoi-faire.jpg',
 		tags: ['Web Development', 'Best Practices', 'Backend'],
 		readTime: 5,
 		date: '2026-12-07T09:00:00.000Z',
@@ -438,6 +526,21 @@ Selon votre cas, c'est vous, votre équipe, ou le prestataire qui a construit le
 ## Le coût de l'absence de maintenance
 
 Une panne ou une faille se règle presque toujours **plus cher en urgence** que l'entretien régulier. Sans compter l'image de marque, la perte de ventes et, selon les données concernées, des obligations légales de notification.
+
+## Une checklist mensuelle à copier
+
+Voici une routine de maintenance qui prend environ une heure par mois pour un petit site.
+
+- [ ] Vérifier que le site s'ouvre et que le certificat HTTPS est valide.
+- [ ] Tester les formulaires : envoyer un message réel et vérifier qu'il arrive.
+- [ ] Appliquer les mises à jour de sécurité (système, framework, extensions).
+- [ ] Vérifier qu'une sauvegarde récente existe **et** qu'elle peut être restaurée.
+- [ ] Parcourir les erreurs du journal et les pages introuvables signalées par Google.
+- [ ] Mesurer la vitesse sur la page d'accueil et une page de contenu.
+- [ ] Contrôler les statistiques : une chute brutale de visites est un signal à examiner.
+- [ ] Vérifier les dates d'expiration : nom de domaine, abonnements, certificats.
+
+Notez la date et les actions réalisées dans un petit journal. Le jour où quelque chose casse, savoir ce qui a changé et quand fait gagner des heures. Une sauvegarde jamais testée n'est pas une sauvegarde : faites un essai de restauration au moins une fois par an.
 
 ## En résumé
 

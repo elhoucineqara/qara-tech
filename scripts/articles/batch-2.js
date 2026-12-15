@@ -2,6 +2,7 @@
 export const articles = [
 	{
 		slug: 'quest-ce-quun-lms-guide-pour-debuter',
+		image: '/images/blog/quest-ce-quun-lms-guide-pour-debuter.jpg',
 		tags: ['LMS', 'E-learning', 'EdTech'],
 		readTime: 6,
 		date: '2026-12-05T08:00:00.000Z',
@@ -53,6 +54,18 @@ Les entreprises qui forment leurs équipes (intégration, conformité, produits)
 
 Une plateforme n'est qu'un outil. Un cours découpé en petites séquences, avec des exercices et un retour rapide, fonctionne mieux qu'une pile de vidéos longues, quel que soit le logiciel.
 
+## Un exemple pour comprendre
+
+Imaginez une entreprise de 120 salariés qui doit former tout le monde aux règles de sécurité chaque année. Sans LMS, il faut réunir les gens, faire signer des feuilles de présence et ressaisir les résultats. Avec un LMS :
+
+1. L'administrateur inscrit les salariés par service, en une seule opération.
+2. Chaque salarié suit le module quand il le peut, depuis son ordinateur ou son téléphone.
+3. Le quiz final valide la compréhension et enregistre la note.
+4. Un rapport montre qui a terminé, qui est en retard, qui doit être relancé.
+5. Les attestations sont générées automatiquement pour le dossier de conformité.
+
+Le gain ne vient pas de la vidéo ou du quiz, qui existaient déjà. Il vient du suivi : savoir à tout moment où en est chaque personne, sans courir après des papiers.
+
 ## En résumé
 
 Partez de vos apprenants et de vos objectifs de formation, puis choisissez la solution qui les sert avec le moins de complexité. Pour discuter d'un LMS adapté à votre contexte, écrivez-moi depuis la page Contact.`
@@ -60,6 +73,7 @@ Partez de vos apprenants et de vos objectifs de formation, puis choisissez la so
 	},
 	{
 		slug: 'structurer-une-formation-en-ligne',
+		image: '/images/blog/structurer-une-formation-en-ligne.jpg',
 		tags: ['E-learning', 'Education', 'Tutorial'],
 		readTime: 6,
 		date: '2026-12-05T08:10:00.000Z',
@@ -124,6 +138,19 @@ Une évaluation finale alignée sur les objectifs de départ vérifie que l'appr
 - oublier les consignes claires pour les exercices ;
 - ne jamais demander l'avis des apprenants pour améliorer le parcours.
 
+## Un plan type de module de 20 minutes
+
+Un module court fonctionne mieux qu'un long cours. Voici une structure qui s'adapte à la plupart des sujets :
+
+1. **Accroche (1 minute)** : une situation concrète ou une question à laquelle l'apprenant veut répondre.
+2. **Objectif (1 minute)** : « À la fin, vous saurez... » en une phrase mesurable.
+3. **Explication (6 minutes)** : une idée à la fois, avec un exemple.
+4. **Démonstration (4 minutes)** : on montre la méthode sur un cas.
+5. **Pratique (6 minutes)** : l'apprenant essaie seul sur un exercice court.
+6. **Vérification (2 minutes)** : trois questions pour confirmer l'acquis.
+
+Si une partie dépasse sa durée, scindez le module plutôt que de l'allonger. Une formation de 10 heures se compose alors de 30 modules de ce type : chaque apprenant sent qu'il avance, et la perte d'attention reste limitée.
+
 ## En résumé
 
 Un bon parcours est court, concret et actif. Si vous voulez transformer vos cours en un parcours en ligne structuré et le mettre sur une plateforme, parlons-en depuis la page Contact.`
@@ -131,6 +158,7 @@ Un bon parcours est court, concret et actif. Si vous voulez transformer vos cour
 	},
 	{
 		slug: 'evaluations-en-ligne-quiz-et-examens',
+		image: '/images/blog/evaluations-en-ligne-quiz-et-examens.jpg',
 		tags: ['E-learning', 'EdTech', 'Education'],
 		readTime: 6,
 		date: '2026-12-05T08:20:00.000Z',
@@ -183,6 +211,24 @@ Les statistiques par question révèlent ce qui est mal compris : si 80 % des ap
 - imposer un temps trop court pour une connexion lente ;
 - oublier un plan B en cas de panne technique pendant l'examen.
 
+## Exemple : une question qui mesure vraiment quelque chose
+
+Comparons deux façons de poser la même question sur le RGPD.
+
+Version faible : « Le RGPD protège les données personnelles. Vrai ou faux ? » Tout le monde répond vrai, la question ne départage personne.
+
+Version solide, avec une situation :
+
+\`\`\`text
+Un client demande la suppression de son compte. Que faites-vous en premier ?
+A. Je supprime son compte immédiatement sans vérifier.
+B. Je vérifie son identité, puis je traite la demande dans le délai légal.
+C. Je lui dis que ce n'est pas possible.
+D. J'attends qu'il relance.
+\`\`\`
+
+La bonne réponse (B) oblige à appliquer une règle, pas à la réciter. Les mauvaises réponses sont plausibles : elles correspondent à de vraies erreurs courantes. C'est ce qui rend la question utile. Une bonne règle : rédigez d'abord la situation, puis la bonne réponse, puis trois erreurs vraisemblables. Relisez votre quiz en vous demandant : « Quelqu'un qui n'a pas suivi la formation pourrait-il trouver la réponse par déduction ? » Si oui, retravaillez la question.
+
 ## En résumé
 
 Variez les types de questions, alimentez une banque, fixez des règles claires et lisez les statistiques. Si vous voulez intégrer des évaluations sérieuses à votre plateforme de formation, contactez-moi pour en discuter.`
@@ -190,6 +236,7 @@ Variez les types de questions, alimentez une banque, fixez des règles claires e
 	},
 	{
 		slug: 'gamification-formation-motivation-apprenants',
+		image: '/images/blog/gamification-formation-motivation-apprenants.jpg',
 		tags: ['E-learning', 'EdTech', 'Education'],
 		readTime: 5,
 		date: '2026-12-05T08:30:00.000Z',
@@ -235,6 +282,17 @@ Les mécanismes de jeu s'appuient sur des besoins simples : voir sa progression,
 
 Mesurez ensuite l'effet : taux d'achèvement, régularité, satisfaction. Si rien ne change, retirez le mécanisme.
 
+## Un exemple de dispositif sobre sur quatre semaines
+
+Voici un dispositif simple qui évite le gadget, pour une formation d'un mois.
+
+- **Progression visible** : une barre qui montre le pourcentage terminé, rien de plus.
+- **Série** : un petit compteur de jours consécutifs d'apprentissage, sans punition quand elle s'interrompt.
+- **Étapes** : un badge à la fin de chaque module, avec le nom de la compétence acquise (par exemple « Sait rédiger un devis »), pas un simple trophée.
+- **Défi final** : un cas pratique à résoudre, noté, qui donne l'attestation.
+
+Évitez le classement public entre apprenants : il motive les meilleurs et décourage les autres. Pour savoir si le dispositif fonctionne, comparez deux chiffres avant et après : le taux de modules terminés et le taux d'abandon avant la fin. Si ces chiffres ne bougent pas, retirez les mécanismes qui n'apportent rien plutôt que d'en ajouter.
+
 ## En résumé
 
 La gamification est un outil de soutien, pas une solution miracle. Un contenu utile avec un suivi clair reste la base. Pour intégrer ces mécanismes dans votre plateforme, écrivez-moi depuis la page Contact.`
@@ -242,6 +300,7 @@ La gamification est un outil de soutien, pas une solution miracle. Un contenu ut
 	},
 	{
 		slug: 'chatgpt-pour-formateurs-bonnes-pratiques',
+		image: '/images/blog/chatgpt-pour-formateurs-bonnes-pratiques.jpg',
 		tags: ['AI', 'Education', 'EdTech'],
 		readTime: 6,
 		date: '2026-12-05T08:40:00.000Z',
@@ -291,6 +350,24 @@ Les outils d'IA générative peuvent faire gagner beaucoup de temps aux formateu
 
 Au-delà de la création, l'IA peut aider les apprenants : réponses à des questions sur le cours, explications supplémentaires, suggestions de ressources. Le plus fiable est de limiter l'assistant aux **contenus de votre formation**, pour éviter les réponses hors sujet.
 
+## Un exemple de consigne, avant et après
+
+La qualité de la réponse dépend de la précision de la demande. Comparons.
+
+Consigne vague : « Fais-moi un quiz sur la sécurité informatique. »
+
+Consigne précise :
+
+\`\`\`text
+Tu es formateur en sécurité informatique pour des salariés non techniques.
+Écris 5 questions à choix multiples sur la reconnaissance du hameçonnage.
+Chaque question présente un court e-mail suspect. Donne 4 réponses, une seule correcte.
+Après chaque question, explique en une phrase pourquoi la bonne réponse l'est.
+Niveau : débutant. Ton : simple, sans jargon.
+\`\`\`
+
+La seconde donne un rôle, un public, un thème, un format, une longueur et un niveau. Le résultat est utilisable après relecture, alors que le premier est générique. Dans tous les cas, **relisez et corrigez** : vérifiez chaque fait, remplacez les exemples génériques par des cas de votre métier. Le contenu final doit refléter votre expertise, l'IA ne fait que raccourcir le premier jet.
+
 ## En résumé
 
 L'IA accélère la préparation, pas la réflexion pédagogique. Gardez la main sur la qualité, la confidentialité et l'exactitude. Si vous voulez ajouter un assistant IA à votre plateforme de formation, contactez-moi depuis la page Contact.`
@@ -298,6 +375,7 @@ L'IA accélère la préparation, pas la réflexion pédagogique. Gardez la main 
 	},
 	{
 		slug: 'scorm-xapi-standards-elearning-expliques',
+		image: '/images/blog/scorm-xapi-standards-elearning-expliques.jpg',
 		tags: ['LMS', 'E-learning', 'Technology'],
 		readTime: 5,
 		date: '2026-12-05T08:50:00.000Z',
@@ -343,6 +421,22 @@ Ses atouts :
 
 Un LMS sur mesure n'a pas besoin de gérer SCORM si vos contenus sont natifs (vidéos, quiz, devoirs). La compatibilité devient utile si vous voulez accepter des cours créés avec des outils tiers ou exporter vos données vers d'autres systèmes.
 
+## À quoi ressemble une trace xAPI
+
+Pour comprendre la différence avec SCORM, regardons un enregistrement xAPI. Il ressemble à une phrase : « quelqu'un a fait quelque chose sur quelque chose ».
+
+\`\`\`json
+{
+  "actor": { "name": "Amina B.", "mbox": "mailto:amina@exemple.com" },
+  "verb": { "id": "http://adlnet.gov/expapi/verbs/completed", "display": { "fr": "a terminé" } },
+  "object": { "id": "https://exemple.com/cours/securite/module-2",
+              "definition": { "name": { "fr": "Module 2 : mots de passe" } } },
+  "result": { "score": { "scaled": 0.85 }, "success": true }
+}
+\`\`\`
+
+Un enregistrement de ce type peut venir d'un cours en ligne, d'une application mobile ou d'un exercice en atelier : la source n'a pas d'importance. SCORM, lui, suit surtout l'état d'un module (terminé, note) dans un lecteur de cours. Si vous voulez simplement suivre des modules dans un LMS, SCORM suffit. Si vous voulez croiser des activités variées, xAPI est plus adapté.
+
 ## En résumé
 
 SCORM assure la compatibilité des cours classiques, xAPI ouvre le suivi à tous types d'activités. Le bon choix dépend de vos contenus et de ce que vous voulez mesurer. Pour savoir ce dont votre projet a vraiment besoin, écrivez-moi depuis la page Contact.`
@@ -350,6 +444,7 @@ SCORM assure la compatibilité des cours classiques, xAPI ouvre le suivi à tous
 	},
 	{
 		slug: 'mesurer-efficacite-formation-kirkpatrick',
+		image: '/images/blog/mesurer-efficacite-formation-kirkpatrick.jpg',
 		tags: ['E-learning', 'Education', 'Business'],
 		readTime: 6,
 		date: '2026-12-05T09:00:00.000Z',
@@ -399,6 +494,17 @@ Le taux d'achèvement est facile à mesurer, mais il ne dit pas si les personnes
 ## Ce qu'une plateforme peut apporter
 
 Un LMS bien configuré fournit automatiquement les données des niveaux 1 et 2, facilite l'envoi de questionnaires de suivi et exporte les résultats pour les croiser avec des indicateurs métier. L'important est de prévoir ces besoins dès la conception.
+
+## Un exemple de mesure aux quatre niveaux
+
+Prenons une formation à l'accueil téléphonique pour une équipe de service client. Voici comment la mesurer.
+
+- **Niveau 1, réaction** : un questionnaire de cinq questions en fin de session. Note de satisfaction et commentaire libre.
+- **Niveau 2, apprentissage** : un quiz avant et après. Une moyenne qui passe de 52 % à 81 % montre que le contenu a été compris (chiffres d'exemple).
+- **Niveau 3, comportement** : un mois plus tard, un responsable écoute dix appels avec une grille et note l'usage des techniques apprises.
+- **Niveau 4, résultats** : suivi du taux de satisfaction client et du nombre de réclamations sur les trois mois suivants, comparé à la période précédente.
+
+On ne mesure pas toujours les quatre niveaux. Choisissez-les selon l'enjeu : un petit module d'intégration peut se limiter aux niveaux 1 et 2, une formation coûteuse justifie d'aller jusqu'au niveau 4. L'essentiel est de décider **avant** la formation ce que vous mesurerez, pour recueillir les données de départ.
 
 ## En résumé
 
