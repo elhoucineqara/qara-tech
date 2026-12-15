@@ -5,7 +5,54 @@
   import { adminPageTitle, adminPageSubtitle } from '$lib/stores/admin-ui';
 
   export let data: any;
-  $: posts = data.posts;
+  let posts: any[] = data.posts;
+  let query = '';
+  let filter: 'all' | 'published' | 'draft' = 'all';
+  const tabs: Array<{ key: 'all' | 'published' | 'draft'; label: string }> = [
+    { key: 'all', label: 'Tous' },
+    { key: 'published', label: 'Publiés' },
+    { key: 'draft', label: 'Brouillons' }
+  ];
+  let togglingSlug = '';
+  let toggleError = '';
+
+  $: counts = {
+    all: posts.length,
+    published: posts.filter((p) => p.published).length,
+    draft: posts.filter((p) => !p.published).length
+  };
+  $: shown = posts.filter((p) => {
+    if (filter === 'published' && !p.published) return false;
+    if (filter === 'draft' && p.published) return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      String(p.title?.fr ?? '').toLowerCase().includes(q) ||
+      String(p.title?.en ?? '').toLowerCase().includes(q) ||
+      String(p.slug).includes(q) ||
+      p.tags.some((t: string) => t.toLowerCase().includes(q))
+    );
+  });
+
+  async function togglePublish(post: any) {
+    const next = !post.published;
+    if (!next && !confirm(`Dépublier « ${post.title.fr || post.title.en} » ? L'article ne sera plus visible sur le blog (il n'est pas supprimé).`)) return;
+    togglingSlug = post.slug;
+    toggleError = '';
+    try {
+      const res = await fetch(`/api/admin/articles/${post.slug}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ published: next })
+      });
+      if (!res.ok) throw new Error('failed');
+      posts = posts.map((p) => (p.slug === post.slug ? { ...p, published: next } : p));
+    } catch {
+      toggleError = 'Impossible de modifier le statut de cet article';
+    } finally {
+      togglingSlug = '';
+    }
+  }
 
   let shareModalOpen = false;
   let selectedPost: any = null;
@@ -22,7 +69,7 @@
   });
 
   async function publishSeo() {
-    if (!confirm('Publier ou mettre à jour les articles longs sur le blog ?')) return;
+    if (!confirm('Mettre à jour les textes des articles longs ? Les articles que vous avez dépubliés restent dépubliés.')) return;
     publishing = true;
     publishMsg = '';
     try {
@@ -111,9 +158,30 @@
       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 transition"
     >
       <i class="fa-solid fa-cloud-arrow-up"></i>
-      {publishing ? 'Publication...' : 'Publier les articles longs'}
+      {publishing ? 'Mise à jour...' : 'Mettre à jour les articles longs'}
     </button>
     {#if publishMsg}<span class="text-sm text-slate-300">{publishMsg}</span>{/if}
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="relative flex-1 min-w-[220px] max-w-md">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+      <input
+        type="search"
+        bind:value={query}
+        placeholder="Rechercher un titre, un thème..."
+        class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+      />
+    </div>
+    <div class="inline-flex rounded-xl border border-slate-800 bg-slate-900/60 p-1 text-sm">
+      {#each tabs as tab}
+        <button
+          type="button"
+          class="px-3 py-1.5 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}"
+          on:click={() => (filter = tab.key)}>{tab.label} <span class="opacity-70">{counts[tab.key]}</span></button>
+      {/each}
+    </div>
+    {#if toggleError}<span class="text-sm text-blue-300">{toggleError}</span>{/if}
   </div>
   <div class="bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-xl">
     <div class="overflow-x-auto">
@@ -123,12 +191,13 @@
             <th scope="col" class="px-6 py-4">Titre (FR)</th>
             <th scope="col" class="px-6 py-4">Auteur</th>
             <th scope="col" class="px-6 py-4">Date</th>
+            <th scope="col" class="px-6 py-4">Qualité</th>
             <th scope="col" class="px-6 py-4">Statut</th>
             <th scope="col" class="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-800">
-          {#each posts as post}
+          {#each shown as post}
             <tr class="hover:bg-slate-800/30 transition-colors">
               <td class="px-6 py-4 font-medium text-white truncate max-w-[200px]" title={post.title.fr}>
                 {post.title.fr || post.title.en}
@@ -140,6 +209,14 @@
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-slate-400">
                 {formatDate(post.date)}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-xs">
+                <span class={post.hasImage ? 'text-emerald-400' : 'text-amber-400'} title={post.hasImage ? 'Image de couverture' : 'Pas d\'image de couverture'}>
+                  <i class="fa-solid {post.hasImage ? 'fa-image' : 'fa-image'}"></i>{post.hasImage ? '' : ' manquante'}
+                </span>
+                <span class="text-slate-400 ml-2" title="Nombre de mots">{post.words} mots</span>
+                {#if post.hasEnglish}<span class="ml-2 px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">EN</span>{/if}
+                {#if post.words < 600}<span class="ml-2 text-amber-400" title="Article court : à enrichir"><i class="fa-solid fa-triangle-exclamation"></i></span>{/if}
               </td>
               <td class="px-6 py-4">
                 {#if post.published}
@@ -155,6 +232,14 @@
                 {/if}
               </td>
               <td class="px-6 py-4 text-right flex justify-end gap-1">
+                <button
+                  on:click={() => togglePublish(post)}
+                  disabled={togglingSlug === post.slug}
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition disabled:opacity-50 {post.published ? 'border-slate-700 text-slate-300 hover:bg-slate-800' : 'border-blue-500/40 text-blue-300 hover:bg-blue-500/10'}"
+                  title={post.published ? 'Dépublier (sans supprimer)' : 'Publier'}
+                >
+                  {togglingSlug === post.slug ? '...' : post.published ? 'Dépublier' : 'Publier'}
+                </button>
                 <button
                   on:click={() => openShareModal(post)}
                   class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-blue-500/20 transition-all border border-transparent hover:border-blue-500/30 group relative"
@@ -217,11 +302,11 @@
             </tr>
           {:else}
             <tr>
-              <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+              <td colspan="6" class="px-6 py-12 text-center text-slate-500">
                 <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-800/50 mb-3">
                   <i class="fa-solid fa-file-lines text-xl"></i>
                 </div>
-                <p>Aucun article trouvé.</p>
+                <p>Aucun article ne correspond.</p>
               </td>
             </tr>
           {/each}

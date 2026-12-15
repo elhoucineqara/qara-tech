@@ -8,6 +8,55 @@
   let loading = true;
   let error = '';
   let selected: ContactMessage | null = null;
+  let query = '';
+  let filter: 'all' | 'unread' | 'read' = 'all';
+  const tabs: Array<{ key: 'all' | 'unread' | 'read'; label: string }> = [
+    { key: 'all', label: 'Tous' },
+    { key: 'unread', label: 'Non lus' },
+    { key: 'read', label: 'Lus' }
+  ];
+
+  $: shown = messages.filter((m) => {
+    if (filter === 'unread' && m.read) return false;
+    if (filter === 'read' && !m.read) return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return `${m.firstName} ${m.lastName} ${m.email} ${m.phone} ${m.message}`.toLowerCase().includes(q);
+  });
+
+  async function markUnread(id: string) {
+    await fetch('/api/admin/messages', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, action: 'unread' })
+    });
+    messages = messages.map((m) => (m.id === id ? { ...m, read: false } : m));
+    if (selected?.id === id) selected = { ...selected, read: false };
+  }
+
+  const whatsapp = (phone: string) => phone.replace(/\D/g, '');
+  const replyHref = (m: ContactMessage) =>
+    `mailto:${m.email}?subject=${encodeURIComponent('Re: Contact elhoucineqara.com')}&body=${encodeURIComponent(
+      `\n\n---\nLe ${formatDate(m.createdAt)}, ${m.firstName} ${m.lastName} a écrit :\n${m.message}`
+    )}`;
+
+  /** A cell that starts with = + - or @ would be run as a formula by spreadsheets: neutralise it. */
+  const csvCell = (v: string) => {
+    let t = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+    return `"${t.replace(/"/g, '""')}"`;
+  };
+  function exportCsv() {
+    const rows = [['Date', 'Prénom', 'Nom', 'Email', 'Téléphone', 'Lu', 'Message']].concat(
+      shown.map((m) => [m.createdAt, m.firstName, m.lastName, m.email, m.phone, m.read ? 'oui' : 'non', m.message])
+    );
+    const blob = new Blob(['\ufeff' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `messages-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
 
   async function loadMessages() {
     loading = true;
@@ -105,8 +154,36 @@
     {:else}
       <div class="grid lg:grid-cols-5 gap-6">
         <!-- List -->
-        <div class="lg:col-span-2 space-y-2 max-h-[70vh] overflow-y-auto pr-1">
-          {#each messages as msg (msg.id)}
+        <div class="lg:col-span-2">
+          <div class="mb-3 space-y-2">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+              <input
+                type="search"
+                bind:value={query}
+                placeholder="Rechercher un nom, un email, un mot..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex rounded-xl border border-slate-800 bg-slate-900/60 p-1 text-xs">
+                {#each tabs as tab}
+                  <button
+                    type="button"
+                    class="px-2.5 py-1 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}"
+                    on:click={() => (filter = tab.key)}>{tab.label}</button>
+                {/each}
+              </div>
+              <button type="button" on:click={exportCsv} class="text-xs px-2.5 py-1.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">
+                <i class="fa-solid fa-file-csv mr-1 text-blue-400"></i>Exporter ({shown.length})
+              </button>
+            </div>
+          </div>
+        <div class="space-y-2 max-h-[65vh] overflow-y-auto pr-1">
+          {#if shown.length === 0}
+            <p class="text-sm text-slate-500 py-6 text-center">Aucun message ne correspond.</p>
+          {/if}
+          {#each shown as msg (msg.id)}
             <button
               type="button"
               on:click={() => openMessage(msg)}
@@ -129,6 +206,7 @@
               <p class="text-[10px] text-slate-500 mt-2">{formatDate(msg.createdAt)}</p>
             </button>
           {/each}
+        </div>
         </div>
 
         <!-- Detail -->
@@ -178,13 +256,32 @@
 
               <div class="mt-6 flex flex-wrap gap-3">
                 <a
-                  href="mailto:{selected.email}?subject=Re: Contact elhoucineqara.com"
+                  href={replyHref(selected)}
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white
                          bg-blue-600 hover:opacity-90 transition"
                 >
                   <i class="fa-solid fa-reply"></i>
                   Répondre par email
                 </a>
+                {#if selected.phone && whatsapp(selected.phone).length >= 8}
+                  <a
+                    href="https://wa.me/{whatsapp(selected.phone)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-green-600 hover:opacity-90 transition"
+                  >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+                  </a>
+                {/if}
+                <button
+                  type="button"
+                  on:click={() => selected && markUnread(selected.id)}
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 border border-slate-700 hover:bg-slate-800 transition"
+                >
+                  <i class="fa-solid fa-envelope-circle-check"></i>
+                  Marquer non lu
+                </button>
               </div>
             </div>
           {:else}

@@ -44,9 +44,10 @@ try {
 					...article,
 					author: 'El Houcine QARA',
 					image: article.image ?? '',
-					published: true,
 					updatedAt: new Date()
-				}
+				},
+				// Only a new article starts published: an article unpublished from the admin stays unpublished.
+				$setOnInsert: { published: true }
 			},
 			{ upsert: true }
 		);

@@ -21,11 +21,11 @@ export const PATCH: RequestHandler = async ({ request, cookies }) => {
 	if (!verifyAdminToken(cookies.get(ADMIN_COOKIE))) return unauthorized();
 
 	const { id, action } = await request.json();
-	if (!id || action !== 'read') {
+	if (!id || (action !== 'read' && action !== 'unread')) {
 		return json({ error: 'Invalid request' }, { status: 400 });
 	}
 
-	const ok = await markMessageRead(String(id));
+	const ok = await markMessageRead(String(id), action === 'read');
 	if (!ok) return json({ error: 'Message not found' }, { status: 404 });
 	return json({ success: true });
 };
