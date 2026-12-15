@@ -117,10 +117,10 @@
                          group-hover:scale-105 transition-transform duration-300"
                 >
                   <img
-                    src="/images/logo-emblem.png"
+                    src="/images/logo-header.png"
                     alt="El Houcine QARA"
-                    width="48"
-                    height="48"
+                    width="64"
+                    height="64"
                     class="w-full h-full object-contain"
                   />
                 </div>
