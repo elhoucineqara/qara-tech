@@ -55,6 +55,18 @@
 {:else if error}
   <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
 {:else if data}
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+      <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+      {fmt(data.online)} visiteur{data.online > 1 ? 's' : ''} en ligne (5 min)
+    </span>
+    {#each data.alerts as a}
+      <a href={a.href} class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm transition hover:opacity-80 {a.level === 'warn' ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300' : 'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300'}">
+        <i class="fa-solid {a.level === 'warn' ? 'fa-bell' : 'fa-circle-info'} text-xs"></i>{a.text}
+      </a>
+    {/each}
+  </div>
+
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {#each [
       { label: "Visites aujourd'hui", value: data.visits.today, sub: `${fmt(data.visits.last7)} sur 7 jours`, icon: 'fa-eye', href: '/admin/visitors' },

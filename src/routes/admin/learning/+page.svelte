@@ -191,7 +191,7 @@
   </div>
 
   <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6">
-    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-users text-blue-600 dark:text-blue-400"></i>Utilisateurs et formations suivies</h2>
+    <div class="flex items-center justify-between gap-3 mb-1"><h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-users text-blue-600 dark:text-blue-400"></i>Utilisateurs et formations suivies</h2><a href="/api/admin/learning/export" class="text-sm px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-download text-xs mr-1"></i>CSV</a></div>
     <p class="text-xs text-slate-500 mb-4">Apprenants anonymes : un identifiant par navigateur, aucun nom ni email. Cliquez sur une ligne pour voir tout son parcours.</p>
     {#if stats.learners.length === 0}
       <p class="text-slate-500 text-sm">Aucune donnée pour le moment</p>
