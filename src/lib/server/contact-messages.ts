@@ -34,8 +34,8 @@ export async function getContactMessages(): Promise<ContactMessage[]> {
 	return (await collection()).find({}).sort({ createdAt: -1 }).toArray();
 }
 
-export async function markMessageRead(id: string): Promise<boolean> {
-	const result = await (await collection()).updateOne({ id }, { $set: { read: true } });
+export async function markMessageRead(id: string, read = true): Promise<boolean> {
+	const result = await (await collection()).updateOne({ id }, { $set: { read } });
 	return result.matchedCount > 0;
 }
 

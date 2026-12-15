@@ -21,7 +21,13 @@ export const load: PageServerLoad = async ({ cookies }) => {
       author: post.author,
       date: post.date,
       published: post.published,
-      readTime: post.readTime
+      readTime: post.readTime,
+      hasImage: Boolean(post.image),
+      hasEnglish: Boolean(post.content?.en),
+      words: String(post.content?.fr ?? post.content?.en ?? '')
+        .split(/\s+/)
+        .filter(Boolean).length,
+      tags: Array.isArray(post.tags) ? post.tags : []
     }));
 
     return {
