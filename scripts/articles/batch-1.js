@@ -2,6 +2,7 @@
 export const articles = [
 	{
 		slug: 'api-rest-expliquee-simplement',
+		image: '/images/blog/api-rest.jpg',
 		tags: ['Backend', 'Web Development', 'Architecture'],
 		readTime: 5,
 		date: '2026-12-04T08:00:00.000Z',
@@ -60,6 +61,52 @@ Une API bien conçue est **cohérente** : mêmes conventions de nommage partout,
 - oublier de vérifier les droits sur chaque ressource, pas seulement à la connexion ;
 - renvoyer des messages d'erreur vagues, impossibles à exploiter ;
 - ne pas prévoir de limite de débit, ce qui laisse la porte ouverte aux abus.
+
+## Exemple complet : une demande et sa réponse
+
+Voici ce que l'application mobile envoie, puis ce que le serveur renvoie. C'est volontairement simple, mais c'est la structure réelle d'une API REST.
+
+La demande :
+
+\`\`\`http
+GET /clients/42/commandes?statut=payee&page=1 HTTP/1.1
+Host: api.exemple.com
+Authorization: Bearer eyJhbGciOi...
+Accept: application/json
+\`\`\`
+
+La réponse :
+
+\`\`\`json
+{
+  "page": 1,
+  "total": 2,
+  "commandes": [
+    { "id": 1201, "montant": 89.9, "statut": "payee", "date": "2026-11-28" },
+    { "id": 1187, "montant": 34.0, "statut": "payee", "date": "2026-11-12" }
+  ]
+}
+\`\`\`
+
+On y retrouve les quatre ingrédients : l'**adresse** de la ressource, le **verbe** (GET), l'**identification** de l'utilisateur (le jeton dans l'en-tête Authorization) et une réponse en **JSON**. Les paramètres \`statut\` et \`page\` filtrent et découpent le résultat, ce qui évite d'envoyer des milliers de lignes d'un coup.
+
+## Tester une API en deux minutes
+
+Vous n'avez pas besoin d'être développeur pour constater qu'une API répond. Dans un terminal, la commande suivante interroge un service public et affiche le code de réponse :
+
+\`\`\`bash
+curl -i https://api.github.com/users/octocat
+\`\`\`
+
+Vous verrez en première ligne \`HTTP/2 200\`, puis des informations au format JSON. Des outils graphiques comme Postman ou Bruno permettent de faire la même chose en cliquant. Quand un prestataire vous livre une API, demandez-lui une collection de requêtes prête à l'emploi : vous pourrez vérifier vous-même que chaque fonction répond.
+
+## Les questions à poser à votre prestataire
+
+- La documentation de l'API est-elle livrée (liste des adresses, exemples de demandes et de réponses) ?
+- Comment les utilisateurs sont-ils identifiés : jeton, clé d'API, session ?
+- Existe-t-il une limite de requêtes par minute, et que se passe-t-il au-delà ?
+- Les erreurs renvoient-elles un code et un message exploitables ?
+- Comment l'API évoluera-t-elle sans casser l'application mobile déjà installée (versions \`/v1\`, \`/v2\`) ?
 
 ## Faut-il une API pour votre projet ?
 
