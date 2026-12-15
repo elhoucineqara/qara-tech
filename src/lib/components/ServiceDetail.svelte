@@ -1,12 +1,14 @@
 <script lang="ts">
   import { currentLang } from '$lib/i18n/i18n';
   import SEO from '$lib/components/SEO.svelte';
-  import FaqList from '$lib/components/FaqList.svelte';
   import CtaBand from '$lib/components/CtaBand.svelte';
-  import { services, process, faq, type Service } from '$lib/content/site';
+  import { services, process, type Service } from '$lib/content/site';
+  import { serviceDetails } from '$lib/content/service-details';
   import { SITE_URL } from '$lib/config';
 
   export let service: Service;
+  $: detail = serviceDetails[service.slug];
+  $: faq = detail?.faq ?? [];
   $: fr = $currentLang === 'fr';
   $: prefix = fr ? '/fr' : '';
 
@@ -89,6 +91,49 @@
   </div>
 </section>
 
+{#if detail}
+<section class="relative py-8">
+  <div class="container max-w-4xl">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">{detail.signsTitle[$currentLang]}</h2>
+        <ul class="mt-4 space-y-3">
+          {#each detail.signs[$currentLang] as sign}
+            <li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><i class="fa-solid fa-circle-exclamation text-amber-500 mt-0.5"></i><span>{sign}</span></li>
+          {/each}
+        </ul>
+      </div>
+      <div class="glass-card p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">{detail.examplesTitle[$currentLang]}</h2>
+        <ul class="mt-4 space-y-4">
+          {#each detail.examples as ex}
+            <li><h3 class="font-semibold text-slate-900 dark:text-white text-sm">{ex.title[$currentLang]}</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ex.text[$currentLang]}</p></li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative py-8">
+  <div class="container max-w-4xl">
+    <div class="glass-card p-6 sm:p-9">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">{detail.approachTitle[$currentLang]}</h2>
+      {#each detail.approach[$currentLang] as para}
+        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">{para}</p>
+      {/each}
+      <h2 class="mt-8 text-xl font-bold text-slate-900 dark:text-white">{detail.timelineTitle[$currentLang]}</h2>
+      <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{detail.timeline[$currentLang]}</p>
+      <ul class="mt-4 grid sm:grid-cols-2 gap-2">
+        {#each detail.factors[$currentLang] as factor}
+          <li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"><i class="fa-solid fa-arrow-right text-blue-500 mt-1 text-xs"></i><span>{factor}</span></li>
+        {/each}
+      </ul>
+    </div>
+  </div>
+</section>
+{/if}
+
 <section class="relative py-12">
   <div class="container">
     <h2 class="section-title mb-8">{ui.process[$currentLang]}</h2>
@@ -103,7 +148,17 @@
 <section class="relative py-12">
   <div class="container">
     <h2 class="section-title mb-8">{ui.faq[$currentLang]}</h2>
-    <FaqList />
+    <div class="max-w-3xl mx-auto space-y-3">
+      {#each faq as item}
+        <details class="group glass-card p-5 open:shadow-lg">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">
+            <h3 class="text-base sm:text-lg font-semibold">{item.q[$currentLang]}</h3>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">{item.a[$currentLang]}</p>
+        </details>
+      {/each}
+    </div>
   </div>
 </section>
 
