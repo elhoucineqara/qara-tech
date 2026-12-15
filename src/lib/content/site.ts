@@ -378,14 +378,14 @@ export const faq: { q: L; a: L }[] = [
 ];
 
 export const about = {
-	title: { en: 'About the developer', fr: 'À propos du développeur' } as L,
+	title: { en: 'About me', fr: 'À propos de moi' } as L,
 	intro: {
-		en: 'I am El Houcine QARA, a web developer.',
-		fr: "Je suis El Houcine QARA, développeur web."
+		en: 'I am El Houcine QARA, a creator of websites and web applications.',
+		fr: "Je suis El Houcine QARA, créateur de sites et d'applications web."
 	} as L,
 	current: {
-		en: 'Since February 2024 I have been working as a web developer, building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation.',
-		fr: "Depuis février 2024, je travaille comme développeur web et je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je prépare actuellement un Master en Transformation Digitale."
+		en: 'Since February 2024 I have been building enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM. I am currently pursuing a Master’s degree in Digital Transformation.',
+		fr: "Depuis février 2024, je construis des plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, les API Google et Zoho CRM. Je prépare actuellement un Master en Transformation Digitale."
 	} as L,
 	languages: { en: 'Arabic · French · English', fr: 'Arabe · Français · Anglais' } as L,
 	skills: [
