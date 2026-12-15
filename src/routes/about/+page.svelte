@@ -60,9 +60,9 @@
   ];
   const education = [
     {
-      date: '2025 -',
+      date: 'Master',
       title: { en: 'Master’s degree in Digital Transformation of Educational Processes and Skills Engineering', fr: 'Master en Transformation Numérique des Processus Éducatifs et Ingénierie des Compétences' },
-      text: { en: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). In progress.', fr: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). En cours.' }
+      text: { en: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). Graduate.', fr: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). Lauréat.' }
     }
   ];
 
