@@ -22,7 +22,7 @@
     workTitle: { en: 'Recent work', fr: 'Réalisations récentes' },
     visit: { en: 'Visit site', fr: 'Voir le site' },
     allWork: { en: 'See all projects', fr: 'Voir tous les projets' },
-    aboutBadge: { en: 'Your developer', fr: 'Votre développeur' },
+    aboutBadge: { en: 'Your contact', fr: 'Votre interlocuteur' },
     moreAbout: { en: 'More about me', fr: 'En savoir plus' },
     faqTitle: { en: 'Frequently asked questions', fr: 'Questions fréquentes' },
     quote: { en: 'Request a quote', fr: 'Demander un devis' },
