@@ -63,16 +63,6 @@
       date: '2025 -',
       title: { en: 'Master’s degree in Digital Transformation', fr: 'Master en Transformation Digitale' },
       text: { en: 'In progress.', fr: 'En cours.' }
-    },
-    {
-      date: '2023 - 2024',
-      title: { en: 'Professional bachelor’s - computer systems engineering and web technologies', fr: 'Licence professionnelle - ingénierie des systèmes informatiques et technologies web' },
-      text: { en: 'EST Sidi Bennour, Chouaib Doukkali University.', fr: 'EST Sidi Bennour, Université Chouaib Doukkali.' }
-    },
-    {
-      date: '2022 - 2023',
-      title: { en: 'Specialised technician diploma - Digital Development, Web Full Stack', fr: 'Technicien spécialisé - Développement Digital, option Web Full Stack' },
-      text: { en: 'ISTA Taourirt (OFPPT).', fr: 'ISTA Taourirt (OFPPT).' }
     }
   ];
 
