@@ -8,7 +8,10 @@ export const load: LayoutServerLoad = async ({ cookies, url }) => {
 	if (
 		(url.pathname.startsWith('/admin/messages') ||
 			url.pathname.startsWith('/admin/visitors') ||
-			url.pathname.startsWith('/admin/dashboard')) &&
+			url.pathname.startsWith('/admin/dashboard') ||
+			url.pathname.startsWith('/admin/blog') ||
+			url.pathname.startsWith('/admin/shop') ||
+			url.pathname.startsWith('/admin/learning')) &&
 		!authenticated
 	) {
 		throw redirect(303, '/admin');

@@ -27,6 +27,7 @@ async function createIndexes(): Promise<void> {
 	await visits.createIndex({ path: 1 });
 	await visits.createIndex({ visitorId: 1 });
 	await visits.createIndex({ device: 1 });
+	await visits.createIndex({ site: 1, createdAt: -1 });
 
 	const blogPosts = db.collection(COLLECTIONS.BLOG_POSTS);
 	await blogPosts.createIndex({ slug: 1 }, { unique: true });

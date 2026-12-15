@@ -1,8 +1,13 @@
 import { COLLECTIONS, getCollection } from '$lib/server/db-collections';
 import type { VisitMeta } from '$lib/server/visitor-meta';
 
+export type SiteKey = 'main' | 'blog' | 'learn' | 'shop';
+export const SUB_SITES = ['blog', 'learn', 'shop'] as const;
+
 export interface VisitorRecord extends VisitMeta {
 	id: string;
+	/** Absent on older records and on the main site; 'blog', 'learn' or 'shop' for the other sites. */
+	site?: SiteKey;
 	createdAt: string;
 }
 
@@ -36,12 +41,21 @@ function referrerHost(ref: string): string {
 	}
 }
 
+/** Which records belong to a site: the main site is everything that is not tagged with another site. */
+function siteQuery(site: SiteKey): Record<string, unknown> {
+	return site === 'main' ? { site: { $nin: [...SUB_SITES] } } : { site };
+}
+
+export function parseSite(v: string | null): SiteKey {
+	return v === 'blog' || v === 'learn' || v === 'shop' ? v : 'main';
+}
+
 /** Rows for the CSV export, newest first. */
-export async function getVisitsForExport(days: number | null, limit = 5000): Promise<VisitorRecord[]> {
+export async function getVisitsForExport(days: number | null, site: SiteKey = 'main', limit = 5000): Promise<VisitorRecord[]> {
 	const col = await collection();
 	const since = sinceIso(days);
 	return col
-		.find(since ? { createdAt: { $gte: since } } : {})
+		.find(since ? { ...siteQuery(site), createdAt: { $gte: since } } : siteQuery(site))
 		.sort({ createdAt: -1 })
 		.limit(limit)
 		.toArray();
@@ -74,12 +88,12 @@ function startOfToday(): string {
 	return d.toISOString();
 }
 
-export async function getVisitorStats(days: number | null = null, limit = 50): Promise<VisitorStats> {
+export async function getVisitorStats(days: number | null = null, limit = 50, site: SiteKey = 'main'): Promise<VisitorStats> {
 	const col = await collection();
 	const today = startOfToday();
 	const since = sinceIso(days);
-	const base: Record<string, unknown>[] = since ? [{ $match: { createdAt: { $gte: since } } }] : [];
-	const filter = since ? { createdAt: { $gte: since } } : {};
+	const filter: Record<string, unknown> = since ? { ...siteQuery(site), createdAt: { $gte: since } } : siteQuery(site);
+	const base: Record<string, unknown>[] = [{ $match: filter }];
 
 	const [totalsAgg, byCountry, byPage, byDevice, byBrowser, referrers, daily, recent, uniqueAgg] =
 		await Promise.all([

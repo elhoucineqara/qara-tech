@@ -17,7 +17,7 @@ export interface VisitMeta {
 const VISITOR_COOKIE = 'qara_vid';
 const COUNTRY_NAMES = new Intl.DisplayNames(['fr'], { type: 'region' });
 
-function countryName(code: string): string {
+export function countryName(code: string): string {
 	if (!code || code === 'XX') return 'Inconnu';
 	try {
 		return COUNTRY_NAMES.of(code.toUpperCase()) ?? code;
@@ -101,6 +101,13 @@ export function extractVisitMeta(event: RequestEvent): VisitMeta {
 		referrer: request.headers.get('referer') ?? '',
 		language: request.headers.get('accept-language')?.split(',')[0]?.trim() ?? ''
 	};
+}
+
+const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|curl|wget|python-requests|python-urllib|go-http-client|java\/|okhttp|libwww|scrapy|httpclient|headless|axios|node-fetch/i;
+
+/** True for crawlers and scripts: they must not count as visitors. */
+export function isBotUserAgent(ua: string): boolean {
+	return !ua.trim() || BOT_UA.test(ua);
 }
 
 export function shouldTrackVisit(event: RequestEvent): boolean {
