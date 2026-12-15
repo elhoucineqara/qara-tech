@@ -5,6 +5,7 @@
 export const articles = [
 	{
 		slug: 'laravel-vs-nodejs-backend',
+		image: '/images/blog/laravel-vs-nodejs-backend.jpg',
 		tags: ['Laravel', 'Node.js', 'Backend', 'Architecture'],
 		readTime: 7,
 		date: '2026-12-04T09:00:00.000Z',
@@ -71,6 +72,27 @@ Laravel tourne sur pratiquement n'importe quel hébergement, y compris des offre
 - **Temps réel, centre d'appels, chat, collaboration** : Node.js (idéalement avec TypeScript et NestJS).
 - **Projet ambitieux avec plusieurs services** : les deux peuvent cohabiter. Laravel pour le cœur métier et l'administration, Node.js pour le service temps réel.
 
+## Un exemple : la même route dans les deux mondes
+
+Pour sentir la différence, voici une route qui renvoie la liste des cours publiés, écrite des deux façons. Le résultat côté client est identique.
+
+\`\`\`php
+// Laravel : routes/api.php
+Route::get('/cours', function () {
+    return Course::where('published', true)->orderBy('title')->get();
+});
+\`\`\`
+
+\`\`\`js
+// Node.js avec Express
+app.get('/cours', async (req, res) => {
+  const cours = await Course.find({ published: true }).sort('title');
+  res.json(cours);
+});
+\`\`\`
+
+Laravel apporte d'office l'authentification, la validation, les files de tâches et les migrations de base de données. Avec Node.js, vous choisissez et assemblez ces briques vous-même : plus de liberté, mais plus de décisions à prendre et à maintenir. Pour une équipe réduite qui veut livrer vite un produit classique, cette différence pèse souvent plus que la vitesse brute du langage.
+
 ## En résumé
 
 > Choisissez la technologie en fonction du problème à résoudre et de l'équipe qui maintiendra le projet, pas en fonction de la mode.
@@ -130,6 +152,27 @@ Laravel runs on almost any host, including cheap shared hosting. Node.js needs a
 - **Real time, contact center, chat, collaboration**: Node.js (ideally with TypeScript and NestJS).
 - **Ambitious multi-service product**: both can live together. Laravel for the core business and admin, Node.js for the real-time service.
 
+## An example: the same route in both worlds
+
+To feel the difference, here is a route that returns the list of published courses, written both ways. The result for the client is identical.
+
+\`\`\`php
+// Laravel: routes/api.php
+Route::get('/courses', function () {
+    return Course::where('published', true)->orderBy('title')->get();
+});
+\`\`\`
+
+\`\`\`js
+// Node.js with Express
+app.get('/courses', async (req, res) => {
+  const courses = await Course.find({ published: true }).sort('title');
+  res.json(courses);
+});
+\`\`\`
+
+Laravel ships with authentication, validation, job queues and database migrations out of the box. With Node.js you pick and assemble those pieces yourself: more freedom, but more decisions to make and maintain. For a small team that wants to ship a classic product quickly, that difference often matters more than raw language speed.
+
 ## Summary
 
 > Pick the technology for the problem you need to solve and the team that will maintain it, not for the trend of the moment.
@@ -139,6 +182,7 @@ Not sure what fits your project? Describe it on the Contact page and I will tell
 	},
 	{
 		slug: 'build-elearning-platform-lms-guide',
+		image: '/images/blog/build-elearning-platform-lms-guide.jpg',
 		tags: ['E-learning', 'LMS', 'EdTech', 'Laravel'],
 		readTime: 8,
 		date: '2026-12-03T09:00:00.000Z',
@@ -233,6 +277,18 @@ Hébergement, sauvegardes, sécurité, mises à jour et statistiques d'usage : u
 
 Pour un LMS sur mesure, j'utilise généralement **Laravel** pour le backend (comptes, cours, progression, paiements) et **React** ou **SvelteKit** pour une interface rapide et agréable, avec une base de données MySQL ou PostgreSQL. Les vidéos sont confiées à un service spécialisé pour garantir une lecture fluide.
 
+## Un budget de départ réaliste : comment le découper
+
+Un projet LMS se découpe bien en lots. Voici un exemple de découpage pour une première version, à adapter à votre cas :
+
+- **Lot 1, socle** : comptes, rôles (apprenant, formateur, administrateur), catalogue de cours.
+- **Lot 2, contenu** : leçons texte et vidéo, ordre des modules, progression enregistrée.
+- **Lot 3, évaluation** : quiz, notes, seuil de réussite, attestation PDF.
+- **Lot 4, pilotage** : tableau de bord administrateur, export des résultats.
+- **Lot 5, confort** : notifications par e-mail, recherche, version mobile soignée.
+
+Livrez le lot 1 et le lot 2 à un petit groupe d'apprenants test avant d'investir dans les suivants. Ce que disent les premiers utilisateurs réoriente souvent les lots 3 à 5, et vous évite de payer des fonctions que personne n'utilise.
+
 ## Conclusion
 
 Une plateforme e-learning réussie n'est pas celle qui a le plus de fonctionnalités, mais celle que les apprenants utilisent vraiment jusqu'au bout. Vous avez un projet de formation en ligne ? Présentez-le-moi via la page Contact : nous définirons ensemble le premier périmètre à lancer.`,
@@ -318,6 +374,18 @@ Hosting, backups, security, updates and usage analytics: a living platform needs
 
 For a custom LMS I usually use **Laravel** for the backend (accounts, courses, progress, payments) and **React** or **SvelteKit** for a fast, pleasant interface, with a MySQL or PostgreSQL database. Videos are handled by a dedicated service to guarantee smooth playback.
 
+## A realistic starting budget: how to split it
+
+An LMS project splits well into work packages. Here is an example split for a first version, to adapt to your case:
+
+- **Package 1, foundation**: accounts, roles (learner, instructor, administrator), course catalogue.
+- **Package 2, content**: text and video lessons, module order, saved progress.
+- **Package 3, assessment**: quizzes, grades, pass mark, PDF certificate.
+- **Package 4, reporting**: admin dashboard, results export.
+- **Package 5, comfort**: email notifications, search, polished mobile version.
+
+Deliver packages 1 and 2 to a small group of test learners before investing in the rest. What the first users say often reshapes packages 3 to 5 and saves you from paying for features nobody uses.
+
 ## Conclusion
 
 A successful e-learning platform is not the one with the most features, but the one learners actually use until the end. Have an online training project? Tell me about it on the Contact page and we will define the first scope to launch together.`
@@ -325,6 +393,7 @@ A successful e-learning platform is not the one with the most features, but the 
 	},
 	{
 		slug: 'how-to-hire-freelance-web-developer',
+		image: '/images/blog/how-to-hire-freelance-web-developer.jpg',
 		tags: ['Freelance', 'Web Development', 'Project Management'],
 		readTime: 6,
 		date: '2026-12-02T09:00:00.000Z',
@@ -391,6 +460,16 @@ Fréquence des points, outil utilisé (e-mail, WhatsApp, visio), délai de répo
 - des promesses de délais irréalistes ;
 - aucune question posée sur votre activité.
 
+## Comment noter les réponses
+
+Poser les dix questions ne suffit pas, il faut savoir lire les réponses. Une grille simple : pour chaque question, donnez 0 si la réponse est évasive, 1 si elle est correcte mais générale, 2 si elle est précise et appuyée par un exemple.
+
+- De 16 à 20 : candidat très solide, passez aux références.
+- De 10 à 15 : sérieux, mais clarifiez les points faibles par écrit avant de signer.
+- Moins de 10 : continuez à chercher.
+
+Demandez toujours un **exemple vérifiable** : un site en ligne que vous pouvez ouvrir, le nom d'un ancien client que vous pouvez contacter. Quelqu'un qui travaille proprement n'hésite pas. Appelez au moins une référence et posez une seule question : « Referiez-vous appel à cette personne ? » Le ton de la réponse en dit souvent plus que les mots.
+
 ## Ce que je propose à mes clients
 
 > Un périmètre écrit et validé ensemble, des livraisons régulières sur un environnement de test, un code qui vous appartient et un suivi après la mise en ligne.
@@ -450,6 +529,16 @@ Meeting frequency, tools (email, WhatsApp, video calls), response time: clear co
 - unrealistic deadline promises;
 - no questions asked about your business.
 
+## How to score the answers
+
+Asking the ten questions is not enough; you must know how to read the answers. A simple grid: for each question give 0 if the answer is evasive, 1 if it is correct but generic, 2 if it is precise and backed by an example.
+
+- 16 to 20: very solid candidate, move on to references.
+- 10 to 15: serious, but clear up the weak points in writing before signing.
+- Under 10: keep looking.
+
+Always ask for a **verifiable example**: a live site you can open, the name of a past client you can contact. Someone who works properly does not hesitate. Call at least one reference and ask a single question: "Would you hire this person again?" The tone of the answer often says more than the words.
+
 ## What I offer my clients
 
 > A written scope agreed together, regular deliveries on a test environment, code that belongs to you, and support after launch.
@@ -459,6 +548,7 @@ Planning a web project? Write to me from the Contact page with a few lines about
 	},
 	{
 		slug: 'building-call-center-platform-harx-lessons',
+		image: '/images/blog/building-call-center-platform-harx-lessons.jpg',
 		tags: ['Contact Center', 'WebRTC', 'CRM', 'Architecture'],
 		readTime: 9,
 		date: '2026-12-05T09:00:00.000Z',
@@ -557,6 +647,18 @@ Avec autant d'événements, la base de données devient vite le goulot d'étrang
 - **La clarté de l'interface compte autant que la technique.** Un agent qui ne comprend pas l'écran ne tirera aucun bénéfice d'une architecture parfaite.
 - **Mesurer plutôt que deviner**, que ce soit pour la performance ou pour la qualité des appels.
 
+## Ce que fait un appel, étape par étape
+
+Pour rendre les choses concrètes, voici le trajet simplifié d'un appel entrant dans une plateforme de ce type :
+
+1. L'appel arrive sur la ligne et crée une **session** côté serveur.
+2. Le moteur de distribution choisit un agent disponible selon ses règles (compétence, temps d'attente, charge).
+3. Une notification WebSocket sonne dans le navigateur de l'agent, avec la fiche du contact déjà ouverte.
+4. L'agent décroche : l'audio passe par WebRTC, sans logiciel à installer.
+5. À la fin, la durée, le résultat et les notes sont envoyés au CRM, et l'enregistrement part à l'analyse.
+
+Ce schéma est volontairement simplifié : il illustre l'ordre des étapes, pas l'implémentation exacte. Il montre surtout pourquoi chaque maillon doit tolérer les pannes : si l'étape 5 échoue, l'appel ne doit pas être perdu, il doit être rejoué plus tard. C'est ce qui sépare une démonstration d'un outil de production.
+
 ## Un projet de centre d'appels ?
 
 Si vous préparez une plateforme de centre de contact, une intégration CRM ou un tableau de bord de supervision, je peux vous aider à cadrer le besoin et à le réaliser. Décrivez votre projet depuis la page Contact et vous recevrez une réponse écrite avec périmètre, délai et prix.`,
@@ -646,6 +748,18 @@ With so many events, the database quickly becomes the bottleneck. I worked on qu
 - **Interface clarity matters as much as the technology.** An agent who does not understand the screen gets no benefit from a perfect architecture.
 - **Measure instead of guessing**, whether for performance or for call quality.
 
+## What happens to a call, step by step
+
+To make this concrete, here is the simplified path of an incoming call in a platform of this kind:
+
+1. The call arrives on the line and creates a **session** on the server.
+2. The distribution engine picks an available agent according to its rules (skill, waiting time, workload).
+3. A WebSocket notification rings in the agent's browser, with the contact record already open.
+4. The agent answers: audio goes through WebRTC, with no software to install.
+5. At the end, the duration, outcome and notes are sent to the CRM, and the recording goes off for analysis.
+
+This diagram is deliberately simplified: it shows the order of the steps, not the exact implementation. Above all it shows why every link must tolerate failures: if step 5 fails, the call must not be lost, it must be replayed later. That is what separates a demo from a production tool.
+
 ## A call-center project?
 
 If you are preparing a contact-center platform, a CRM integration or a supervision dashboard, I can help you scope it and build it. Describe your project from the Contact page and you will receive a written answer with scope, timeline and price.`
@@ -653,6 +767,7 @@ If you are preparing a contact-center platform, a CRM integration or a supervisi
 	},
 	{
 		slug: 'multi-company-lms-architecture-dar-al-ilm',
+		image: '/images/blog/multi-company-lms-architecture-dar-al-ilm.jpg',
 		tags: ['LMS', 'E-learning', 'Architecture', 'Laravel'],
 		readTime: 8,
 		date: '2026-12-06T09:00:00.000Z',
@@ -734,6 +849,23 @@ La plateforme gère plusieurs langues (i18n). Penser le multilingue **dès le d�
 - **La pédagogie guide la technique**, et non l'inverse : un bon parcours se construit à partir de ce que l'apprenant doit savoir faire à la fin.
 - **Le suivi donne sa valeur à la plateforme**, parce qu'il transforme des contenus en résultats mesurables.
 
+## L'idée de base du cloisonnement, en code
+
+Le principe d'un LMS multi-entreprises tient en une règle : chaque ligne de donnée appartient à une entreprise, et chaque requête est filtrée par cette entreprise. En Laravel, on l'exprime souvent avec un filtre global appliqué automatiquement :
+
+\`\`\`php
+// Simplifié : toutes les requêtes sur Course sont limitées à l'entreprise connectée
+class CompanyScope implements Scope
+{
+    public function apply(Builder $builder, Model $model)
+    {
+        $builder->where('company_id', auth()->user()->company_id);
+    }
+}
+\`\`\`
+
+L'avantage de cette approche est que le développeur ne peut pas oublier le filtre : il s'applique partout, y compris dans les rapports et les exports. L'oubli d'un seul filtre est la cause classique des fuites de données entre clients. Ce code est une illustration simplifiée, une vraie plateforme ajoute des tests automatiques qui vérifient qu'un utilisateur de l'entreprise A ne voit jamais rien de l'entreprise B.
+
 ## Un projet de plateforme de formation ?
 
 Si vous voulez lancer un LMS, une plateforme de cours en ligne ou un espace de formation pour votre organisation, je peux vous accompagner du cadrage à la mise en ligne. Écrivez-moi depuis la page Contact avec quelques lignes sur votre besoin et vous recevrez une réponse écrite avec périmètre, délai et prix.`,
@@ -805,6 +937,23 @@ The platform handles several languages (i18n). Thinking about multilingual suppo
 - **Roles and permissions deserve real design time** with the client.
 - **Pedagogy drives the technology**, not the other way round: a good path is built from what the learner must be able to do at the end.
 - **Tracking gives the platform its value**, because it turns content into measurable results.
+
+## The basic isolation idea, in code
+
+The principle of a multi-company LMS fits in one rule: every row of data belongs to a company, and every query is filtered by that company. In Laravel it is often expressed with a global scope applied automatically:
+
+\`\`\`php
+// Simplified: every query on Course is limited to the signed-in company
+class CompanyScope implements Scope
+{
+    public function apply(Builder $builder, Model $model)
+    {
+        $builder->where('company_id', auth()->user()->company_id);
+    }
+}
+\`\`\`
+
+The advantage is that a developer cannot forget the filter: it applies everywhere, including reports and exports. Forgetting a single filter is the classic cause of data leaks between customers. This code is a simplified illustration; a real platform adds automated tests that check a user from company A never sees anything from company B.
 
 ## A training platform project?
 

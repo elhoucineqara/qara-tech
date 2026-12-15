@@ -2,6 +2,7 @@
 export const articles = [
 	{
 		slug: 'rediger-un-devis-clair-projet-informatique',
+		image: '/images/blog/rediger-un-devis-clair-projet-informatique.jpg',
 		tags: ['Business', 'Freelance', 'Project Management'],
 		readTime: 5,
 		date: '2026-12-06T08:00:00.000Z',
@@ -63,6 +64,28 @@ Un acompte au démarrage est normal, puis des paiements liés à des jalons. Mé
 - Qui travaille sur le projet, et en combien de temps répondez-vous ?
 - Puis-je voir des réalisations comparables ?
 
+## Un devis lisible, à quoi ça ressemble
+
+Voici la structure d'un devis qu'on peut vraiment comparer. Les montants sont fictifs.
+
+\`\`\`text
+Projet : site vitrine de 6 pages, formulaire de contact, blog
+
+1. Conception et maquettes (2 pages types, 2 allers-retours inclus) ...... 600
+2. Développement des 6 pages, version mobile comprise ................... 900
+3. Formulaire de contact avec envoi par e-mail et anti-spam ............ 150
+4. Blog : création, catégories, 3 articles saisis ....................... 350
+5. Mise en ligne, nom de domaine, certificat HTTPS ...................... 100
+Total ........................................................ 2 100
+
+Exclu : rédaction des textes, photographies, publicité.
+Délai : 5 semaines après réception des contenus.
+Paiement : 30 % à la commande, 40 % à la validation des maquettes, 30 % à la livraison.
+Après livraison : 30 jours de corrections incluses.
+\`\`\`
+
+Remarquez trois choses : chaque ligne décrit un livrable, les exclusions sont écrites, et le nombre de retours est limité. Quand deux devis diffèrent de moitié, c'est presque toujours parce que l'un contient des lignes que l'autre a omises. Comparez ligne à ligne, pas seulement le total.
+
 ## En résumé
 
 Comparez le périmètre avant le prix, et regardez ce qui se passe après la livraison. Si vous souhaitez un devis détaillé et lisible pour votre projet, décrivez-le depuis la page Contact.`
@@ -70,6 +93,7 @@ Comparez le périmètre avant le prix, et regardez ce qui se passe après la liv
 	},
 	{
 		slug: 'travailler-avec-un-freelance-a-distance',
+		image: '/images/blog/travailler-avec-un-freelance-a-distance.jpg',
 		tags: ['Freelance', 'Project Management', 'Hiring'],
 		readTime: 6,
 		date: '2026-12-06T08:10:00.000Z',
@@ -123,6 +147,17 @@ Avant la fin du projet, clarifiez la maintenance, la documentation et le transfe
 - ne pas tester avant de valider ;
 - confondre « urgent » et « important ».
 
+## Un rythme de semaine type
+
+Une organisation simple suffit à éviter la plupart des incompréhensions :
+
+- **Lundi** : message court du freelance avec ce qui sera livré cette semaine.
+- **En semaine** : questions posées par écrit, réponses sous 24 heures ouvrées.
+- **Jeudi** : un lien de démonstration à jour pour que vous puissiez tester.
+- **Vendredi** : retour groupé du client en une seule liste, au lieu de remarques éparpillées.
+
+Un point visio de 15 à 30 minutes par semaine, avec ordre du jour écrit, remplace avantageusement des échanges quotidiens qui interrompent le travail. Notez les décisions dans un fichier partagé : « le 12 mars, il est décidé de... ». En cas de désaccord, ce journal sert de référence et évite le « je croyais qu'on avait dit ». La distance n'est pas un handicap quand les règles sont écrites dès le premier jour.
+
 ## En résumé
 
 Une bonne collaboration à distance repose sur peu de choses : des canaux clairs, des décisions écrites, des livraisons fréquentes et des accès à votre nom. Si vous cherchez un développeur avec qui travailler de cette façon, écrivez-moi depuis la page Contact.`
@@ -130,6 +165,7 @@ Une bonne collaboration à distance repose sur peu de choses : des canaux clairs
 	},
 	{
 		slug: 'pourquoi-les-projets-web-depassent-delais-budget',
+		image: '/images/blog/pourquoi-les-projets-web-depassent-delais-budget.jpg',
 		tags: ['Project Management', 'Business', 'Best Practices'],
 		readTime: 6,
 		date: '2026-12-06T08:20:00.000Z',
@@ -190,6 +226,18 @@ Les problèmes sont signalés trop tard parce que personne n'ose ou ne pense à 
 - interlocuteur unique ;
 - point hebdomadaire.
 
+## Un exemple chiffré, pour voir l'effet des changements
+
+Imaginons un projet estimé à 20 jours. Voici comment il dérape sans qu'aucune décision ne paraisse grave (chiffres d'illustration).
+
+- 20 jours : le périmètre de départ.
+- + 2 jours : « ajoutons une page partenaires ».
+- + 3 jours : « le formulaire doit aussi envoyer vers le CRM ».
+- + 2 jours : textes livrés avec 10 jours de retard, il faut replanifier.
+- + 3 jours : deux rounds de retours supplémentaires, en désordre.
+
+Total : 30 jours, soit 50 % de plus, sans qu'aucune étape isolée n'ait semblé grave. La parade n'est pas de refuser tout changement mais de les rendre **visibles** : pour chaque demande, le prestataire indique l'effet sur le délai et le coût, et vous choisissez en connaissance de cause. Une réserve de 10 à 20 % dans le budget pour l'imprévu évite aussi des tensions : mieux vaut l'annoncer au départ que de la découvrir à la fin.
+
 ## En résumé
 
 Les dépassements viennent surtout du flou, des changements non suivis et des retards d'information. Quelques pratiques simples les réduisent fortement. Pour cadrer votre projet avant de démarrer, contactez-moi depuis la page Contact.`
@@ -197,6 +245,7 @@ Les dépassements viennent surtout du flou, des changements non suivis et des re
 	},
 	{
 		slug: 'methode-agile-petits-projets-web',
+		image: '/images/blog/methode-agile-petits-projets-web.jpg',
 		tags: ['Project Management', 'Best Practices', 'Business'],
 		readTime: 5,
 		date: '2026-12-06T08:30:00.000Z',
@@ -251,6 +300,16 @@ Une fonctionnalité est terminée quand elle est développée, testée et valid�
 
 Semaine 1 : page d'accueil et structure. Semaine 2 : espace de connexion. Semaine 3 : fonctionnalité principale. Semaine 4 : tests, corrections, mise en ligne. À chaque étape, un lien permet de voir et d'essayer.
 
+## Un exemple de découpage en trois livraisons
+
+Pour un petit site de réservation de salles, voici un découpage agile sur six semaines.
+
+- **Livraison 1 (semaines 1 et 2)** : la liste des salles et la fiche de chaque salle, en ligne et utilisable. Le client peut déjà montrer le site.
+- **Livraison 2 (semaines 3 et 4)** : le calendrier de disponibilité et la demande de réservation par formulaire.
+- **Livraison 3 (semaines 5 et 6)** : la confirmation par e-mail, l'espace d'administration pour valider les demandes, et les ajustements de la liste de retours.
+
+À la fin de chaque livraison, une démonstration de 20 minutes, puis une liste de retours qui alimente la suivante. L'intérêt est de **vérifier tôt** : si le calendrier ne convient pas, on le découvre à la semaine 4 et non à la semaine 6. Pour un projet de cette taille, inutile de multiplier les cérémonies : un point hebdomadaire et un tableau de tâches visible par tous suffisent.
+
 ## En résumé
 
 Gardez ce qui aide : liste priorisée, petites livraisons, retours réguliers. Laissez de côté la lourdeur. Si vous voulez un projet suivi de cette façon, avec des versions visibles toutes les semaines, écrivez-moi depuis la page Contact.`
@@ -258,6 +317,7 @@ Gardez ce qui aide : liste priorisée, petites livraisons, retours réguliers. L
 	},
 	{
 		slug: 'propriete-code-source-licences-client',
+		image: '/images/blog/propriete-code-source-licences-client.jpg',
 		tags: ['Business', 'Freelance', 'Best Practices'],
 		readTime: 5,
 		date: '2026-12-06T08:40:00.000Z',
@@ -310,6 +370,21 @@ Prévoyez que plusieurs personnes de votre organisation connaissent les accès e
 - documentation de base ;
 - accès partagés de façon sécurisée.
 
+## La clause à retrouver dans votre contrat
+
+Voici le type de formulation à chercher, en termes simples. Elle doit figurer noir sur blanc, et si elle manque, demandez à l'ajouter.
+
+\`\`\`text
+À la réception du paiement intégral, le prestataire cède au client l'ensemble des droits
+d'exploitation sur les développements réalisés spécifiquement pour le projet. Le prestataire
+remet au client le code source complet, la documentation d'installation et l'accès à tous les
+comptes créés pour le projet (hébergement, nom de domaine, services tiers) au nom du client.
+Les composants libres ou sous licence tierce restent soumis à leurs licences d'origine, dont la
+liste est fournie en annexe.
+\`\`\`
+
+Trois détails comptent : la cession est **liée au paiement**, les **accès** sont au nom du client, et les **licences tierces** sont listées. Ce texte est une illustration à discuter avec un juriste, pas un modèle à signer tel quel. Avant la livraison finale, faites une vérification pratique : êtes-vous capable de vous connecter vous-même à l'hébergement, au nom de domaine et au dépôt de code ? Si l'un de ces accès dépend uniquement du prestataire, négociez-le dès maintenant.
+
 ## En résumé
 
 Être propriétaire de votre outil n'est pas un luxe, c'est ce qui vous laisse libre de changer de prestataire un jour. Chez moi, le code, le domaine et l'hébergement restent à votre nom. Pour en discuter, écrivez-moi depuis la page Contact.`
@@ -317,6 +392,7 @@ Prévoyez que plusieurs personnes de votre organisation connaissent les accès e
 	},
 	{
 		slug: 'gerer-retours-client-sans-reprendre-tout',
+		image: '/images/blog/gerer-retours-client-sans-reprendre-tout.jpg',
 		tags: ['Project Management', 'Freelance', 'Business'],
 		readTime: 5,
 		date: '2026-12-06T08:50:00.000Z',
@@ -375,6 +451,22 @@ Si le prestataire attend dix jours votre validation, le planning bouge. Convenez
 - **Priorité** : bloquant
 - **Capture** : jointe
 
+## Une fiche de retour à réutiliser
+
+Un retour bien formulé se traite en minutes, un retour flou en heures. Voici une fiche à remplir pour chaque remarque :
+
+\`\`\`text
+Page : /contact
+Appareil : iPhone 13, Safari
+Ce que j'ai fait : j'ai rempli le formulaire et appuyé sur Envoyer
+Ce que j'ai vu : rien ne se passe, le bouton reste grisé
+Ce que j'attendais : un message de confirmation
+Priorité : bloquant
+Capture d'écran : jointe
+\`\`\`
+
+Comparez avec « Le formulaire ne marche pas » : le développeur doit deviner la page, l'appareil et le comportement, et il perd du temps à reproduire le problème. Classez ensuite vos retours en trois niveaux : **bloquant** (empêche d'utiliser le site), **important** (à corriger avant la mise en ligne) et **souhait** (à discuter après). Cette hiérarchie évite de mettre sur le même plan une faute de frappe et un paiement qui échoue.
+
 ## En résumé
 
 Des retours groupés, précis et priorisés font gagner du temps à tout le monde. Pour un projet avec des validations simples et un suivi clair, écrivez-moi depuis la page Contact.`
@@ -382,6 +474,7 @@ Des retours groupés, précis et priorisés font gagner du temps à tout le mond
 	},
 	{
 		slug: 'integrer-crm-site-web-automatiser-contacts',
+		image: '/images/blog/integrer-crm-site-web-automatiser-contacts.jpg',
 		tags: ['Business', 'Backend', 'Technology'],
 		readTime: 6,
 		date: '2026-12-06T09:00:00.000Z',
@@ -439,6 +532,27 @@ Un formulaire collecte des informations sur des personnes. Collectez le minimum 
 - multiplier les outils qui se chevauchent ;
 - ne pas surveiller les échecs d'envoi ;
 - oublier de documenter ce qui est connecté à quoi.
+
+## Un exemple de flux de bout en bout
+
+Voici comment se déroule la création d'un contact depuis un formulaire de site :
+
+1. Un visiteur remplit le formulaire (nom, e-mail, besoin) et accepte l'utilisation de ses données.
+2. Le serveur du site valide les champs et vérifie que l'e-mail n'existe pas déjà dans le CRM.
+3. Il appelle l'API du CRM pour créer le contact avec la source « site web ».
+4. Une tâche de suivi est créée pour le commercial concerné, avec un rappel sous 24 heures.
+5. Le visiteur reçoit un accusé de réception par e-mail.
+
+\`\`\`js
+// Simplifié : envoi vers une API de CRM (adresse et champs fictifs)
+await fetch('https://crm.exemple.com/api/contacts', {
+  method: 'POST',
+  headers: { Authorization: \`Bearer \${process.env.CRM_TOKEN}\` },
+  body: JSON.stringify({ nom, email, besoin, source: 'site-web' })
+});
+\`\`\`
+
+Deux précautions : la clé du CRM reste côté serveur, jamais dans le code visible du navigateur, et si le CRM est indisponible, la demande est mise en file pour être rejouée au lieu d'être perdue.
 
 ## En résumé
 

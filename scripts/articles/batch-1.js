@@ -115,6 +115,7 @@ Dès que votre application doit parler à une autre (mobile, CRM, paiement, part
 	},
 	{
 		slug: 'wordpress-ou-developpement-sur-mesure',
+		image: '/images/blog/wordpress-ou-developpement-sur-mesure.jpg',
 		tags: ['Web Development', 'Architecture', 'Business'],
 		readTime: 6,
 		date: '2026-12-04T08:10:00.000Z',
@@ -174,6 +175,16 @@ Posez-vous ces questions :
 
 Si vos réponses penchent vers la lecture, la rapidité et un besoin standard, WordPress suffit. Si elles penchent vers l'action, l'intégration et le long terme, le sur-mesure se justifie.
 
+## Un scénario pour trancher
+
+Prenons trois situations réelles que l'on rencontre souvent.
+
+- **Un cabinet médical qui veut présenter ses horaires, son équipe et prendre des rendez-vous par un formulaire.** WordPress convient : le contenu change peu, un thème et deux extensions suffisent, le coût reste faible.
+- **Une école qui veut gérer des inscriptions, des paiements échelonnés et un espace parent.** Les règles métier sont spécifiques : un développement sur mesure, ou une solution spécialisée, évitera l'empilement d'extensions fragiles.
+- **Un commerçant qui veut vendre 40 produits en ligne.** WordPress avec une extension de boutique, ou une solution de e-commerce dédiée, est le bon point de départ. Le sur-mesure ne se justifie que si le catalogue ou la logique de prix sort de l'ordinaire.
+
+Posez-vous cette question : « Mon besoin ressemble-t-il à ce que des milliers d'autres sites font déjà ? » Si oui, partez sur un outil existant. Sinon, regardez du côté du sur-mesure.
+
 ## En résumé
 
 Choisissez l'outil le plus simple qui couvre réellement votre besoin. Si vous hésitez, décrivez votre projet depuis la page Contact : je vous dirai honnêtement si un site WordPress suffit ou si une application sur mesure vaut l'investissement.`
@@ -181,6 +192,7 @@ Choisissez l'outil le plus simple qui couvre réellement votre besoin. Si vous h
 	},
 	{
 		slug: 'choisir-base-de-donnees-mysql-mongodb',
+		image: '/images/blog/choisir-base-de-donnees-mysql-mongodb.jpg',
 		tags: ['Backend', 'Architecture', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-04T08:20:00.000Z',
@@ -243,6 +255,36 @@ Rien n'oblige à n'en choisir qu'une. Une application peut garder ses données t
 - **Sauvegardez et testez la restauration.** Une sauvegarde jamais restaurée n'est qu'une hypothèse.
 - **Mesurez avant d'optimiser.** Repérez les requêtes lentes avant de changer l'architecture.
 
+## Un même exemple, modélisé de deux façons
+
+Prenons une commande avec son client et deux produits. Voici comment elle se représente dans chaque modèle.
+
+En relationnel (MySQL), trois tables liées par des identifiants :
+
+\`\`\`sql
+SELECT c.nom, p.libelle, l.quantite
+FROM commandes o
+JOIN clients c ON c.id = o.client_id
+JOIN lignes l ON l.commande_id = o.id
+JOIN produits p ON p.id = l.produit_id
+WHERE o.id = 1201;
+\`\`\`
+
+En documentaire (MongoDB), un seul document qui contient tout :
+
+\`\`\`json
+{
+  "_id": 1201,
+  "client": { "nom": "A. Martin" },
+  "lignes": [
+    { "produit": "Clavier", "quantite": 1 },
+    { "produit": "Souris", "quantite": 2 }
+  ]
+}
+\`\`\`
+
+Le premier évite de dupliquer les données et garantit leur cohérence. Le second lit tout en une seule opération et s'adapte facilement quand la structure change. Aucun n'est meilleur dans l'absolu : si vos données sont fortement reliées (comptabilité, stocks), le relationnel est plus sûr. Si chaque élément est autonome et varie beaucoup (contenus, profils), le documentaire est plus souple.
+
 ## En résumé
 
 Partez de la forme de vos données et de vos exigences de cohérence, pas de la mode du moment. Si vous hésitez pour votre projet, expliquez-le-moi depuis la page Contact et nous choisirons ensemble la base la plus adaptée.`
@@ -250,6 +292,7 @@ Partez de la forme de vos données et de vos exigences de cohérence, pas de la 
 	},
 	{
 		slug: 'securiser-application-web-10-reflexes',
+		image: '/images/blog/securiser-application-web-10-reflexes.jpg',
 		tags: ['Backend', 'Best Practices', 'Web Development'],
 		readTime: 7,
 		date: '2026-12-04T08:30:00.000Z',
@@ -314,6 +357,33 @@ Si votre application collecte des données de personnes, des obligations légale
 - dépendances à jour, secrets hors du code ;
 - sauvegardes automatiques et restauration testée.
 
+## Deux exemples de code à connaître
+
+Les deux failles les plus répandues tiennent en quelques lignes. Voici le mauvais réflexe, puis le bon.
+
+Une injection SQL par concaténation, à éviter :
+
+\`\`\`js
+// Dangereux : un utilisateur peut écrire du SQL dans "email"
+db.query("SELECT * FROM users WHERE email = '" + email + "'");
+\`\`\`
+
+La même requête paramétrée, sûre :
+
+\`\`\`js
+db.query('SELECT * FROM users WHERE email = ?', [email]);
+\`\`\`
+
+Et pour les mots de passe, on ne stocke jamais le texte lui-même, seulement son empreinte calculée avec un algorithme lent et conçu pour cela :
+
+\`\`\`js
+const hash = await bcrypt.hash(motDePasse, 12);
+// plus tard, à la connexion :
+const ok = await bcrypt.compare(motDePasseSaisi, hash);
+\`\`\`
+
+Ces trois lignes bloquent à elles seules une grande partie des attaques courantes. Le reste de la liste ci-dessus complète la protection : aucune mesure ne suffit seule.
+
 ## En résumé
 
 La sécurité repose sur beaucoup de petites habitudes plutôt que sur un outil miracle. Si vous voulez faire vérifier une application existante ou en construire une nouvelle avec ces bases dès le départ, écrivez-moi depuis la page Contact.`
@@ -321,6 +391,7 @@ La sécurité repose sur beaucoup de petites habitudes plutôt que sur un outil 
 	},
 	{
 		slug: 'accelerer-site-web-core-web-vitals',
+		image: '/images/blog/accelerer-site-web-core-web-vitals.jpg',
 		tags: ['Web Development', 'Best Practices', 'Programming'],
 		readTime: 7,
 		date: '2026-12-04T08:40:00.000Z',
@@ -393,6 +464,24 @@ Pour un site dynamique, une requête lente ralentit toute la page. Ajoutez des i
 - charger dix scripts de suivi qui ralentissent la page plus que le contenu ;
 - viser le score parfait au détriment de l'expérience réelle.
 
+## Un exemple de gain mesuré avec une image
+
+Les images sont la première cause de lenteur. Voici un cas typique, avec des chiffres d'ordre de grandeur, pas une mesure sur un site précis.
+
+- Photo d'origine d'un appareil : 4000 x 3000 pixels, environ 4 Mo.
+- Redimensionnée à la largeur réellement affichée (1200 pixels) : environ 600 Ko.
+- Convertie au format WebP : environ 150 Ko.
+- Chargée en différé quand elle n'est pas visible : elle ne bloque plus l'affichage initial.
+
+Le code correspondant est court :
+
+\`\`\`html
+<img src="/photo-1200.webp" width="1200" height="800"
+     alt="Équipe au travail" loading="lazy" />
+\`\`\`
+
+Les attributs width et height réservent la place et évitent les sauts de mise en page, ce qui améliore le score CLS. Pour vérifier vos propres pages, ouvrez PageSpeed Insights, entrez l'adresse du site, et traitez d'abord la recommandation qui annonce le plus gros gain.
+
 ## En résumé
 
 Une grande partie des gains vient de quelques actions simples : images allégées, JavaScript réduit, bon cache et rendu côté serveur. Si votre site est lent et que vous voulez un audit avec des actions priorisées, écrivez-moi depuis la page Contact.`
@@ -400,6 +489,7 @@ Une grande partie des gains vient de quelques actions simples : images allégée
 	},
 	{
 		slug: 'cahier-des-charges-projet-web',
+		image: '/images/blog/cahier-des-charges-projet-web.jpg',
 		tags: ['Project Management', 'Business', 'Web Development'],
 		readTime: 6,
 		date: '2026-12-04T08:50:00.000Z',
@@ -470,6 +560,22 @@ Indiquez la date souhaitée de mise en ligne et les jalons importants (validatio
 5. Contenus et données
 6. Critères d'acceptation et support
 7. Calendrier et budget
+
+## Un modèle à copier pour les fonctionnalités
+
+Voici comment décrire une fonctionnalité de façon exploitable. Chaque ligne suit le même format.
+
+\`\`\`text
+Fonction : Réserver un créneau
+Qui : le client connecté
+Priorité : indispensable
+Description : le client choisit une date libre et confirme.
+Règles : pas de réservation moins de 24 h à l'avance ; un client a au plus 2 réservations actives.
+Résultat attendu : e-mail de confirmation envoyé, créneau marqué comme pris.
+Test d'acceptation : je réserve, je reçois l'e-mail, le créneau disparaît des disponibilités.
+\`\`\`
+
+La ligne **Test d'acceptation** est la plus précieuse : elle dit comment vous saurez que la fonction est terminée, et évite les discussions en fin de projet. Quinze fonctions décrites ainsi valent mieux qu'un document de cinquante pages vague. Commencez par les trois fonctions les plus importantes : le reste se précise en avançant.
 
 ## En résumé
 
