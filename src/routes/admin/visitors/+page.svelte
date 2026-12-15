@@ -7,12 +7,23 @@
   let stats: VisitorStats | null = null;
   let loading = true;
   let error = '';
+  let days = 30;
+  const periods = [
+    { v: 7, label: '7 jours' },
+    { v: 30, label: '30 jours' },
+    { v: 90, label: '90 jours' },
+    { v: 0, label: 'Tout' }
+  ];
+  function setDays(v: number) {
+    days = v;
+    loadStats();
+  }
 
   async function loadStats() {
     loading = true;
     error = '';
     try {
-      const res = await fetch('/api/admin/visitors');
+      const res = await fetch(`/api/admin/visitors?days=${days}`);
       if (res.status === 401) {
         await goto('/admin');
         return;
@@ -68,13 +79,29 @@
     {:else if error}
       <div class="text-center py-16 text-blue-400">{error}</div>
     {:else if stats}
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex rounded-xl border border-slate-800 bg-slate-900/60 p-1">
+          {#each periods as p}
+            <button
+              type="button"
+              class="px-3.5 py-1.5 text-sm rounded-lg transition {days === p.v ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}"
+              on:click={() => setDays(p.v)}>{p.label}</button>
+          {/each}
+        </div>
+        <a
+          href={`/api/admin/visitors/export?days=${days}`}
+          class="px-3.5 py-2 text-sm rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800 transition"
+          ><i class="fa-solid fa-file-csv mr-2 text-blue-400"></i>Exporter en CSV</a>
+      </div>
+
       <!-- KPI cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
         {#each [
           { label: 'Visites totales', value: stats.totals.visits, icon: 'fa-eye', color: 'from-blue-500 to-blue-500' },
           { label: "Aujourd'hui", value: stats.totals.today, icon: 'fa-calendar-day', color: 'from-blue-500 to-blue-500' },
           { label: 'Visiteurs uniques', value: stats.totals.uniqueVisitors, icon: 'fa-users', color: 'from-blue-500 to-blue-500' },
-          { label: 'Pays', value: stats.totals.countries, icon: 'fa-globe', color: 'from-blue-500 to-blue-500' }
+          { label: 'Pays', value: stats.totals.countries, icon: 'fa-globe', color: 'from-blue-500 to-blue-500' },
+          { label: 'Pages par visiteur', value: stats.pagesPerVisitor, icon: 'fa-layer-group', color: 'from-blue-500 to-blue-500' }
         ] as kpi}
           <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
             <div class="flex items-center justify-between mb-3">
@@ -86,6 +113,30 @@
             <p class="text-3xl font-bold text-white">{kpi.value.toLocaleString('fr-FR')}</p>
           </div>
         {/each}
+      </div>
+
+      <!-- Daily chart -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 mb-8">
+        <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+          <i class="fa-solid fa-chart-column text-blue-400"></i>Visites par jour
+        </h2>
+        <p class="text-xs text-slate-500 mb-4">Barres : visites. Point : visiteurs uniques du jour.</p>
+        {#if stats.daily.length === 0}
+          <p class="text-slate-500 text-sm">Aucune donnée pour cette période</p>
+        {:else}
+          {@const max = Math.max(...stats.daily.map((d) => d.visits), 1)}
+          <div class="flex items-end gap-1 h-40 overflow-x-auto pb-1">
+            {#each stats.daily as d}
+              <div class="group relative flex-1 min-w-[6px] h-full flex flex-col justify-end items-center" title="{d.day} : {d.visits} visites, {d.unique} visiteurs uniques">
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 mb-0.5" style="margin-bottom: calc({Math.round((d.unique / max) * 100)}% - 6px)"></div>
+                <div class="w-full rounded-t bg-blue-600/80 group-hover:bg-blue-400 transition" style="height: {Math.max(3, Math.round((d.visits / max) * 100))}%"></div>
+              </div>
+            {/each}
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-500 mt-2">
+            <span>{stats.daily[0].day}</span><span>{stats.daily[stats.daily.length - 1].day}</span>
+          </div>
+        {/if}
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6 mb-8">
@@ -140,6 +191,24 @@
             </div>
           {/if}
         </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 mb-8">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-arrow-right-to-bracket text-blue-400"></i>Sources de trafic
+        </h2>
+        {#if stats.byReferrer.length === 0}
+          <p class="text-slate-500 text-sm">Aucune provenance externe enregistrée pour cette période (visites directes ou provenance masquée).</p>
+        {:else}
+          <div class="grid sm:grid-cols-2 gap-x-8 gap-y-1">
+            {#each stats.byReferrer as r}
+              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
+                <span class="text-slate-200 truncate">{r.host}</span>
+                <span class="text-sm font-semibold text-slate-300 ml-3">{r.count}</span>
+              </div>
+            {/each}
+          </div>
+        {/if}
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6 mb-8">

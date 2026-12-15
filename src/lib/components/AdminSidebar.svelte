@@ -5,6 +5,12 @@
 
   const links = [
     {
+      href: '/admin/dashboard',
+      label: 'Tableau de bord',
+      icon: 'fa-gauge-high',
+      collection: 'tous les blocs'
+    },
+    {
       href: '/admin/messages',
       label: 'Messages',
       icon: 'fa-inbox',
@@ -58,7 +64,7 @@
 >
   <!-- Brand -->
   <div class="px-5 py-5 border-b border-slate-800">
-    <a href="/admin/messages" class="flex items-center gap-3 group">
+    <a href="/admin/dashboard" class="flex items-center gap-3 group">
       <div
         class="w-10 h-10 rounded-xl bg-blue-600
                flex items-center justify-center shadow-lg shadow-blue-500/20"
@@ -96,7 +102,7 @@
       Collections MongoDB
     </p>
     <div class="space-y-1.5">
-      {#each links as link}
+      {#each links.filter((l) => l.href !== '/admin/dashboard') as link}
         <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-slate-900/80">
           <i class="fa-solid fa-database text-[10px] text-blue-500"></i>
           <code class="text-[11px] text-slate-400 truncate">{link.collection}</code>
