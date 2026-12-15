@@ -144,11 +144,11 @@
         </svg>
       </div>
     {:else if error}
-      <div class="text-center py-16 text-blue-400">{error}</div>
+      <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
     {:else if messages.length === 0}
-      <div class="text-center py-20 rounded-2xl border border-slate-800 bg-slate-900/50">
-        <i class="fa-solid fa-inbox text-4xl text-slate-600 mb-4"></i>
-        <p class="text-slate-400">Aucun message pour le moment</p>
+      <div class="text-center py-20 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+        <i class="fa-solid fa-inbox text-4xl text-slate-400 dark:text-slate-600 mb-4"></i>
+        <p class="text-slate-500 dark:text-slate-400">Aucun message pour le moment</p>
         <p class="text-sm text-slate-500 mt-2">Les soumissions du formulaire contact apparaîtront ici.</p>
       </div>
     {:else}
@@ -162,20 +162,20 @@
                 type="search"
                 bind:value={query}
                 placeholder="Rechercher un nom, un email, un mot..."
-                class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
               />
             </div>
             <div class="flex items-center justify-between gap-2">
-              <div class="inline-flex rounded-xl border border-slate-800 bg-slate-900/60 p-1 text-xs">
+              <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-1 text-xs">
                 {#each tabs as tab}
                   <button
                     type="button"
-                    class="px-2.5 py-1 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}"
+                    class="px-2.5 py-1 rounded-lg transition {filter === tab.key ? 'bg-blue-600 text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}"
                     on:click={() => (filter = tab.key)}>{tab.label}</button>
                 {/each}
               </div>
-              <button type="button" on:click={exportCsv} class="text-xs px-2.5 py-1.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">
-                <i class="fa-solid fa-file-csv mr-1 text-blue-400"></i>Exporter ({shown.length})
+              <button type="button" on:click={exportCsv} class="text-xs px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-file-csv mr-1 text-blue-600 dark:text-blue-400"></i>Exporter ({shown.length})
               </button>
             </div>
           </div>
@@ -189,20 +189,20 @@
               on:click={() => openMessage(msg)}
               class="w-full text-left p-4 rounded-xl border transition
                      {selected?.id === msg.id
-                ? 'border-blue-500/50 bg-blue-500/10'
-                : 'border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-900'}
+                ? 'border-blue-500/50 bg-blue-50 dark:bg-blue-500/10'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900'}
                      {!msg.read ? 'ring-1 ring-blue-500/30' : ''}"
             >
               <div class="flex items-start justify-between gap-2 mb-1">
-                <span class="font-semibold text-white truncate">
+                <span class="font-semibold text-slate-900 dark:text-white truncate">
                   {msg.firstName} {msg.lastName}
                 </span>
                 {#if !msg.read}
                   <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-1.5"></span>
                 {/if}
               </div>
-              <p class="text-xs text-slate-400 truncate">{msg.email}</p>
-              <p class="text-sm text-slate-300 mt-2 line-clamp-2">{msg.message}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 truncate">{msg.email}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 line-clamp-2">{msg.message}</p>
               <p class="text-[10px] text-slate-500 mt-2">{formatDate(msg.createdAt)}</p>
             </button>
           {/each}
@@ -212,18 +212,18 @@
         <!-- Detail -->
         <div class="lg:col-span-3">
           {#if selected}
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8 sticky top-24">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 sm:p-8 sticky top-24">
               <div class="flex items-start justify-between gap-4 mb-6">
                 <div>
-                  <h2 class="text-xl font-bold text-white">
+                  <h2 class="text-xl font-bold text-slate-900 dark:text-white">
                     {selected.firstName} {selected.lastName}
                   </h2>
-                  <p class="text-sm text-slate-400 mt-1">{formatDate(selected.createdAt)}</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{formatDate(selected.createdAt)}</p>
                 </div>
                 <button
                   type="button"
                   on:click={() => selected && removeMessage(selected.id)}
-                  class="p-2 rounded-lg text-blue-400 hover:bg-blue-500/10 transition"
+                  class="p-2 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 transition"
                   title="Supprimer"
                 >
                   <i class="fa-solid fa-trash"></i>
@@ -233,25 +233,25 @@
               <div class="space-y-4 mb-6">
                 <a
                   href="mailto:{selected.email}"
-                  class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition"
+                  class="flex items-center gap-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
-                  <i class="fa-solid fa-envelope text-blue-400 w-5"></i>
-                  <span class="text-slate-200 break-all">{selected.email}</span>
+                  <i class="fa-solid fa-envelope text-blue-600 dark:text-blue-400 w-5"></i>
+                  <span class="text-slate-700 dark:text-slate-200 break-all">{selected.email}</span>
                 </a>
                 {#if selected.phone}
                   <a
                     href="tel:{selected.phone}"
-                    class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition"
+                    class="flex items-center gap-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                   >
-                    <i class="fa-solid fa-phone text-blue-400 w-5"></i>
-                    <span class="text-slate-200">{selected.phone}</span>
+                    <i class="fa-solid fa-phone text-blue-600 dark:text-blue-400 w-5"></i>
+                    <span class="text-slate-700 dark:text-slate-200">{selected.phone}</span>
                   </a>
                 {/if}
               </div>
 
-              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-5">
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5">
                 <h3 class="text-xs uppercase tracking-wider text-slate-500 mb-3">Message</h3>
-                <p class="text-slate-200 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
+                <p class="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
               </div>
 
               <div class="mt-6 flex flex-wrap gap-3">
@@ -277,7 +277,7 @@
                 <button
                   type="button"
                   on:click={() => selected && markUnread(selected.id)}
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 border border-slate-700 hover:bg-slate-800 transition"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   <i class="fa-solid fa-envelope-circle-check"></i>
                   Marquer non lu
@@ -286,7 +286,7 @@
             </div>
           {:else}
             <div
-              class="rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 p-12 text-center text-slate-500"
+              class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/30 p-12 text-center text-slate-500"
             >
               <i class="fa-solid fa-hand-pointer text-3xl mb-3 opacity-50"></i>
               <p>Sélectionnez un message pour voir les détails</p>

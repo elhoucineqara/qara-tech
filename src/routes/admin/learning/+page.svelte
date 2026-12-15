@@ -90,9 +90,9 @@
 </svelte:head>
 
 {#if loading}
-  <div class="flex justify-center py-20 text-slate-400">Chargement…</div>
+  <div class="flex justify-center py-20 text-slate-500 dark:text-slate-400">Chargement…</div>
 {:else if error}
-  <div class="text-center py-16 text-blue-400">{error}</div>
+  <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
 {:else if stats}
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {#each [
@@ -101,37 +101,37 @@
       { label: 'Étapes terminées', value: stats.totals.stepsDone, icon: 'fa-circle-check' },
       { label: 'Formations actives', value: stats.totals.courses, icon: 'fa-graduation-cap' }
     ] as kpi}
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs uppercase tracking-wider text-slate-500">{kpi.label}</span>
           <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center"><i class="fa-solid {kpi.icon} text-white text-xs"></i></div>
         </div>
-        <p class="text-3xl font-bold text-white">{kpi.value.toLocaleString('fr-FR')}</p>
+        <p class="text-3xl font-bold text-slate-900 dark:text-white">{kpi.value.toLocaleString('fr-FR')}</p>
       </div>
     {/each}
   </div>
 
-  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 mb-8">
-    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-share-nodes text-blue-400"></i>Par formation</h2>
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 mb-8">
+    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-share-nodes text-blue-600 dark:text-blue-400"></i>Par formation</h2>
     {#if stats.courses.length === 0}
       <p class="text-slate-500 text-sm">Aucune donnée pour le moment</p>
     {:else}
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
-            <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-800">
+            <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
               <th class="py-2 pr-4">Formation</th><th class="py-2 pr-4">Vues</th><th class="py-2 pr-4">Apprenants</th><th class="py-2 pr-4">Étapes terminées</th><th class="py-2 pr-4">Partages</th><th class="py-2">Détail des partages</th>
             </tr>
           </thead>
           <tbody>
             {#each stats.courses as c}
-              <tr class="border-b border-slate-800/80 last:border-0 text-slate-200">
-                <td class="py-3 pr-4 font-semibold text-white">{name(c.course)}</td>
+              <tr class="border-b border-slate-200 dark:border-slate-800/80 last:border-0 text-slate-700 dark:text-slate-200">
+                <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">{name(c.course)}</td>
                 <td class="py-3 pr-4">{c.views}</td>
                 <td class="py-3 pr-4">{c.learners}</td>
                 <td class="py-3 pr-4">{c.completions}</td>
-                <td class="py-3 pr-4 font-bold text-blue-300">{c.shares}</td>
-                <td class="py-3 text-slate-400">
+                <td class="py-3 pr-4 font-bold text-blue-700 dark:text-blue-300">{c.shares}</td>
+                <td class="py-3 text-slate-500 dark:text-slate-400">
                   {#each Object.entries(c.sharesByNetwork) as [n, v], i}{i ? ' · ' : ''}{nets[n] ?? n} {v}{:else}-{/each}
                 </td>
               </tr>
@@ -149,45 +149,45 @@
       { label: 'Revenus (2 jours ou plus)', value: stats.breakdown.returning },
       { label: 'Leçons vues en moyenne', value: stats.breakdown.avgLessons }
     ] as k}
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
         <span class="text-xs uppercase tracking-wider text-slate-500">{k.label}</span>
-        <p class="text-3xl font-bold text-white mt-2">{k.value.toLocaleString('fr-FR')}</p>
+        <p class="text-3xl font-bold text-slate-900 dark:text-white mt-2">{k.value.toLocaleString('fr-FR')}</p>
       </div>
     {/each}
   </div>
 
   <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-earth-europe text-blue-400 mr-2"></i>Pays</h3>
-      <ul class="space-y-1.5 text-sm text-slate-300">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3"><i class="fa-solid fa-earth-europe text-blue-600 dark:text-blue-400 mr-2"></i>Pays</h3>
+      <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
         {#each stats.breakdown.countries.slice(0, 8) as c}<li class="flex justify-between"><span>{flag(c.code)} {c.code}</span><span class="font-semibold">{c.n}</span></li>{/each}
       </ul>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-mobile-screen text-blue-400 mr-2"></i>Appareils</h3>
-      <ul class="space-y-1.5 text-sm text-slate-300">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3"><i class="fa-solid fa-mobile-screen text-blue-600 dark:text-blue-400 mr-2"></i>Appareils</h3>
+      <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
         {#each top(stats.breakdown.devices) as [k, v]}<li class="flex justify-between"><span>{deviceNames[k] ?? 'Inconnu'}</span><span class="font-semibold">{v}</span></li>{/each}
       </ul>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-globe text-blue-400 mr-2"></i>Navigateurs et systèmes</h3>
-      <ul class="space-y-1.5 text-sm text-slate-300">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3"><i class="fa-solid fa-globe text-blue-600 dark:text-blue-400 mr-2"></i>Navigateurs et systèmes</h3>
+      <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
         {#each top(stats.breakdown.browsers).slice(0, 4) as [k, v]}<li class="flex justify-between"><span>{k}</span><span class="font-semibold">{v}</span></li>{/each}
-        <li class="border-t border-slate-800 my-1"></li>
+        <li class="border-t border-slate-200 dark:border-slate-800 my-1"></li>
         {#each top(stats.breakdown.systems).slice(0, 4) as [k, v]}<li class="flex justify-between"><span>{k}</span><span class="font-semibold">{v}</span></li>{/each}
       </ul>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-      <h3 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-language text-blue-400 mr-2"></i>Langue du site</h3>
-      <ul class="space-y-1.5 text-sm text-slate-300">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3"><i class="fa-solid fa-language text-blue-600 dark:text-blue-400 mr-2"></i>Langue du site</h3>
+      <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
         {#each top(stats.breakdown.langs) as [k, v]}<li class="flex justify-between"><span>{k === 'en' ? 'Anglais' : k === 'fr' ? 'Français' : 'Inconnu'}</span><span class="font-semibold">{v}</span></li>{/each}
       </ul>
       <p class="text-[11px] text-slate-500 mt-4">Appareil, navigateur et ville sont enregistrés depuis la mise à jour : les anciens apprenants n'ont pas ces informations.</p>
     </div>
   </div>
 
-  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-    <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-users text-blue-400"></i>Utilisateurs et formations suivies</h2>
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6">
+    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-users text-blue-600 dark:text-blue-400"></i>Utilisateurs et formations suivies</h2>
     <p class="text-xs text-slate-500 mb-4">Apprenants anonymes : un identifiant par navigateur, aucun nom ni email. Cliquez sur une ligne pour voir tout son parcours.</p>
     {#if stats.learners.length === 0}
       <p class="text-slate-500 text-sm">Aucune donnée pour le moment</p>
@@ -195,46 +195,46 @@
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
-            <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-800">
+            <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
               <th class="py-2 pr-4">Apprenant</th><th class="py-2 pr-4">Lieu</th><th class="py-2 pr-4">Appareil</th><th class="py-2 pr-4">Formations suivies</th><th class="py-2 pr-4">Leçons</th><th class="py-2 pr-4">Étapes</th><th class="py-2 pr-4">Partages</th><th class="py-2 pr-4">Jours</th><th class="py-2 pr-4">Première visite</th><th class="py-2">Dernière activité</th>
             </tr>
           </thead>
           <tbody>
             {#each stats.learners as l}
-              <tr class="border-b border-slate-800/80 text-slate-200 cursor-pointer hover:bg-slate-800/40 {openId === l.vid ? 'bg-slate-800/40' : ''}" on:click={() => toggle(l.vid)}>
-                <td class="py-3 pr-4 whitespace-nowrap"><i class="fa-solid fa-chevron-{openId === l.vid ? 'down' : 'right'} text-[10px] text-slate-500 mr-1.5"></i><code class="text-blue-300">#{l.id}</code></td>
-                <td class="py-3 pr-4 whitespace-nowrap">{flag(l.countryCode)} <span class="text-xs text-slate-500">{l.countryCode}</span>{#if l.city}<span class="text-xs text-slate-400"> · {l.city}</span>{/if}</td>
-                <td class="py-3 pr-4 text-xs text-slate-400 whitespace-nowrap">{#if l.device || l.browser}{deviceNames[l.device] ?? ''} {l.browser} {l.os}{:else}-{/if}</td>
+              <tr class="border-b border-slate-200 dark:border-slate-800/80 text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800/40 {openId === l.vid ? 'bg-slate-800/40' : ''}" on:click={() => toggle(l.vid)}>
+                <td class="py-3 pr-4 whitespace-nowrap"><i class="fa-solid fa-chevron-{openId === l.vid ? 'down' : 'right'} text-[10px] text-slate-500 mr-1.5"></i><code class="text-blue-700 dark:text-blue-300">#{l.id}</code></td>
+                <td class="py-3 pr-4 whitespace-nowrap">{flag(l.countryCode)} <span class="text-xs text-slate-500">{l.countryCode}</span>{#if l.city}<span class="text-xs text-slate-500 dark:text-slate-400"> · {l.city}</span>{/if}</td>
+                <td class="py-3 pr-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">{#if l.device || l.browser}{deviceNames[l.device] ?? ''} {l.browser} {l.os}{:else}-{/if}</td>
                 <td class="py-3 pr-4">
                   <div class="flex flex-wrap gap-1.5">
-                    {#each l.courses as c}<span class="px-2 py-0.5 rounded-full bg-blue-600/20 text-blue-300 text-xs">{name(c.course)} · {c.lessonsViewed} leçons · {c.stepsDone} étapes</span>{/each}
+                    {#each l.courses as c}<span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-600/20 text-blue-700 dark:text-blue-300 text-xs">{name(c.course)} · {c.lessonsViewed} leçons · {c.stepsDone} étapes</span>{/each}
                   </div>
                 </td>
                 <td class="py-3 pr-4 font-semibold">{l.lessonsViewed}</td>
                 <td class="py-3 pr-4 font-semibold">{l.stepsDone}</td>
                 <td class="py-3 pr-4">{l.shares}</td>
                 <td class="py-3 pr-4">{l.activeDays}</td>
-                <td class="py-3 pr-4 text-slate-400 whitespace-nowrap">{date(l.firstSeen)}</td>
-                <td class="py-3 text-slate-400 whitespace-nowrap">{date(l.lastSeen)}</td>
+                <td class="py-3 pr-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">{date(l.firstSeen)}</td>
+                <td class="py-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">{date(l.lastSeen)}</td>
               </tr>
               {#if openId === l.vid}
-                <tr class="border-b border-slate-800/80 bg-slate-950/50">
+                <tr class="border-b border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950/50">
                   <td colspan="10" class="px-4 py-4">
-                    <div class="grid md:grid-cols-3 gap-4 text-xs text-slate-400 mb-4">
-                      <div>Langue : <span class="text-slate-200">{l.lang === 'en' ? 'Anglais' : l.lang === 'fr' ? 'Français' : 'Inconnue'}</span></div>
-                      <div>Événements enregistrés : <span class="text-slate-200">{l.events}</span></div>
-                      <div>Identifiant complet : <code class="text-slate-300">{l.vid}</code></div>
+                    <div class="grid md:grid-cols-3 gap-4 text-xs text-slate-500 dark:text-slate-400 mb-4">
+                      <div>Langue : <span class="text-slate-700 dark:text-slate-200">{l.lang === 'en' ? 'Anglais' : l.lang === 'fr' ? 'Français' : 'Inconnue'}</span></div>
+                      <div>Événements enregistrés : <span class="text-slate-700 dark:text-slate-200">{l.events}</span></div>
+                      <div>Identifiant complet : <code class="text-slate-600 dark:text-slate-300">{l.vid}</code></div>
                     </div>
-                    <h4 class="text-sm font-bold text-white mb-2">Parcours récent</h4>
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Parcours récent</h4>
                     {#if detailLoading}
                       <p class="text-slate-500 text-sm">Chargement…</p>
                     {:else if detail && detail.vid === l.vid}
                       <ul class="space-y-1.5 max-h-80 overflow-y-auto pr-2">
                         {#each detail.events as e}
                           <li class="flex items-start gap-3 text-sm">
-                            <i class="fa-solid {typeIcons[e.type] ?? 'fa-circle'} text-blue-400 w-4 mt-0.5"></i>
-                            <span class="text-slate-200">{typeLabels[e.type] ?? e.type}
-                              <b class="text-white">{name(e.course)}</b>{#if e.step} <span class="text-slate-400">/ {e.step}</span>{/if}{#if e.network} <span class="text-slate-400">via {nets[e.network] ?? e.network}</span>{/if}</span>
+                            <i class="fa-solid {typeIcons[e.type] ?? 'fa-circle'} text-blue-600 dark:text-blue-400 w-4 mt-0.5"></i>
+                            <span class="text-slate-700 dark:text-slate-200">{typeLabels[e.type] ?? e.type}
+                              <b class="text-slate-900 dark:text-white">{name(e.course)}</b>{#if e.step} <span class="text-slate-500 dark:text-slate-400">/ {e.step}</span>{/if}{#if e.network} <span class="text-slate-500 dark:text-slate-400">via {nets[e.network] ?? e.network}</span>{/if}</span>
                             <span class="ml-auto text-xs text-slate-500 whitespace-nowrap">{date(e.createdAt)}</span>
                           </li>
                         {/each}
