@@ -1,0 +1,95 @@
+<script lang="ts">
+  import { onMount, onDestroy } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { adminPageTitle, adminPageSubtitle, adminRefresh } from '$lib/stores/admin-ui';
+  import type { DashboardData } from '$lib/server/dashboard';
+
+  let data: DashboardData | null = null;
+  let loading = true;
+  let error = '';
+
+  async function load() {
+    loading = true;
+    error = '';
+    try {
+      const res = await fetch('/api/admin/dashboard');
+      if (res.status === 401) {
+        await goto('/admin');
+        return;
+      }
+      if (!res.ok) throw new Error('Failed');
+      data = (await res.json()).data;
+    } catch {
+      error = 'Impossible de charger le tableau de bord';
+    } finally {
+      loading = false;
+    }
+  }
+
+  const date = (iso: string) =>
+    new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const fmt = (n: number) => n.toLocaleString('fr-FR');
+
+  onMount(() => {
+    adminPageTitle.set('Tableau de bord');
+    adminPageSubtitle.set("Vue d'ensemble : visites, messages, formations, articles");
+    adminRefresh.set(load);
+    load();
+  });
+  onDestroy(() => adminRefresh.set(null));
+</script>
+
+<svelte:head>
+  <title>Tableau de bord - Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+</svelte:head>
+
+{#if loading}
+  <div class="flex justify-center py-20 text-slate-400">Chargement…</div>
+{:else if error}
+  <div class="text-center py-16 text-blue-400">{error}</div>
+{:else if data}
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    {#each [
+      { label: "Visites aujourd'hui", value: data.visits.today, sub: `${fmt(data.visits.last7)} sur 7 jours`, icon: 'fa-eye', href: '/admin/visitors' },
+      { label: 'Visiteurs uniques (7 j)', value: data.visits.unique7, sub: 'depuis le site principal', icon: 'fa-users', href: '/admin/visitors' },
+      { label: 'Messages non lus', value: data.messages.unread, sub: `${fmt(data.messages.total)} au total`, icon: 'fa-inbox', href: '/admin/messages' },
+      { label: 'Apprenants actifs (7 j)', value: data.learning.learners7, sub: `${fmt(data.learning.events7)} événements`, icon: 'fa-graduation-cap', href: '/admin/learning' },
+      { label: 'Articles publiés', value: data.articles.published, sub: `${fmt(data.articles.draft)} non publiés`, icon: 'fa-file-lines', href: '/admin/articles' },
+      { label: 'Emails programmés', value: data.emails.total, sub: 'historique complet', icon: 'fa-envelope-open-text', href: '/admin/emails' },
+      ...(data.shop.users !== null ? [{ label: 'Comptes boutique', value: data.shop.users, sub: 'shop.elhoucineqara.com', icon: 'fa-store', href: '/admin/dashboard' }] : [])
+    ] as k}
+      <a href={k.href} class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-blue-500/40 transition block">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs uppercase tracking-wider text-slate-500">{k.label}</span>
+          <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center"><i class="fa-solid {k.icon} text-white text-xs"></i></div>
+        </div>
+        <p class="text-3xl font-bold text-white">{fmt(k.value)}</p>
+        <p class="text-xs text-slate-500 mt-1">{k.sub}</p>
+      </a>
+    {/each}
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-inbox text-blue-400"></i>Derniers messages</h2>
+      <a href="/admin/messages" class="text-sm text-blue-300 hover:text-blue-200">Tout voir</a>
+    </div>
+    {#if data.messages.latest.length === 0}
+      <p class="text-slate-500 text-sm">Aucun message pour le moment</p>
+    {:else}
+      <ul class="divide-y divide-slate-800/80">
+        {#each data.messages.latest as m}
+          <li class="py-3 flex items-start gap-3">
+            <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0 {m.read ? 'bg-slate-700' : 'bg-blue-500'}"></span>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-white">{m.name || 'Sans nom'}</p>
+              <p class="text-sm text-slate-400 truncate">{m.message}</p>
+            </div>
+            <span class="text-xs text-slate-500 whitespace-nowrap">{date(m.createdAt)}</span>
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  </div>
+{/if}

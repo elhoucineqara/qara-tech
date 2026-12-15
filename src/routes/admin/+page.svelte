@@ -17,7 +17,7 @@
       });
 
       if (res.ok) {
-        await goto('/admin/messages');
+        await goto('/admin/dashboard');
       } else {
         error = 'Mot de passe incorrect';
       }
