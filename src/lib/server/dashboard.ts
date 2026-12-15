@@ -8,6 +8,7 @@ export interface DashboardData {
 	articles: { published: number; draft: number };
 	emails: { total: number };
 	shop: { users: number | null };
+	sites: Array<{ key: string; visits7: number; unique7: number }>;
 }
 
 const daysAgo = (n: number) => {
@@ -31,7 +32,7 @@ export async function getDashboard(): Promise<DashboardData> {
 	const today = daysAgo(1);
 	const week = daysAgo(7);
 
-	const [visits, messages, learning, articles, emails, shopUsers] = await Promise.all([
+	const [visits, messages, learning, articles, emails, shopUsers, sites] = await Promise.all([
 		safe({ today: 0, last7: 0, unique7: 0 }, async () => {
 			const col = await getCollection(COLLECTIONS.VISITS);
 			const [t, w, u] = await Promise.all([
@@ -74,8 +75,23 @@ export async function getDashboard(): Promise<DashboardData> {
 			return { published, draft: total - published };
 		}),
 		safe({ total: 0 }, async () => ({ total: await (await getCollection(COLLECTIONS.SCHEDULED_EMAILS)).countDocuments({}) })),
-		safe<number | null>(null, async () => (await getDb()).collection('shop_users').countDocuments({}))
+		safe<number | null>(null, async () => (await getDb()).collection('shop_users').countDocuments({})),
+		safe([] as DashboardData['sites'], async () => {
+			const col = await getCollection(COLLECTIONS.VISITS);
+			const rows = await col
+				.aggregate<{ _id: string; visits: number; ids: string[] }>([
+					{ $match: { createdAt: { $gte: week } } },
+					{ $group: { _id: { $ifNull: ['$site', 'main'] }, visits: { $sum: 1 }, ids: { $addToSet: '$visitorId' } } }
+				])
+				.toArray();
+			const byKey = new Map(rows.map((r) => [r._id, r]));
+			return ['main', 'blog', 'learn', 'shop'].map((key) => ({
+				key,
+				visits7: byKey.get(key)?.visits ?? 0,
+				unique7: byKey.get(key)?.ids.length ?? 0
+			}));
+		})
 	]);
 
-	return { visits, messages, learning, articles, emails, shop: { users: shopUsers } };
+	return { visits, messages, learning, articles, emails, shop: { users: shopUsers }, sites };
 }

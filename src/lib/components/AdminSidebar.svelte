@@ -9,8 +9,15 @@
       title: 'Pilotage',
       links: [
         { href: '/admin/dashboard', label: 'Tableau de bord', icon: 'fa-gauge-high' },
-        { href: '/admin/visitors', label: 'Visiteurs', icon: 'fa-chart-line' },
-        { href: '/admin/learning', label: 'Formations', icon: 'fa-graduation-cap' }
+        { href: '/admin/visitors', label: 'Site principal', icon: 'fa-chart-line' }
+      ]
+    },
+    {
+      title: 'Sous-sites',
+      links: [
+        { href: '/admin/blog', label: 'Blog', icon: 'fa-newspaper' },
+        { href: '/admin/learning', label: 'Formations', icon: 'fa-graduation-cap' },
+        { href: '/admin/shop', label: 'Boutique', icon: 'fa-store' }
       ]
     },
     {

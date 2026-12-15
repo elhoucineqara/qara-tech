@@ -2,10 +2,12 @@
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
   import { adminPageTitle, adminPageSubtitle, adminRefresh } from '$lib/stores/admin-ui';
+  import SiteTraffic from '$lib/components/SiteTraffic.svelte';
   import type { LearnStats, LearnerDetail } from '$lib/server/learn-stats';
 
   let stats: LearnStats | null = null;
   let loading = true;
+  let traffic: SiteTraffic;
   let error = '';
   let openId = '';
   let detail: LearnerDetail | null = null;
@@ -78,7 +80,9 @@
   onMount(() => {
     adminPageTitle.set('Formations');
     adminPageSubtitle.set('Partages, apprenants et cours suivis');
-    adminRefresh.set(load);
+    adminRefresh.set(async () => {
+      await Promise.all([load(), traffic?.reload()]);
+    });
     load();
   });
   onDestroy(() => adminRefresh.set(null));
@@ -253,3 +257,6 @@
     {/if}
   </div>
 {/if}
+
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mt-10 mb-4">Trafic du site de formations</h2>
+<SiteTraffic bind:this={traffic} site="learn" />

@@ -37,6 +37,12 @@
     load();
   });
   onDestroy(() => adminRefresh.set(null));
+  const siteMeta: Record<string, { label: string; icon: string; href: string }> = {
+    main: { label: 'Site principal', icon: 'fa-globe', href: '/admin/visitors' },
+    blog: { label: 'Blog', icon: 'fa-newspaper', href: '/admin/blog' },
+    learn: { label: 'Formations', icon: 'fa-graduation-cap', href: '/admin/learning' },
+    shop: { label: 'Boutique', icon: 'fa-store', href: '/admin/shop' }
+  };
 </script>
 
 <svelte:head>
@@ -57,7 +63,7 @@
       { label: 'Apprenants actifs (7 j)', value: data.learning.learners7, sub: `${fmt(data.learning.events7)} événements`, icon: 'fa-graduation-cap', href: '/admin/learning' },
       { label: 'Articles publiés', value: data.articles.published, sub: `${fmt(data.articles.draft)} non publiés`, icon: 'fa-file-lines', href: '/admin/articles' },
       { label: 'Emails programmés', value: data.emails.total, sub: 'historique complet', icon: 'fa-envelope-open-text', href: '/admin/emails' },
-      ...(data.shop.users !== null ? [{ label: 'Comptes boutique', value: data.shop.users, sub: 'shop.elhoucineqara.com', icon: 'fa-store', href: 'https://shop.elhoucineqara.com' }] : [])
+      ...(data.shop.users !== null ? [{ label: 'Comptes boutique', value: data.shop.users, sub: 'shop.elhoucineqara.com', icon: 'fa-store', href: '/admin/shop' }] : [])
     ] as k}
       <a href={k.href} class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 hover:border-blue-500/40 transition block">
         <div class="flex items-center justify-between mb-3">
@@ -66,6 +72,21 @@
         </div>
         <p class="text-3xl font-bold text-slate-900 dark:text-white">{fmt(k.value)}</p>
         <p class="text-xs text-slate-500 mt-1">{k.sub}</p>
+      </a>
+    {/each}
+  </div>
+
+  <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Trafic par site (7 jours)</h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    {#each data.sites as s}
+      {@const meta = siteMeta[s.key]}
+      <a href={meta.href} class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 hover:border-blue-500/40 transition block">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs uppercase tracking-wider text-slate-500">{meta.label}</span>
+          <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center"><i class="fa-solid {meta.icon} text-white text-xs"></i></div>
+        </div>
+        <p class="text-3xl font-bold text-slate-900 dark:text-white">{fmt(s.visits7)}</p>
+        <p class="text-xs text-slate-500 mt-1">{fmt(s.unique7)} visiteurs uniques</p>
       </a>
     {/each}
   </div>
