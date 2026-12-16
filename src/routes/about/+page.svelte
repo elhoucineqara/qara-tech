@@ -167,7 +167,7 @@
 
           <h1
             style="animation-delay: 0.1s"
-            class="fade-in-up text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
+            class="fade-in-up whitespace-nowrap text-[clamp(1.3rem,6.2vw,2.75rem)] lg:text-[clamp(1.75rem,3.4vw,3.25rem)] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]"
           >
             {$t('about.page.titlePart1')} <span class="text-gradient">{$t('about.page.titlePart2')}</span>
           </h1>
