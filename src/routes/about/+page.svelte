@@ -48,8 +48,8 @@
       date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
       title: { en: 'Systems and AI specialist', fr: 'Spécialiste systèmes et IA' },
       text: {
-        en: 'Enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
-        fr: "Plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
+        en: 'IT systems with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
+        fr: "Systèmes informatiques avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
       }
     },
     {
