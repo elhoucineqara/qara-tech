@@ -124,8 +124,8 @@
   <meta
     name="description"
     content={$currentLang === 'fr'
-      ? "El Houcine QARA, ingénieur logiciel : parcours, services (applications web, e-learning, CRM, IA, e-commerce), projets réalisés et contact."
-      : 'El Houcine QARA, software engineer: background, services (web apps, e-learning, CRM, AI, e-commerce), delivered projects and contact.'}
+      ? "El Houcine QARA, systèmes et IA : parcours, services (applications web, e-learning, CRM, IA, e-commerce), projets réalisés et contact."
+      : 'El Houcine QARA, systems and AI: background, services (web apps, e-learning, CRM, AI, e-commerce), delivered projects and contact.'}
   />
   <link rel="alternate" hreflang="en" href={`${SITE_URL}/about`} />
   <link rel="alternate" hreflang="fr" href={`${SITE_URL}/fr/about`} />
