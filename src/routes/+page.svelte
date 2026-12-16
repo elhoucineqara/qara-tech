@@ -13,8 +13,8 @@
     servicesBadge: { en: 'Services', fr: 'Services' },
     servicesTitle: { en: 'What I can build for you', fr: 'Ce que je peux réaliser pour vous' },
     servicesSub: {
-      en: 'Seven services, one developer, from the first call to long-term support.',
-      fr: "Sept services, un seul développeur, du premier échange au support à long terme."
+      en: 'Seven services, one point of contact, from the first call to long-term support.',
+      fr: "Sept services, un seul interlocuteur, du premier échange au support à long terme."
     },
     learn: { en: 'Details', fr: 'Détails' },
     whyTitle: { en: 'Why work with me', fr: 'Pourquoi travailler avec moi' },
