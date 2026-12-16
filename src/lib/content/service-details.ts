@@ -60,7 +60,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 			fr: ['Nombre de rôles d’utilisateurs et de permissions', 'Intégrations avec d’autres outils (paiement, e-mail, comptabilité)', 'Volume et reprise des données existantes', 'Rapports, exports et tableaux de bord demandés']
 		},
 		faq: [
-			{ q: T('Do I own the source code?', 'Le code source m’appartient-il ?'), a: T('Yes. The code, the database and the documentation are handed over to you at delivery, so another developer can take over at any time.', 'Oui. Le code, la base de données et la documentation vous sont remis à la livraison, pour qu’un autre développeur puisse reprendre à tout moment.') },
+			{ q: T('Do I own the source code?', 'Le code source m’appartient-il ?'), a: T('Yes. The code, the database and the documentation are handed over to you at delivery, so another provider can take over at any time.', 'Oui. Le code, la base de données et la documentation vous sont remis à la livraison, pour qu’un autre prestataire puisse reprendre à tout moment.') },
 			{ q: T('Can the application grow later?', 'L’application pourra-t-elle évoluer ?'), a: T('That is the point of starting with a focused first version. New modules are added on the same foundation, without rebuilding what already works.', 'C’est tout l’intérêt de commencer par une première version ciblée. De nouveaux modules s’ajoutent sur la même base, sans refaire ce qui fonctionne déjà.') },
 			{ q: T('How do you handle security?', 'Comment gérez-vous la sécurité ?'), a: T('Role-based access, hashed passwords, validated inputs, HTTPS everywhere and regular backups. The checks are listed in the handover document.', 'Accès par rôles, mots de passe hachés, saisies validées, HTTPS partout et sauvegardes régulières. Les contrôles sont listés dans le document de remise.') },
 			{ q: T('What do you need from me to start?', 'De quoi avez-vous besoin pour commencer ?'), a: T('A person who knows the process well and can answer questions during the workshop, plus examples of the documents or spreadsheets you use today.', 'Une personne qui connaît bien le processus et peut répondre aux questions pendant l’atelier, ainsi que des exemples des documents ou tableurs utilisés aujourd’hui.') }
@@ -211,13 +211,13 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 				'Visitors leave within seconds, often because pages load slowly on mobile.',
 				'You are not found on Google for your own business name or services.',
 				'Orders arrive by message and are tracked by hand.',
-				'You cannot update prices, photos or text without asking a developer.'
+				'You cannot update prices, photos or text without calling in a specialist.'
 			],
 			fr: [
 				'Les visiteurs repartent en quelques secondes, souvent parce que les pages se chargent lentement sur mobile.',
 				'On ne vous trouve pas sur Google pour le nom de votre entreprise ou vos services.',
 				'Les commandes arrivent par message et sont suivies à la main.',
-				'Vous ne pouvez pas modifier prix, photos ou textes sans solliciter un développeur.'
+				'Vous ne pouvez pas modifier prix, photos ou textes sans faire appel à un prestataire.'
 			]
 		},
 		examplesTitle: T('Typical projects', 'Projets types'),
@@ -230,11 +230,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 		approach: {
 			en: [
 				'Speed and clarity come first. Pages are light, text is real and readable, and each page has one clear next step for the visitor. Titles, descriptions, structured data and a sitemap are set up properly from the start, because they are far cheaper to do at build time than to fix later.',
-				'For shops, I keep the checkout short and use trusted payment providers, so card details never touch your server. You get an admin area designed for someone who is not a developer, and a short guide for day-to-day tasks.'
+				'For shops, I keep the checkout short and use trusted payment providers, so card details never touch your server. You get an admin area designed for someone with no technical background, and a short guide for day-to-day tasks.'
 			],
 			fr: [
 				'La vitesse et la clarté passent en premier. Les pages sont légères, le texte est réel et lisible, et chaque page propose une seule suite évidente au visiteur. Titres, descriptions, données structurées et sitemap sont mis en place dès le départ, car c’est bien moins cher à la construction qu’en correction.',
-				'Pour les boutiques, je garde un paiement court et j’utilise des prestataires de confiance, de sorte que les données de carte ne passent jamais par votre serveur. Vous disposez d’un espace d’administration pensé pour quelqu’un qui n’est pas développeur, avec un court guide pour les tâches courantes.'
+				'Pour les boutiques, je garde un paiement court et j’utilise des prestataires de confiance, de sorte que les données de carte ne passent jamais par votre serveur. Vous disposez d’un espace d’administration pensé pour quelqu’un sans compétences techniques, avec un court guide pour les tâches courantes.'
 			]
 		},
 		timelineTitle: T('Timeline and what drives the price', 'Délais et facteurs de prix'),
@@ -291,7 +291,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 		},
 		faq: [
 			{ q: T('Android, iOS or both?', 'Android, iOS ou les deux ?'), a: T('Both, in most cases, from one codebase. We can start with the platform most of your users have and add the other later.', 'Les deux, dans la plupart des cas, à partir d’un seul code. Nous pouvons commencer par la plateforme qu’utilisent la plupart de vos utilisateurs et ajouter l’autre ensuite.') },
-			{ q: T('Who pays the store accounts?', 'Qui paie les comptes des stores ?'), a: T('The developer accounts are in your name and at your cost, which keeps you the owner of the app. I guide you through creating them.', 'Les comptes développeur sont à votre nom et à votre charge, ce qui vous garde propriétaire de l’application. Je vous guide pour les créer.') },
+			{ q: T('Who pays the store accounts?', 'Qui paie les comptes des stores ?'), a: T('The Apple and Google store accounts are in your name and at your cost, which keeps you the owner of the app. I guide you through creating them.', 'Les comptes Apple et Google pour les stores sont à votre nom et à votre charge, ce qui vous garde propriétaire de l’application. Je vous guide pour les créer.') },
 			{ q: T('How long does store approval take?', 'Combien de temps dure la validation par les stores ?'), a: T('Usually from a day to about a week, and sometimes a correction is requested. I plan for that in the schedule.', 'Généralement d’un jour à environ une semaine, avec parfois une correction demandée. Je le prévois dans le planning.') },
 			{ q: T('Can the app work without internet?', 'L’application peut-elle fonctionner sans Internet ?'), a: T('Yes, for the parts that need it. Data is stored on the phone and synchronised when the connection returns.', 'Oui, pour les parties qui en ont besoin. Les données sont stockées sur le téléphone et synchronisées au retour de la connexion.') }
 		]
