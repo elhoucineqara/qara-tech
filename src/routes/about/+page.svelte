@@ -157,11 +157,11 @@
       <div class="lg:col-span-2 flex justify-center">
         <div class="fade-in-up flex flex-col items-center gap-4">
           <img
-            src="/images/el-houcine-qara.jpg"
+            src="/images/el-houcine-qara.webp"
             alt="El Houcine QARA"
             width="320"
             height="320"
-            class="w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-2xl"
+            class="w-64 h-64 sm:w-80 sm:h-80 object-contain object-bottom" style="-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent)"
           />
           <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
             <span class="w-2 h-2 rounded-full bg-blue-500"></span>

@@ -200,7 +200,7 @@
 <section class="section">
   <div class="container grid md:grid-cols-3 gap-10 items-center">
     <div class="flex justify-center">
-      <img src="/images/el-houcine-qara.jpg" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl object-cover" />
+      <img src="/images/el-houcine-qara.webp" alt="El Houcine QARA" width="220" height="220" loading="lazy" class="w-44 h-44 sm:w-52 sm:h-52 object-contain object-bottom" style="-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent)" />
     </div>
     <div class="md:col-span-2">
       <p class="eyebrow">{ui.aboutBadge[$currentLang]}</p>
