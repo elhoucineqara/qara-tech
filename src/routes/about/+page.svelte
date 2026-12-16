@@ -270,7 +270,7 @@
 </section>
 
 <!-- Section navigation -->
-<div class="sticky top-[4.5rem] z-30 border-y border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="border-y border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
   <nav class="container flex gap-2 overflow-x-auto py-2.5" aria-label={secUi.nav[$currentLang]}>
     {#each sectionLinks as l}
       <a href={`#${l.id}`} class="shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition">
