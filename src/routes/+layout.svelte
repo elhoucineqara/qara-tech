@@ -46,6 +46,8 @@
     { href: SHOP_URL, label: $t('nav.shop') }
   ];
 
+  const siteIcons = ['fa-pen-nib', 'fa-graduation-cap', 'fa-bag-shopping'];
+
   const featuredLinks = [
     { href: 'http://harx.ai/', label: 'HARX · Contact Center' },
     { href: 'https://learn.qaranetwork.com/', label: 'Dar Al-Ilm · LMS' }
@@ -107,61 +109,50 @@
 
     <div class="container relative py-14">
       <div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <!-- Brand -->
-          <div class="lg:col-span-1">
-            <a href="/" class="flex items-center gap-3 mb-4 group">
-              <div class="relative">
-                <div
-                  class="w-16 h-16 p-1 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70
-                         group-hover:scale-105 transition-transform duration-300"
-                >
-                  <img
-                    src="/images/logo-header.png"
-                    alt="El Houcine QARA"
-                    width="64"
-                    height="64"
-                    class="w-full h-full object-contain"
-                  />
-                </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-12">
+          <!-- Brand + socials -->
+          <div class="lg:col-span-4">
+            <a href="/" class="flex items-center gap-3 mb-5 group">
+              <div class="w-16 h-16 p-1 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 group-hover:scale-105 transition-transform duration-300">
+                <img src="/images/logo-header.png" alt="El Houcine QARA" width="64" height="64" class="w-full h-full object-contain" />
               </div>
               <div>
-                <div class="text-sm text-slate-600 dark:text-slate-300 font-medium max-w-[11rem] leading-snug">{$t('header.tagline')}</div>
+                <div class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">El Houcine <span class="text-blue-600 dark:text-blue-400">QARA</span></div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-medium">{$t('header.tagline')}</div>
               </div>
             </a>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm">
               {$t('footer.tagline')}
             </p>
-            <div class="mt-4 inline-flex items-center gap-2 badge-glass">
+            <div class="mt-5 inline-flex items-center gap-2 badge-glass">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
               <span>{$t('footer.available')}</span>
+            </div>
+            <div class="mt-6 flex items-center gap-2">
+              {#each socials as s}
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.label}
+                  aria-label={s.label}
+                  class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700
+                         flex items-center justify-center text-slate-500 dark:text-slate-400 {s.color}
+                         hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                >
+                  <i class="{s.icon}"></i>
+                </a>
+              {/each}
             </div>
           </div>
 
           <!-- Quick links -->
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wider">{$t('footer.navigate')}</h3>
-            <ul class="space-y-2.5">
+          <div class="lg:col-span-2">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-5 text-sm uppercase tracking-wider">{$t('footer.navigate')}</h3>
+            <ul class="space-y-3">
               {#each quickLinks as link}
                 <li>
-                  <a
-                    href={link.href}
-                    class="group inline-flex items-center text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
-                  >
-                    <span class="w-0 group-hover:w-3 h-px bg-blue-500 transition-all duration-300 mr-0 group-hover:mr-2"></span>
-                    {link.label}
-                  </a>
-                </li>
-              {/each}
-            </ul>
-            <h3 class="font-bold text-slate-900 dark:text-white mt-6 mb-4 text-sm uppercase tracking-wider">{$t('footer.mySites')}</h3>
-            <ul class="space-y-2.5">
-              {#each siteLinks as link}
-                <li>
-                  <a
-                    href={link.href}
-                    class="group inline-flex items-center text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
-                  >
+                  <a href={link.href} class="group inline-flex items-center text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
                     <span class="w-0 group-hover:w-3 h-px bg-blue-500 transition-all duration-300 mr-0 group-hover:mr-2"></span>
                     {link.label}
                   </a>
@@ -170,18 +161,30 @@
             </ul>
           </div>
 
-          <!-- Featured projects -->
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wider">{$t('footer.liveProjects')}</h3>
+          <!-- My sites + live projects -->
+          <div class="lg:col-span-3">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-5 text-sm uppercase tracking-wider">{$t('footer.mySites')}</h3>
             <ul class="space-y-2.5">
-              {#each featuredLinks as link}
+              {#each siteLinks as link, i}
                 <li>
                   <a
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
+                    class="group flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/60 dark:bg-slate-800/40 px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400 hover:bg-blue-50/60 dark:hover:bg-blue-500/10 transition"
                   >
+                    <span class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm">
+                      <i class="fa-solid {siteIcons[i] || 'fa-globe'}"></i>
+                    </span>
+                    <span class="flex-1">{link.label}</span>
+                    <i class="fa-solid fa-arrow-right text-xs opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition"></i>
+                  </a>
+                </li>
+              {/each}
+            </ul>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-7 mb-4 text-sm uppercase tracking-wider">{$t('footer.liveProjects')}</h3>
+            <ul class="space-y-2.5">
+              {#each featuredLinks as link}
+                <li>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
                     {link.label}
                   </a>
@@ -190,39 +193,27 @@
             </ul>
           </div>
 
-          <!-- Contact + socials -->
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white mb-4 text-sm uppercase tracking-wider">{$t('footer.getInTouch')}</h3>
-            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-envelope mt-1 text-blue-500"></i>
-                <a href="mailto:elhoucineqara114@gmail.com" class="hover:text-blue-600 dark:hover:text-blue-400 transition break-all">
-                  elhoucineqara114@gmail.com
+          <!-- Contact -->
+          <div class="lg:col-span-3">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-5 text-sm uppercase tracking-wider">{$t('footer.getInTouch')}</h3>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li>
+                <a href="mailto:elhoucineqara114@gmail.com" class="group flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                  <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+                  <span class="break-all">elhoucineqara114@gmail.com</span>
                 </a>
               </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-phone mt-1 text-blue-500"></i>
-                <a href="tel:+212637446431" class="hover:text-blue-600 dark:hover:text-blue-400 transition">
-                  +212 637 446 431
+              <li>
+                <a href="tel:+212637446431" class="group flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                  <span class="w-9 h-9 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i class="fa-solid fa-phone"></i></span>
+                  <span>+212 637 446 431</span>
                 </a>
               </li>
             </ul>
-
-            <div class="mt-5 flex items-center gap-2">
-              {#each socials as s}
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.label}
-                  class="w-10 h-10 rounded-xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/80
-                         flex items-center justify-center text-slate-500 dark:text-slate-400 {s.color}
-                         hover:scale-110 hover:shadow-md transition-all duration-300"
-                >
-                  <i class="{s.icon}"></i>
-                </a>
-              {/each}
-            </div>
+            <a href="/contact" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 shadow-lg shadow-blue-600/25 transition">
+              {$t('common.hireMe')}
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
           </div>
         </div>
 
