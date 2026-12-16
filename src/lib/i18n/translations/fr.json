@@ -292,7 +292,7 @@
     "titleHighlight": "professionnelle",
     "subtitle": "Plus de 2 ans d'expérience à construire des solutions innovantes pour des clients d'entreprise.",
     "cta": {
-      "title": "À la recherche d'un développeur expérimenté ?",
+      "title": "À la recherche d'un profil expérimenté ?",
       "subtitle": "Je suis actuellement ouvert aux nouvelles opportunités - CDI, CDD ou freelance."
     },
     "items": {
@@ -390,7 +390,7 @@
     },
     "certs": {
       "laravel": { "title": "Expert Laravel", "sub": "Maîtrise du framework", "desc": "Backend avancé, API RESTful et microservices" },
-      "react": { "title": "Développeur React", "sub": "Excellence frontend", "desc": "React, Redux, Hooks et patterns frontend modernes" },
+      "react": { "title": "Spécialiste React", "sub": "Excellence frontend", "desc": "React, Redux, Hooks et patterns frontend modernes" },
       "node": { "title": "Expert Node.js", "sub": "Pro côté serveur", "desc": "Backend scalable avec Node, Express et temps réel" },
       "db": { "title": "Conception BDD", "sub": "Architecte de données", "desc": "MySQL, MongoDB, PostgreSQL, Redis - conception optimisée" },
       "cloud": { "title": "Cloud Computing", "sub": "AWS & Azure", "desc": "Déploiement cloud, scalabilité et pratiques DevOps" },

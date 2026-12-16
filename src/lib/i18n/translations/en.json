@@ -292,7 +292,7 @@
     "titleHighlight": "Experience",
     "subtitle": "2+ years of experience building innovative solutions for enterprise clients.",
     "cta": {
-      "title": "Looking for an experienced developer?",
+      "title": "Looking for an experienced professional?",
       "subtitle": "I'm currently open to new opportunities - full-time, contract or freelance."
     },
     "items": {
@@ -390,7 +390,7 @@
     },
     "certs": {
       "laravel": { "title": "Laravel Expert", "sub": "Framework Mastery", "desc": "Advanced backend dev, RESTful APIs and microservices" },
-      "react": { "title": "React Developer", "sub": "Frontend Excellence", "desc": "React, Redux, Hooks and modern frontend patterns" },
+      "react": { "title": "React Specialist", "sub": "Frontend Excellence", "desc": "React, Redux, Hooks and modern frontend patterns" },
       "node": { "title": "Node.js Expert", "sub": "Server-Side Pro", "desc": "Scalable backend with Node, Express and real-time comms" },
       "db": { "title": "Database Design", "sub": "Data Architect", "desc": "MySQL, MongoDB, PostgreSQL, Redis - optimized design" },
       "cloud": { "title": "Cloud Computing", "sub": "AWS & Azure", "desc": "Cloud deployment, scalability and DevOps practices" },
