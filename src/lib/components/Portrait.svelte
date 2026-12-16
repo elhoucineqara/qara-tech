@@ -8,39 +8,31 @@
   export let loading: 'lazy' | 'eager' = 'eager';
 
   let el: HTMLDivElement;
-  let nx = 0; // cursor position relative to the portrait, -1 (left) to 1 (right)
+  let nx = 0; // cursor position inside the portrait, -1 (left) to 1 (right)
   let ny = 0;
   let enabled = false;
-  let frame = 0;
 
   onMount(() => {
-    // Hover-capable pointers only, and respect the reduced-motion setting.
+    // Mouse-like pointers only, and respect the reduced-motion setting.
     enabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return () => cancelAnimationFrame(frame);
   });
 
+  /** Only reacts while the cursor is over the portrait itself. */
   function move(e: PointerEvent) {
     if (!enabled || !el || e.pointerType === 'touch') return;
-    const { clientX, clientY } = e;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      nx = Math.max(-1, Math.min(1, (clientX - cx) / (window.innerWidth / 2)));
-      ny = Math.max(-1, Math.min(1, (clientY - cy) / (window.innerHeight / 2)));
-    });
+    const r = el.getBoundingClientRect();
+    nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+    ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
   }
 
+  /** Cursor left the portrait: everything goes back to its resting position. */
   function reset() {
     nx = 0;
     ny = 0;
   }
 </script>
 
-<svelte:window on:pointermove={move} on:blur={reset} on:pointerout={(e) => !e.relatedTarget && reset()} />
-
-<div class="relative {size}" style="perspective: 900px">
+<div class="relative {size}" style="perspective: 900px" on:pointermove={move} on:pointerleave={reset} on:pointercancel={reset}>
   <div
     bind:this={el}
     class="relative w-full h-full ease-out"
