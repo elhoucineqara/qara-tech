@@ -189,6 +189,17 @@
       <div class="lg:col-span-2 flex justify-center">
         <div class="fade-in-up flex flex-col items-center gap-4">
           <Portrait />
+          <div class="mt-8 text-center">
+            <p class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+              <span class="text-slate-900 dark:text-white">El Houcine</span>
+              <span class="bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">QARA</span>
+            </p>
+            <div class="mt-3 flex items-center justify-center gap-2" aria-hidden="true">
+              <span class="h-px w-8 bg-gradient-to-r from-transparent to-blue-500/60"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              <span class="h-px w-8 bg-gradient-to-l from-transparent to-blue-500/60"></span>
+            </div>
+          </div>
         </div>
       </div>
 
