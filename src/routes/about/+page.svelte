@@ -47,23 +47,54 @@
   const experience = [
     {
       date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
-      title: { en: 'Systems and AI specialist', fr: 'Spécialiste systèmes et IA' },
+      title: { en: 'Systems and AI specialist - HARX Contact Center', fr: 'Spécialiste systèmes et IA - HARX Contact Center' },
       text: {
-        en: 'IT systems with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
-        fr: "Systèmes informatiques avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
+        en: 'Cloud contact-center platform: real-time calls (WebRTC, VoIP, ACD), CRM integrations (Zoho, Google), AI call and sentiment analysis with OpenAI, React admin dashboard. Stack: Laravel, React, Svelte, Node.js, MySQL, MongoDB.',
+        fr: "Plateforme de centre de contact cloud : appels temps réel (WebRTC, VoIP, ACD), intégrations CRM (Zoho, Google), analyse d'appels et de sentiment par OpenAI, tableau de bord React. Stack : Laravel, React, Svelte, Node.js, MySQL, MongoDB."
       }
     },
     {
       date: { en: 'Feb - Oct 2024', fr: 'Fév. - oct. 2024' },
-      title: { en: 'Intern, web systems', fr: 'Stagiaire, systèmes web' },
-      text: { en: 'Laravel, Svelte, Node.js, MySQL and MongoDB.', fr: 'Laravel, Svelte, Node.js, MySQL et MongoDB.' }
+      title: { en: 'Web platforms - Dar Al-Ilm LMS', fr: 'Plateformes web - LMS Dar Al-Ilm' },
+      text: {
+        en: 'Multi-company learning management system: courses with video lessons, assessments and certifications, role-based access, progress dashboards and learner reporting.',
+        fr: "Learning Management System multi-entreprises : cours avec leçons vidéo, évaluations et certifications, accès par rôles, tableaux de bord de progression et reporting des apprenants."
+      }
+    },
+    {
+      date: { en: 'Mar - Apr 2023', fr: 'Mars - avr. 2023' },
+      title: { en: 'Systems - HR automation project', fr: 'Systèmes - projet d’automatisation RH' },
+      text: {
+        en: 'HR system automating onboarding, leave approval workflows, payroll calculation and performance reviews.',
+        fr: "Système RH automatisant l'onboarding, les demandes et approbations de congés, le calcul de la paie et l'évaluation des performances."
+      }
     }
   ];
   const education = [
     {
-      date: '2026',
+      date: '2025 - 2026',
       title: { en: 'Master’s degree in Digital Transformation of Educational Processes and Skills Engineering', fr: 'Master en Transformation Numérique des Processus Éducatifs et Ingénierie des Compétences' },
-      text: { en: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). Graduate.', fr: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique). Lauréat.' }
+      text: { en: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique), Hassan II University of Casablanca.', fr: 'ENSET Mohammedia (École Normale Supérieure de l’Enseignement Technique), Université Hassan II de Casablanca.' }
+    },
+    {
+      date: '2023 - 2024',
+      title: { en: 'Professional bachelor’s degree in Computer Systems Engineering and Web Technologies', fr: 'Licence professionnelle en Ingénierie des Systèmes Informatiques et Technologies Web' },
+      text: { en: 'EST Sidi Bennour (École Supérieure de Technologie), Chouaib Doukkali University, El Jadida.', fr: 'EST Sidi Bennour (École Supérieure de Technologie), Université Chouaib Doukkali, El Jadida.' }
+    },
+    {
+      date: '2021 - 2023',
+      title: { en: 'Specialised technician diploma in Digital Development, Web Full Stack', fr: 'Diplôme de technicien spécialisé en Développement Digital, option Web Full Stack' },
+      text: { en: 'OFPPT, ISTA Taourirt (Institut Spécialisé de Technologie Appliquée).', fr: 'OFPPT, ISTA Taourirt (Institut Spécialisé de Technologie Appliquée).' }
+    },
+    {
+      date: '2019 - 2020',
+      title: { en: 'Fundamental bachelor’s degree in Physical Sciences, option Electronics', fr: 'Licence fondamentale en Sciences de la Matière Physique, option Électronique' },
+      text: { en: 'Faculty of Sciences Aïn Chock, Hassan II University of Casablanca.', fr: 'Faculté des Sciences Aïn Chock, Université Hassan II de Casablanca.' }
+    },
+    {
+      date: '2015 - 2016',
+      title: { en: 'Baccalaureate in Physical Sciences', fr: 'Baccalauréat Sciences Physiques' },
+      text: { en: 'Lycée Ibn Khaldoun, Bouknika.', fr: 'Lycée Ibn Khaldoun, Bouknika.' }
     }
   ];
 

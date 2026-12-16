@@ -393,6 +393,9 @@ export const about = {
 		{ group: { en: 'Front-end', fr: 'Front-end' }, items: ['SvelteKit', 'React', 'Angular', 'TypeScript', 'TailwindCSS'] },
 		{ group: { en: 'Data', fr: 'Données' }, items: ['MySQL', 'MongoDB', 'Oracle'] },
 		{ group: { en: 'Mobile', fr: 'Mobile' }, items: ['Ionic + React', 'Android Studio'] },
+		{ group: { en: 'AI & automation', fr: 'IA et automatisation' }, items: ['OpenAI API', 'AI agents (agentic)', 'Prompt engineering', 'Sentiment analysis', 'AI automation'] },
+		{ group: { en: 'Integrations & real time', fr: 'Intégrations et temps réel' }, items: ['Zoho CRM', 'Google APIs', 'WebRTC', 'VoIP', 'WebSockets'] },
+		{ group: { en: 'E-learning & digital pedagogy', fr: 'E-learning et pédagogie digitale' }, items: ['Adobe Captivate', 'SCORM 1.2 / 2004', 'LMS (Moodle)', 'Learning path design'] },
 		{ group: { en: 'Tools & method', fr: 'Outils et méthode' }, items: ['Git / GitLab', 'JIRA', 'Figma', 'Scrum', 'UML'] }
 	] as { group: L; items: string[] }[]
 };
