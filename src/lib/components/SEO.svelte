@@ -65,7 +65,7 @@
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'El Houcine QARA',
-      alternateName: ['El Houcine QARA Portfolio', 'QARA'],
+      alternateName: ['El Houcine QARA Portfolio', 'QARA', 'elhoucineqara.com'],
       url: `${SITE_URL}/`
     })}</script>`}
   {/if}
