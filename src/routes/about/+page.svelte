@@ -158,10 +158,6 @@
       <div class="lg:col-span-2 flex justify-center">
         <div class="fade-in-up flex flex-col items-center gap-4">
           <Portrait />
-          <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 shadow-sm backdrop-blur">
-            <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
-            {$t('about.page.openToWork')}
-          </div>
         </div>
       </div>
 
