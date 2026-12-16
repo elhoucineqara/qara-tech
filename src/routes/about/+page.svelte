@@ -46,7 +46,7 @@
   const experience = [
     {
       date: { en: 'Feb 2024 - present', fr: 'Fév. 2024 - aujourd’hui' },
-      title: { en: 'Web developer', fr: 'Développeur web' },
+      title: { en: 'Systems and AI specialist', fr: 'Spécialiste systèmes et IA' },
       text: {
         en: 'Enterprise platforms with Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, Google APIs and Zoho CRM.',
         fr: "Plateformes d'entreprise avec Laravel, React, Svelte, Node.js, MySQL, MongoDB, OpenAI, API Google et Zoho CRM."
@@ -54,7 +54,7 @@
     },
     {
       date: { en: 'Feb - Oct 2024', fr: 'Fév. - oct. 2024' },
-      title: { en: 'Web developer intern', fr: 'Stagiaire développeur web' },
+      title: { en: 'Intern, web systems', fr: 'Stagiaire, systèmes web' },
       text: { en: 'Laravel, Svelte, Node.js, MySQL and MongoDB.', fr: 'Laravel, Svelte, Node.js, MySQL et MongoDB.' }
     }
   ];
