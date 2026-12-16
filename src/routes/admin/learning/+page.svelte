@@ -48,6 +48,16 @@
     }
   }
 
+  async function removeLearner(vid: string) {
+    if (!confirm('Supprimer définitivement toutes les données de cet apprenant ? Cette action est irréversible.')) return;
+    const res = await fetch(`/api/admin/learning/${vid}`, { method: 'DELETE' });
+    if (res.status === 401) return void (await goto('/admin'));
+    if (!res.ok) return void alert('Suppression impossible');
+    openId = '';
+    detail = null;
+    await load();
+  }
+
   const names: Record<string, string> = { python: 'Python', javascript: 'JavaScript', django: 'Django' };
   const nets: Record<string, string> = { whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', copy: 'Lien copié' };
   const name = (c: string) => names[c] ?? c;
@@ -98,6 +108,7 @@
 {:else if error}
   <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
 {:else if stats}
+  <div class="flex justify-end mb-4"><a href="/admin/learning/formations" class="px-3 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-pen-to-square mr-1.5"></i>Gérer les formations</a></div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {#each [
       { label: 'Apprenants', value: stats.totals.learners, icon: 'fa-users' },
@@ -130,7 +141,7 @@
           <tbody>
             {#each stats.courses as c}
               <tr class="border-b border-slate-200 dark:border-slate-800/80 last:border-0 text-slate-700 dark:text-slate-200">
-                <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">{name(c.course)}</td>
+                <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white"><a href="/admin/learning/courses/{c.course}" class="hover:text-blue-600 dark:hover:text-blue-400">{name(c.course)} <i class="fa-solid fa-chart-column text-[10px] text-slate-400"></i></a></td>
                 <td class="py-3 pr-4">{c.views}</td>
                 <td class="py-3 pr-4">{c.learners}</td>
                 <td class="py-3 pr-4">{c.completions}</td>
@@ -229,7 +240,10 @@
                       <div>Événements enregistrés : <span class="text-slate-700 dark:text-slate-200">{l.events}</span></div>
                       <div>Identifiant complet : <code class="text-slate-600 dark:text-slate-300">{l.vid}</code></div>
                     </div>
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Parcours récent</h4>
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="text-sm font-bold text-slate-900 dark:text-white">Parcours récent</h4>
+                      <button class="text-xs px-3 py-1.5 rounded-lg border border-red-300 dark:border-red-500/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10" on:click|stopPropagation={() => removeLearner(l.vid)}><i class="fa-solid fa-trash mr-1"></i>Supprimer cet apprenant</button>
+                    </div>
                     {#if detailLoading}
                       <p class="text-slate-500 text-sm">Chargement…</p>
                     {:else if detail && detail.vid === l.vid}
