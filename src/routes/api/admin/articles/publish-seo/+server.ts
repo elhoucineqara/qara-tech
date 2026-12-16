@@ -15,7 +15,12 @@ export const POST: RequestHandler = async ({ cookies }) => {
 	try {
 		const collection = await getCollection(COLLECTIONS.BLOG_POSTS);
 		const published: string[] = [];
+		// Articles saved from the admin editor are the owner's own wording: never overwrite them.
+		const edited = new Set(
+			(await collection.find({ manualEdit: true }, { projection: { slug: 1 } }).toArray()).map((p) => p.slug as string)
+		);
 		for (const article of articles as any[]) {
+			if (edited.has(article.slug)) continue;
 			await collection.updateOne(
 				{ slug: article.slug },
 				{
