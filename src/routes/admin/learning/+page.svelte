@@ -108,6 +108,7 @@
 {:else if error}
   <div class="text-center py-16 text-blue-600 dark:text-blue-400">{error}</div>
 {:else if stats}
+  <div class="flex justify-end mb-4"><a href="/admin/learning/formations" class="px-3 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-pen-to-square mr-1.5"></i>Gérer les formations</a></div>
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     {#each [
       { label: 'Apprenants', value: stats.totals.learners, icon: 'fa-users' },
