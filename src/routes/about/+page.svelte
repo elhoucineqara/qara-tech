@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Portrait from '$lib/components/Portrait.svelte';
   import { reveal } from '$lib/actions/motion';
   import { t } from '$lib/i18n/i18n';
   import { currentLang } from '$lib/i18n/i18n';
@@ -156,15 +157,9 @@
       <!-- Avatar -->
       <div class="lg:col-span-2 flex justify-center">
         <div class="fade-in-up flex flex-col items-center gap-4">
-          <img
-            src="/images/el-houcine-qara.webp"
-            alt="El Houcine QARA"
-            width="320"
-            height="320"
-            class="w-64 h-64 sm:w-80 sm:h-80 object-contain object-bottom" style="-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent)"
-          />
-          <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <Portrait />
+          <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 shadow-sm backdrop-blur">
+            <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
             {$t('about.page.openToWork')}
           </div>
         </div>
