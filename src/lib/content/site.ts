@@ -29,8 +29,8 @@ export const services: Service[] = [
 			fr: 'Back-offices, portails clients et plateformes métier construits autour de votre activité.'
 		},
 		description: {
-			en: 'When spreadsheets and off-the-shelf tools stop fitting the way your company works, a custom web application removes the manual work. I design and build the full product: database, secure back-end, and a fast, clear interface. You get a maintainable codebase you own, documented so another developer can take over at any time.',
-			fr: "Quand les tableurs et les outils génériques ne collent plus à votre façon de travailler, une application web sur mesure supprime le travail manuel. Je conçois et développe le produit complet : base de données, back-end sécurisé et interface rapide et claire. Vous obtenez un code maintenable dont vous êtes propriétaire, documenté pour qu'un autre développeur puisse reprendre à tout moment."
+			en: 'When spreadsheets and off-the-shelf tools stop fitting the way your company works, a custom web application removes the manual work. I design and build the full product: database, secure back-end, and a fast, clear interface. You get a maintainable codebase you own, documented so another provider can take over at any time.',
+			fr: "Quand les tableurs et les outils génériques ne collent plus à votre façon de travailler, une application web sur mesure supprime le travail manuel. Je conçois et développe le produit complet : base de données, back-end sécurisé et interface rapide et claire. Vous obtenez un code maintenable dont vous êtes propriétaire, documenté pour qu'un autre prestataire puisse reprendre à tout moment."
 		},
 		deliverables: {
 			en: [
@@ -239,8 +239,8 @@ export const services: Service[] = [
 			fr: 'Reprise, sécurisation et optimisation d’une application existante.'
 		},
 		description: {
-			en: 'Already have software that is slow, fragile or abandoned by its previous developer? I audit the code, database and hosting, fix security issues, optimise slow queries and set up monitoring and backups. You receive a clear report of what was found and what was done.',
-			fr: "Vous avez un logiciel lent, fragile ou abandonné par son précédent développeur ? J'audite le code, la base de données et l'hébergement, corrige les failles de sécurité, optimise les requêtes lentes et mets en place surveillance et sauvegardes. Vous recevez un rapport clair de ce qui a été trouvé et corrigé."
+			en: 'Already have software that is slow, fragile or abandoned by its previous provider? I audit the code, database and hosting, fix security issues, optimise slow queries and set up monitoring and backups. You receive a clear report of what was found and what was done.',
+			fr: "Vous avez un logiciel lent, fragile ou abandonné par son précédent prestataire ? J'audite le code, la base de données et l'hébergement, corrige les failles de sécurité, optimise les requêtes lentes et mets en place surveillance et sauvegardes. Vous recevez un rapport clair de ce qui a été trouvé et corrigé."
 		},
 		deliverables: {
 			en: [
