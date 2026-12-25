@@ -280,7 +280,7 @@
                   </div>
                   <div class="presenter-info">
                     <p class="presenter-name">EL HOUCINE QARA</p>
-                    <div class="presenter-role">Senior Software Engineer</div>
+                    <div class="presenter-role">IT Systems &amp; AI Specialist</div>
                     <div class="date">May 15, 2025</div>
                   </div>
                 </div>
