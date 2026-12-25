@@ -78,8 +78,8 @@
 
 <SEO
   title="IT Services & Custom Software Development - El Houcine QARA"
-  description="Custom web applications, e-learning platforms, CRM integrations, e-commerce sites, mobile apps and AI automation. Software engineer working with clients worldwide."
-  keywords="IT services, custom software development, web application development, e-learning platform, LMS, CRM integration, e-commerce website, AI automation"
+  description="Custom web applications, e-learning platforms, CRM integrations, e-commerce sites, mobile apps, AI agents (agentic), AI automation, integrations and maintenance. Software engineer working with clients worldwide."
+  keywords="IT services, custom software development, web application development, e-learning platform, LMS, CRM integration, e-commerce website, AI automation, IT systems, artificial intelligence, AI agents, agentic AI, system integration, maintenance"
 />
 
 <svelte:head>

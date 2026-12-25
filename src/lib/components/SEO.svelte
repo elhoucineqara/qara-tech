@@ -4,8 +4,8 @@
 
   // Props avec valeurs par défaut
   export let title = 'El Houcine QARA - Software Engineer';
-  export let description = 'Software Engineer specializing in Laravel, React, Svelte, Node.js. Building scalable web applications with modern technologies. 2+ years experience in enterprise solutions.';
-  export let keywords = 'Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Software Engineer, Web Applications';
+  export let description = 'Software Engineer specializing in Laravel, React, Svelte, Node.js. Building scalable web applications with modern technologies. 2+ years experience in enterprise solutions. IT systems, AI, autonomous AI agents (agentic), automation, integrations and maintenance.';
+  export let keywords = 'Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Software Engineer, Web Applications, IT Systems, Artificial Intelligence, AI Agents, Agentic AI, Automation, System Integration, Maintenance';
   export let author = 'El Houcine QARA';
   export let image = '/images/og-image.jpg'; // 1200x630, réseaux sociaux
   export let type = 'website';
@@ -88,7 +88,13 @@
       "TypeScript",
       "Software Engineering",
       "Web Development",
-      "Software Engineering",
+      "IT Systems",
+      "Artificial Intelligence",
+      "AI Agents",
+      "Agentic AI",
+      "Automation",
+      "System Integration",
+      "E-learning",
       "PHP",
       "JavaScript",
       "MySQL",
