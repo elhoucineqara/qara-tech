@@ -9,6 +9,15 @@
   import { services, why, process, work, about, brand } from '$lib/content/site';
   import { BLOG_URL, LEARN_URL, SHOP_URL } from '$lib/config';
 
+  export let data;
+
+  function pick(field: Record<string, string> | undefined, lang: string): string {
+    return (field && (field[lang] || field.fr || field.en || Object.values(field)[0])) || '';
+  }
+  function fmtDate(iso: string, lang: string): string {
+    return new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
   const ui = {
     servicesBadge: { en: 'Services', fr: 'Services' },
     servicesTitle: { en: 'What I can build for you', fr: 'Ce que je peux réaliser pour vous' },
@@ -28,6 +37,14 @@
     faqTitle: { en: 'Frequently asked questions', fr: 'Questions fréquentes' },
     quote: { en: 'Request a quote', fr: 'Demander un devis' },
     seeServices: { en: 'See all services', fr: 'Voir les services' },
+    articlesBadge: { en: 'From the blog', fr: 'Du blog' },
+    articlesTitle: { en: 'Latest articles', fr: 'Derniers articles' },
+    articlesSub: {
+      en: 'Practical guides on web projects, e-learning and AI, written from real projects.',
+      fr: "Des guides pratiques sur les projets web, l'e-learning et l'IA, issus de projets réels."
+    },
+    allArticles: { en: 'See all articles', fr: 'Voir tous les articles' },
+    minRead: { en: 'min read', fr: 'min de lecture' },
     sitesBadge: { en: 'My sites', fr: 'Mes sites' },
     sitesTitle: { en: 'Blog, courses and shop', fr: 'Blog, formations et boutique' },
     sitesSub: {
@@ -241,8 +258,40 @@
   </div>
 </section>
 
+<!-- Latest articles (content from the blog, visible on the main domain) -->
+{#if data.posts && data.posts.length}
+  <section class="section-alt">
+    <div class="container">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">{ui.articlesBadge[$currentLang]}</p>
+          <h2 class="section-title mt-2 !text-2xl sm:!text-3xl">{ui.articlesTitle[$currentLang]}</h2>
+          <p class="section-sub">{ui.articlesSub[$currentLang]}</p>
+        </div>
+        <a href={BLOG_URL} class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+          {ui.allArticles[$currentLang]} <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {#each data.posts as post}
+          <a href={`${BLOG_URL}/${post.slug}`} class="group glass-card overflow-hidden lift flex flex-col hover:border-blue-300 dark:hover:border-blue-700">
+            {#if post.image}
+              <img src={`${BLOG_URL}${post.image}`} alt="" loading="lazy" class="w-full h-40 object-cover" />
+            {/if}
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">{pick(post.title, $currentLang)}</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">{pick(post.excerpt, $currentLang)}</p>
+              <p class="mt-4 text-xs text-slate-500 dark:text-slate-400">{fmtDate(post.date, $currentLang)} · {post.readTime} {ui.minRead[$currentLang]}</p>
+            </div>
+          </a>
+        {/each}
+      </div>
+    </div>
+  </section>
+{/if}
+
 <!-- FAQ -->
-<section class="section-alt">
+<section class="section">
   <div class="container max-w-3xl">
     <h2 class="section-title mb-8">{ui.faqTitle[$currentLang]}</h2>
     <FaqList limit={4} />
