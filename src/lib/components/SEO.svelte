@@ -3,9 +3,9 @@
   import { SITE_URL } from '$lib/config';
 
   // Props avec valeurs par défaut
-  export let title = 'El Houcine QARA - Software Engineer';
-  export let description = 'Software Engineer specializing in Laravel, React, Svelte, Node.js. Building scalable web applications with modern technologies. 2+ years experience in enterprise solutions. IT systems, AI, autonomous AI agents (agentic), automation, integrations and maintenance.';
-  export let keywords = 'Web Developer, Laravel Developer, React Developer, Node.js, Svelte, TypeScript, Software Engineer, Web Applications, IT Systems, Artificial Intelligence, AI Agents, Agentic AI, Automation, System Integration, Maintenance';
+  export let title = 'El Houcine QARA - IT Systems & AI';
+  export let description = 'IT systems and AI specialist working with Laravel, React, Svelte and Node.js. I build scalable web applications, autonomous AI agents (agentic), automation, integrations and maintenance. 2+ years of experience in enterprise solutions.';
+  export let keywords = 'IT Systems, Artificial Intelligence, AI Agents, Agentic AI, Automation, System Integration, Maintenance, Web Applications, Laravel, React, Node.js, Svelte, TypeScript';
   export let author = 'El Houcine QARA';
   export let image = '/images/og-image.jpg'; // 1200x630, réseaux sociaux
   export let type = 'website';
@@ -77,7 +77,7 @@
     "name": "El Houcine QARA",
     "url": SITE_URL,
     "image": `${SITE_URL}/images/el-houcine-qara.jpg`,
-    "jobTitle": "Software Engineer",
+    "jobTitle": "IT Systems & AI Specialist",
     "description": description,
     "alumniOf": "ENSET Mohammedia",
     "knowsAbout": [
@@ -86,7 +86,7 @@
       "Svelte",
       "Node.js",
       "TypeScript",
-      "Software Engineering",
+      "Web Applications",
       "Web Development",
       "IT Systems",
       "Artificial Intelligence",
