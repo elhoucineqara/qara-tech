@@ -12,7 +12,7 @@ interface LatestPost {
 }
 
 const LIMIT = 6;
-const MAX_WAIT_MS = 2500;
+const MAX_WAIT_MS = 4000;
 
 /** Latest published articles, shown on the home page so the content is visible on the main domain. */
 async function loadLatest(): Promise<LatestPost[]> {
@@ -37,16 +37,19 @@ async function loadLatest(): Promise<LatestPost[]> {
 }
 
 export const load: PageServerLoad = async ({ setHeaders }) => {
-	setHeaders({ 'cache-control': 'public, s-maxage=300, stale-while-revalidate=3600' });
+	let posts: LatestPost[] = [];
 	try {
 		// Never let a slow database delay the home page: show the page without the articles instead.
-		const posts = await Promise.race<LatestPost[]>([
+		posts = await Promise.race<LatestPost[]>([
 			loadLatest(),
 			new Promise<LatestPost[]>((resolve) => setTimeout(() => resolve([]), MAX_WAIT_MS))
 		]);
-		return { posts };
 	} catch (error) {
 		console.error('Home latest articles error:', error);
-		return { posts: [] as LatestPost[] };
 	}
+	// Only cache a page that has its articles: an empty page (slow cold start) must not be kept for 5 minutes.
+	setHeaders({
+		'cache-control': posts.length ? 'public, s-maxage=300, stale-while-revalidate=3600' : 'no-store'
+	});
+	return { posts };
 };
